@@ -20,7 +20,7 @@ import { type Work, codeOfHash, decodeWork, recall, remember } from './share.js'
 import { CUSTOM, SYSTEM, THEMES, Themes } from './theme.js';
 import { History, type Place, follow, startByte } from './pointers.js';
 import { COPY_FORMATS, COPY_LIMIT, copyText, pathText, resolvePath } from './copyas.js';
-import { RADIXES, Radixes, integerText, isRadix } from './radix.js';
+import { Radixes, integerText, nextFieldRadix, nextRadix, radixInfo } from './radix.js';
 import { type Attempt, type Deps, type GalleryFormat, describe, detectGallery, galleryOrigin, isBundled } from './detect.js';
 import { type Layer, MAX_LAYERS, describeLayers, payloadName } from './layers.js';
 import { GHOST_BASE, TreeView } from './tree.js';
@@ -190,7 +190,7 @@ export class App {
         element('status').textContent = text;
       },
     });
-    element<HTMLSelectElement>('radix').value = this.radixes.global;
+    this.showRadix();
     this.hex = new HexView(element('hex'), (byte) => this.pickByte(byte));
     this.build = new BuildMode({
       schemaText: () => this.mainText,
@@ -1113,7 +1113,6 @@ export class App {
       'columns-button': 'columns',
       'copy-as-button': 'copy-as',
       'detect-auto': 'auto',
-      radix: 'radix',
     };
     for (const [id, action] of Object.entries(buttons)) {
       const key = keyOf(action);
@@ -2016,15 +2015,9 @@ export class App {
       case 'auto':
         click('detect-auto');
         break;
-      case 'radix': {
-        const at = RADIXES.findIndex((radix) => radix.id === this.radixes.global);
-        const next = RADIXES[(at + 1) % RADIXES.length]?.id;
-        if (next && isRadix(next)) {
-          this.radixes.setGlobal(next);
-          element<HTMLSelectElement>('radix').value = next;
-        }
+      case 'radix':
+        this.radixes.setGlobal(nextRadix(this.radixes.global));
         break;
-      }
       case 'cancel':
         click('cancel');
         break;
@@ -2190,15 +2183,11 @@ export class App {
     element<HTMLSelectElement>('theme').addEventListener('change', (event) => {
       this.themes.choose((event.target as HTMLSelectElement).value);
     });
-    element<HTMLSelectElement>('radix').addEventListener('change', (event) => {
-      const radix = (event.target as HTMLSelectElement).value;
-      if (isRadix(radix)) this.radixes.setGlobal(radix);
-    });
-    element<HTMLSelectElement>('field-radix').addEventListener('change', (event) => {
+    element('radix').addEventListener('click', () => this.perform('radix'));
+    element('field-radix').addEventListener('click', () => {
       const key = this.selectedField();
       if (key === null) return;
-      const radix = (event.target as HTMLSelectElement).value;
-      this.radixes.setField(key, isRadix(radix) ? radix : null);
+      this.radixes.setField(key, nextFieldRadix(this.radixes.own(key)));
       this.persist();
     });
     element('cancel').addEventListener('click', () => {
@@ -2641,11 +2630,33 @@ export class App {
     return node?.integer && this.selection ? this.tree.fieldAt(this.selection) : null;
   }
 
-  /** Show the choice of radix for the selected field, only when it is an integer. */
+  /** The button of the radix of all integers: the prefix of the radix, and what a click does. */
+  private showRadix(): void {
+    const radix = radixInfo(this.radixes.global);
+    const next = radixInfo(nextRadix(radix.id));
+    const button = element('radix');
+    button.textContent = radix.label;
+    button.dataset.radix = radix.id;
+    button.setAttribute('aria-label', `Integers are shown in ${radix.name}; click for ${next.name}`);
+    button.setAttribute('aria-keyshortcuts', 'r');
+    button.title = `How integers are written: ${radix.name}. Click for ${next.name} (r)`;
+  }
+
+  /** Show the button of the radix of the selected field, only when it is an integer. */
   private showFieldRadix(): void {
+    this.showRadix();
     const key = this.selectedField();
-    element('field-radix-box').hidden = key === null;
-    if (key !== null) element<HTMLSelectElement>('field-radix').value = this.radixes.own(key) ?? '';
+    const button = element('field-radix');
+    button.hidden = key === null;
+    if (key === null) return;
+    const own = this.radixes.own(key);
+    const next = nextFieldRadix(own);
+    button.textContent = `◇ ${own === null ? '—' : radixInfo(own).label}`;
+    button.dataset.radix = own ?? '';
+    const now = own === null ? 'as above (the radix of all integers)' : radixInfo(own).name;
+    const then = next === null ? 'as above' : radixInfo(next).name;
+    button.setAttribute('aria-label', `This field is written in ${now}; click for ${then}`);
+    button.title = `Write this field, in every element and every parse of this schema, in a radix of its own: ${now}. Click for ${then}`;
   }
 
   private pickByte(byte: number): void {

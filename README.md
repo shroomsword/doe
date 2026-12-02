@@ -1143,15 +1143,17 @@ are left out, and each line says why it is there. The ranking waits until every
 signature is known. It is the order of trying, not the result of it: *Detect
 schema* does the parsing that tells which one fits.
 
-**Integers** are decimal at first. *Integers*, at the right end of the Parsed pane's title bar, writes all of them in
-hexadecimal (`0x001f`), binary (`0b00011111`) or octal (`0o37`), with the digits
+**Integers** are decimal at first. The radix button, at the right end of the Parsed pane's title bar, shows the prefix of
+the radix (`10`, `0x`, `0b` or `0o`); each click (or `r`) writes all the integers in the next one: hexadecimal
+(`0x001f`), binary (`0b00011111`), octal (`0o37`) and decimal again, with the digits
 padded to the width of the type (a bit field has as many binary digits as bits),
 negative numbers as a sign and magnitude (`-0x1f`), and enum members with their
 number in the radix next to the name (`text (0x01)`). Selecting an integer field
-shows *This field*, a radix of its own that holds for every element of a list and
+shows a second button, `◇` and the radix of its own (`◇ —` is "as above"; each click goes to `10`, `0x`, `0b`, `0o`
+and back), which holds for every element of a list and
 every parse of the same schema (it is kept by the type and the name of the field,
 saved with the work). A 64-bit number is exact: it is
-never turned into a JavaScript number. The choice of *Integers* is remembered in
+never turned into a JavaScript number. The choice of the radix button is remembered in
 the browser; a saved file and the command line print decimal, as they did.
 
 Four things make the page pleasant to come back to:

@@ -240,13 +240,13 @@ test.describe('in the page', () => {
     await page.keyboard.press('a');
     expect(await auto.isChecked()).toBe(!before);
     await page.keyboard.press('a');
-    await expect(page.locator('#radix')).toHaveValue('dec');
+    await expect(page.locator('#radix')).toHaveText('10');
     await page.keyboard.press('r');
-    await expect(page.locator('#radix')).toHaveValue('hex');
+    await expect(page.locator('#radix')).toHaveText('0x');
     await page.keyboard.press('r');
     await page.keyboard.press('r');
     await page.keyboard.press('r');
-    await expect(page.locator('#radix')).toHaveValue('dec');
+    await expect(page.locator('#radix')).toHaveText('10');
     // there is no parse to cancel (C), and c is the columns of the Parsed pane, which are tested elsewhere
     await page.keyboard.press('Shift+C');
     await expect(page.locator('dialog[open]')).toHaveCount(0);

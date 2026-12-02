@@ -9,14 +9,40 @@ import type { TraceNode } from './doe.js';
 
 export type Radix = 'dec' | 'hex' | 'bin' | 'oct';
 
-export const RADIXES: readonly { id: Radix; name: string }[] = [
-  { id: 'dec', name: 'decimal' },
-  { id: 'hex', name: 'hexadecimal' },
-  { id: 'bin', name: 'binary' },
-  { id: 'oct', name: 'octal' },
+export interface RadixInfo {
+  id: Radix;
+  name: string;
+  /** What the title bar's buttons show: the prefix a number of that radix is written with (10 for decimal). */
+  label: string;
+}
+
+const DECIMAL: RadixInfo = { id: 'dec', name: 'decimal', label: '10' };
+
+export const RADIXES: readonly RadixInfo[] = [
+  DECIMAL,
+  { id: 'hex', name: 'hexadecimal', label: '0x' },
+  { id: 'bin', name: 'binary', label: '0b' },
+  { id: 'oct', name: 'octal', label: '0o' },
 ];
 
+export const radixInfo = (radix: Radix): RadixInfo => RADIXES.find((entry) => entry.id === radix) ?? DECIMAL;
+
 export const isRadix = (value: unknown): value is Radix => RADIXES.some((radix) => radix.id === value);
+
+/** The radix after `radix` in the order of RADIXES, going round to the first. */
+export function nextRadix(radix: Radix): Radix {
+  const at = RADIXES.findIndex((entry) => entry.id === radix);
+  return (RADIXES[(at + 1) % RADIXES.length] ?? DECIMAL).id;
+}
+
+/**
+ * What a click on the button of a field's own radix gives: from "as above" (null)
+ * the first radix, then each in turn, and from the last "as above" again.
+ */
+export function nextFieldRadix(own: Radix | null): Radix | null {
+  if (own === null) return DECIMAL.id;
+  return nextRadix(own) === DECIMAL.id ? null : nextRadix(own);
+}
 
 const PREFIX = { hex: '0x', bin: '0b', oct: '0o' } as const;
 const BASE = { hex: 16, bin: 2, oct: 8 } as const;
