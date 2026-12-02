@@ -35,3 +35,6 @@ __pycache__/
 
 # made by scripts/bundle-types for `cargo publish`
 /crates/doe-cli/bundled/
+
+# Claude Code settings
+/.claude/
