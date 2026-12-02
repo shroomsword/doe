@@ -168,15 +168,15 @@ test('Open, Detect and auto are in the title bar of the Parsed pane, and the det
   await expect(page.locator('#pane-tree #detect-report')).toHaveCount(0);
 });
 
-test('Integers is the last tool at the right end of the Parsed pane\'s title bar, before the maximize and close buttons, with This field just before it', async ({ page }) => {
+test('the radix button is the last tool at the right end of the Parsed pane\'s title bar, before the maximize and close buttons, with the button of the field just before it', async ({ page }) => {
   const bar = page.locator('#pane-tree .pane-title');
-  await expect(bar.locator('#radix-box')).toHaveCount(1);
-  await expect(bar.locator('#field-radix-box')).toHaveCount(1);
+  await expect(bar.locator('#radix')).toHaveCount(1);
+  await expect(bar.locator('#field-radix')).toHaveCount(1);
   await expect(page.locator('#pane-tree .pane-tools')).toHaveCount(0);
   // This field is for an integer that is selected: before that it is not shown
-  await expect(bar.locator('#field-radix-box')).toBeHidden();
+  await expect(bar.locator('#field-radix')).toBeHidden();
   // Integers ends the tools, at the right end of the bar, where only the buttons that maximize and close the pane come after it
-  const radix = await bar.locator('#radix-box').boundingBox();
+  const radix = await bar.locator('#radix').boundingBox();
   const barBox = await bar.boundingBox();
   const closeBox = await bar.locator('.pane-close').boundingBox();
   const maximizeBox = await bar.locator('.pane-maximize').boundingBox();

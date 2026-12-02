@@ -77,29 +77,14 @@
             <button id="hash-toggle" type="button" class="icon" hidden aria-pressed="false" aria-haspopup="menu" aria-expanded="false" aria-label="Checksums" title="Choose the checksum shown for each file in the Files view: MD5, SHA-1 or none (m goes through them). Checksums for comparing files, not a security measure."><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M9 3 7 21M17 3l-2 18M4 9h17M3 15h17" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
             <div id="hash-menu" role="menu" aria-label="Checksum" hidden></div>
             <button id="save" type="button" class="icon" disabled aria-label="Save" title="Save the parsed value as a file: choose the format and where"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 1h9l3 3v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm1 1v4h8V2H3zm1 8v4h8v-4H4zm5-7h1.5v3H9V3z"/></svg></button>
-            <button id="copy-as-button" type="button" disabled aria-haspopup="dialog" title="Copy the selected field as its path, value, JSON, bytes, place or schema line">Copy as…</button>
-            <label id="compare-box" class="button" title="Compare the open file with another one, parsed with the same schema: the fields that differ, were added or were removed are marked (keys: > < = V |). The file is read in this browser and never uploaded.">Compare with…<input id="compare-input" type="file" /></label>
-            <button id="compare-stop" type="button" hidden title="Stop comparing">Stop comparing</button>
+            <button id="copy-as-button" type="button" class="icon" disabled aria-haspopup="dialog" aria-label="Copy as…" title="Copy the selected field as its path, value, JSON, bytes, place or schema line"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+            <label id="compare-box" class="button icon" aria-label="Compare with…" title="Compare the open file with another one, parsed with the same schema: the fields that differ, were added or were removed are marked (keys: > < = V |). The file is read in this browser and never uploaded."><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3" y="4" width="7" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="4" width="7" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 10h2M16.5 10h2M16.5 14h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="compare-input" type="file" /></label>
+            <button id="compare-stop" type="button" class="icon" hidden aria-label="Stop comparing" title="Stop comparing"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3" y="4" width="7" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="4" width="7" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8l8 8M16 8l-8 8" stroke="var(--bad)" stroke-width="2.5" stroke-linecap="round"/></svg></button>
             <button id="compare-view" type="button" class="icon" hidden aria-pressed="false" aria-label="Side by side" title="The two files side by side, or the first with marks (|)">⇆</button>
-            <button id="compare-match" type="button" hidden title="Match the elements of the selected list by one of their fields instead of by index (#)">Match by…</button>
+            <button id="compare-match" type="button" class="icon" hidden aria-label="Match by…" title="Match the elements of the selected list by one of their fields instead of by index (#)"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
             <span id="compare-summary" hidden role="status"></span>
-            <label id="field-radix-box" hidden title="Write this field, in every element and every parse of this schema, in a radix of its own">This field
-              <select id="field-radix">
-                <option value="">as above</option>
-                <option value="dec">decimal</option>
-                <option value="hex">hexadecimal</option>
-                <option value="bin">binary</option>
-                <option value="oct">octal</option>
-              </select>
-            </label>
-            <label id="radix-box" title="How integers are written; the choice is kept in this browser">Integers
-              <select id="radix">
-                <option value="dec">decimal</option>
-                <option value="hex">hexadecimal</option>
-                <option value="bin">binary</option>
-                <option value="oct">octal</option>
-              </select>
-            </label>
+            <button id="field-radix" type="button" class="radix-button" hidden></button>
+            <button id="radix" type="button" class="radix-button"></button>
           </div>
         </div>
         <div id="tree-box">

@@ -190,17 +190,18 @@ h3 { font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; margin
 .problem .message { white-space: pre-wrap; }
 
 select { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 2px 6px; }
-#types-box, #theme-box, #radix-box, #field-radix-box { display: inline-flex; gap: 4px; align-items: center; }
+#types-box, #theme-box { display: inline-flex; gap: 4px; align-items: center; }
+/* the buttons of the radix: the prefix of the radix (10, 0x, 0b, 0o), the same width for each */
+.radix-button { font-family: var(--mono); min-width: 2.8em; text-align: center; }
 #types-note, #types-changed { font-size: .85em; color: var(--muted); }
 #types-note.bad { color: var(--bad); }
 #save:disabled { opacity: .5; cursor: default; }
-.pane-actions button.icon { display: inline-flex; align-items: center; padding: 2px 6px; }
+.pane-actions button.icon, .pane-actions .button.icon { display: inline-flex; align-items: center; padding: 2px 6px; }
 .pane-actions button.icon[aria-pressed="true"] { border-color: var(--accent); background: var(--select); }
 [hidden] { display: none !important; }
 header select { max-width: 14rem; text-overflow: ellipsis; }
 header label { display: inline-flex; gap: 4px; align-items: center; max-width: 100%; }
 
-#field-radix-box[hidden] { display: none; }
 
 #detect-auto-box { display: inline-flex; gap: 4px; align-items: center; font-size: 12px; }
 #detect-report { font-size: 12px; margin: 4px 8px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 4px; max-height: 12em; overflow: auto; }

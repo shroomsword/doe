@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { type Page, expect, test } from '@playwright/test';
 import type { TraceNode } from '../src/doe.js';
-import { RADIXES, fieldKey, formatInteger, integerText, widthOf } from '../src/radix.js';
+import { RADIXES, fieldKey, formatInteger, integerText, nextFieldRadix, nextRadix, radixInfo, widthOf } from '../src/radix.js';
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -122,19 +122,36 @@ async function load(page: Page): Promise<void> {
   await page.locator('.tree-row', { has: page.locator('.name', { hasText: /^list$/ }) }).locator('.toggle').click();
 }
 
+test('the buttons of the title bar go through the radixes in turn, and a field goes back to as above after the last', () => {
+  expect(RADIXES.map((radix) => radix.label)).toEqual(['10', '0x', '0b', '0o']);
+  expect(radixInfo('bin').name).toBe('binary');
+  expect(RADIXES.map((radix) => nextRadix(radix.id))).toEqual(['hex', 'bin', 'oct', 'dec']);
+  expect([null, 'dec', 'hex', 'bin', 'oct'].map((own) => nextFieldRadix(own as never))).toEqual(['dec', 'hex', 'bin', 'oct', null]);
+});
+
+/** Click the button of the radix of all integers until it shows `label` (10, 0x, 0b or 0o); at most a round. */
+async function showIn(page: Page, button: string, label: string): Promise<void> {
+  for (let n = 0; n < 5 && (await page.locator(button).textContent())?.replace('◇ ', '') !== label; n++) await page.locator(button).click();
+  await expect(page.locator(button)).toHaveText(new RegExp(`${label}$`));
+}
+
 const summary = (page: Page, name: string) =>
   page.locator('.tree-row', { has: page.locator('.name', { hasText: new RegExp(`^${name}$`) }) }).locator('.summary');
 
 test('integers are decimal at first, and every radix of the header shows them with the width of their type', async ({ page }) => {
   await ready(page);
   await load(page);
-  await expect(page.locator('#radix')).toHaveValue('dec');
+  await expect(page.locator('#radix')).toHaveText('10');
+  await expect(page.locator('#radix')).toHaveAttribute('data-radix', 'dec');
   await expect(summary(page, 'a')).toHaveText('31');
   await expect(summary(page, 'big')).toHaveText('9007199254740993');
   await expect(summary(page, 'max')).toHaveText('18446744073709551615');
   await expect(summary(page, 'b')).toHaveText('-1');
 
-  await page.selectOption('#radix', 'hex');
+  // one click goes to the next radix; the tooltip and the name say which one that is
+  await page.locator('#radix').click();
+  await expect(page.locator('#radix')).toHaveText('0x');
+  await expect(page.locator('#radix')).toHaveAttribute('aria-label', 'Integers are shown in hexadecimal; click for binary');
   await expect(summary(page, 'a')).toHaveText('0x001f');
   await expect(summary(page, 'b')).toHaveText('-0x01');
   await expect(summary(page, 'big')).toHaveText('0x0020000000000001');
@@ -145,52 +162,56 @@ test('integers are decimal at first, and every radix of the header shows them wi
   await expect(summary(page, 'ratio')).toHaveText('1.5');
   await expect(summary(page, 'name')).toHaveText('"hi"');
 
-  await page.selectOption('#radix', 'bin');
+  await page.locator('#radix').click();
+  await expect(page.locator('#radix')).toHaveText('0b');
   await expect(summary(page, 'a')).toHaveText('0b0000000000011111');
-  await page.selectOption('#radix', 'oct');
+  await page.locator('#radix').click();
+  await expect(page.locator('#radix')).toHaveText('0o');
   await expect(summary(page, 'a')).toHaveText('0o000037');
-  await page.selectOption('#radix', 'dec');
+  // after the last it goes round to the first
+  await page.locator('#radix').click();
+  await expect(page.locator('#radix')).toHaveText('10');
   await expect(summary(page, 'a')).toHaveText('31');
 });
 
 test('the choice of Integers is remembered', async ({ page }) => {
   await ready(page);
-  await page.selectOption('#radix', 'hex');
+  await showIn(page, '#radix', '0x');
   await page.reload();
   await page.waitForFunction(() => (window as unknown as { doe?: { ready: boolean } }).doe?.ready === true);
-  await expect(page.locator('#radix')).toHaveValue('hex');
+  await expect(page.locator('#radix')).toHaveText('0x');
 });
 
 test('a field can have a radix of its own, for every element, and it is remembered with the schema', async ({ page }) => {
   await ready(page);
   await load(page);
   // the control is for integers only
-  await expect(page.locator('#field-radix-box')).toBeHidden();
+  await expect(page.locator('#field-radix')).toBeHidden();
   await summary(page, 'ratio').click();
-  await expect(page.locator('#field-radix-box')).toBeHidden();
+  await expect(page.locator('#field-radix')).toBeHidden();
 
   await summary(page, '\\[0\\]').click();
-  await expect(page.locator('#field-radix-box')).toBeVisible();
-  await expect(page.locator('#field-radix')).toHaveValue('');
-  // it is in the title bar, just left of Integers
-  const [field, global] = await Promise.all([page.locator('#field-radix-box').boundingBox(), page.locator('#radix-box').boundingBox()]);
+  await expect(page.locator('#field-radix')).toBeVisible();
+  await expect(page.locator('#field-radix')).toHaveText('◇ —');
+  // it is in the title bar, just left of the radix of all integers
+  const [field, global] = await Promise.all([page.locator('#field-radix').boundingBox(), page.locator('#radix').boundingBox()]);
   const above = (field?.y ?? 0) + (field?.height ?? 0) <= (global?.y ?? 0) + 1;
   const left = (field?.x ?? 0) + (field?.width ?? 0) <= (global?.x ?? 0) + 1;
   expect(above || left).toBe(true);
-  await page.selectOption('#field-radix', 'bin');
+  await showIn(page, '#field-radix', '0b');
   for (const [index, text] of ['0b00000001', '0b00000010', '0b00000011'].entries()) {
     await expect(summary(page, `\\[${index}\\]`)).toHaveText(text);
   }
   // the other fields stay as they were, and the global choice does not take the field's own away
   await expect(summary(page, 'a')).toHaveText('31');
-  await page.selectOption('#radix', 'hex');
+  await showIn(page, '#radix', '0x');
   await expect(summary(page, 'a')).toHaveText('0x001f');
   await expect(summary(page, '\\[1\\]')).toHaveText('0b00000010');
 
   // taking the field's own choice back puts it in the global radix again
-  await page.selectOption('#field-radix', '');
+  await showIn(page, '#field-radix', '—');
   await expect(summary(page, '\\[1\\]')).toHaveText('0x02');
-  await page.selectOption('#field-radix', 'oct');
+  await showIn(page, '#field-radix', '0o');
 
   // after a reload, with the same schema, the field is still octal
   await page.reload();
