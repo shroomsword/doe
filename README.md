@@ -1149,8 +1149,8 @@ the radix (`10`, `0x`, `0b` or `0o`); each click (or `r`) writes all the integer
 padded to the width of the type (a bit field has as many binary digits as bits),
 negative numbers as a sign and magnitude (`-0x1f`), and enum members with their
 number in the radix next to the name (`text (0x01)`). Selecting an integer field
-shows a second button, `◇` and the radix of its own (`◇ —` is "as above"; each click goes to `10`, `0x`, `0b`, `0o`
-and back), which holds for every element of a list and
+shows a second button with the radix of the field itself (a dash is "as above"; each click goes to `10`, `0x`, `0b`,
+`0o` and back to the dash), which holds for every element of a list and
 every parse of the same schema (it is kept by the type and the name of the field,
 saved with the work). A 64-bit number is exact: it is
 never turned into a JavaScript number. The choice of the radix button is remembered in
