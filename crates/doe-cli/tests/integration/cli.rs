@@ -583,6 +583,24 @@ fn help_lists_types_on_include_paths() {
 }
 
 #[test]
+fn help_shows_only_the_first_line_of_a_multi_line_doc() {
+    let dir = TempDir::new().unwrap();
+    std::fs::write(
+        dir.path().join("mytype.yaml"),
+        "id: mytype\ndoc: |\n  A test type.\n  More about it, not for the list.\nseq: []\n",
+    )
+    .unwrap();
+    doe()
+        .args(["-c", NO_CONFIG, "-I"])
+        .arg(dir.path())
+        .arg("--help")
+        .assert()
+        .success()
+        .stdout(predicate::str::contains("mytype  A test type\n"))
+        .stdout(predicate::str::contains("not for the list").not());
+}
+
+#[test]
 fn help_with_duplicate_type_ids_fails() {
     let dir = TempDir::new().unwrap();
     for name in ["one.yaml", "two.yaml"] {
