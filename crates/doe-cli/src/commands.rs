@@ -620,6 +620,18 @@ fn resolve_and_check_types(
     })
 }
 
+/// The first line of `s` that is not blank, trimmed, without a trailing
+/// sentence-ending `.`, `!` or `?`; `None` if there is no such line.
+///
+/// The type list in `--help` shows one line per type, and a `doc:` is often a
+/// multi-line block.
+fn first_line(s: &str) -> Option<&str> {
+    s.lines()
+        .map(str::trim)
+        .find(|l| !l.is_empty())
+        .map(|l| l.trim_end_matches(['.', '!', '?']))
+}
+
 /// Print the standard clap help text followed by a list of types discovered
 /// on the resolved include paths.
 fn print_help(cli_include_paths: &[PathBuf], config: &Config) -> anyhow::Result<()> {
@@ -651,8 +663,8 @@ fn print_help(cli_include_paths: &[PathBuf], config: &Config) -> anyhow::Result<
     let max_id_len = types.iter().map(|t| t.id.len()).max().unwrap_or(0);
 
     for t in &types {
-        match &t.doc {
-            Some(doc) => writeln!(stdout, "  {:<max_id_len$}  {doc}", t.id)?,
+        match t.doc.as_deref().and_then(first_line) {
+            Some(line) => writeln!(stdout, "  {:<max_id_len$}  {line}", t.id)?,
             None => writeln!(stdout, "  {}", t.id)?,
         }
     }
@@ -981,4 +993,34 @@ fn summary_line(summary: &doe::compare::Summary) -> String {
         parts.push(format!("{} only in B", summary.only_b));
     }
     parts.join(" · ")
+}
+
+#[cfg(test)]
+mod first_line_tests {
+    use super::first_line;
+
+    #[test]
+    fn the_first_line_of_several_is_returned() {
+        assert_eq!(first_line("first\nsecond\nthird"), Some("first"));
+    }
+
+    #[test]
+    fn blank_lines_before_it_and_spaces_around_it_are_dropped() {
+        assert_eq!(
+            first_line("\n  \n  actual line  \nmore"),
+            Some("actual line")
+        );
+    }
+
+    #[test]
+    fn a_closing_sentence_mark_is_dropped() {
+        assert_eq!(first_line("A PNG image file."), Some("A PNG image file"));
+        assert_eq!(first_line("Really?!"), Some("Really"));
+    }
+
+    #[test]
+    fn nothing_to_show_is_none() {
+        assert_eq!(first_line(""), None);
+        assert_eq!(first_line("  \n \n"), None);
+    }
 }
