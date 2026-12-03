@@ -905,7 +905,7 @@ doe reads definitions written in the [Kaitai Struct](https://kaitai.io/) languag
 a `.ksy` file works as a schema (`doe file.bin format.ksy`), and an import
 resolves as Kaitai Struct resolves it (a name is looked for next to the
 importing file and then in the include paths, a name with a leading slash in the
-include paths only). The `meta` keys that do not affect parsing (`title`,
+include paths only, and last in the `kaitai` folder of each, where `doe --install-types` puts the gallery). The `meta` keys that do not affect parsing (`title`,
 `license`, `file-extension`, ...) and `doc-ref` are accepted and ignored, and so
 are the `ks-*` options, `to-string` and the keys of the Kaitai Struct tools that
 start with `-` (`-orig-id`, `-webide-representation`, ...). A field without an
