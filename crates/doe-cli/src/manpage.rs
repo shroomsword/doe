@@ -206,6 +206,8 @@ struct Writer {
     links: Vec<(usize, String)>,
     /// Whether a cell has been written in the table row being read.
     cell_in_row: bool,
+    /// Whether the text being written is in a cell of a table, where a long word has to be breakable.
+    in_cell: bool,
     /// The column specification of the table being read, and where its source starts in `out`: a table that is
     /// longer than a page cannot be broken by tbl, so a long one is cut into several.
     table: (String, usize),
@@ -223,6 +225,7 @@ impl Writer {
             heading: None,
             links: Vec::new(),
             cell_in_row: false,
+            in_cell: false,
             table: (String::new(), 0),
         }
     }
@@ -252,7 +255,13 @@ impl Writer {
                     continue;
                 }
                 '\\' => self.out.push_str("\\e"),
-                '-' | '\u{2500}' => self.out.push_str("\\-"),
+                '-' | '\u{2500}' => {
+                    self.out.push_str("\\-");
+                    // a cell is narrow, and `tomorrow-night-eighties` is wider than one: a line may break after a hyphen
+                    if self.in_cell && c == '-' {
+                        self.out.push_str("\\:");
+                    }
+                }
                 '\'' => self.out.push_str("\\(aq"),
                 '`' => self.out.push_str("\\(ga"),
                 '\u{2014}' => self.out.push_str("\\(em"),
@@ -463,6 +472,7 @@ fn start(w: &mut Writer, tag: Tag<'_>) {
                 w.out.push('\t');
             }
             w.cell_in_row = true;
+            w.in_cell = true;
             w.out.push_str("T{\n");
             w.line_start = true;
         }
@@ -512,6 +522,7 @@ fn end(w: &mut Writer, tag: TagEnd) {
         TagEnd::TableCell => {
             w.newline();
             w.out.push_str("T}");
+            w.in_cell = false;
             w.line_start = false;
         }
         TagEnd::TableHead | TagEnd::TableRow => {
@@ -581,6 +592,14 @@ mod tests {
             "{out}"
         );
         assert!(out.contains("\\&.dot start"), "{out}");
+    }
+
+    #[test]
+    fn a_hyphen_in_a_table_cell_can_be_broken_after_and_one_outside_a_cell_cannot() {
+        let out = convert("| id |\n|---|\n| `a-b-c` |\n\nplain a-b\n");
+        assert!(out.contains("a\\-\\:b\\-\\:c"), "{out}");
+        assert!(out.contains("plain a\\-b"), "{out}");
+        assert!(!out.contains("plain a\\-\\:b"), "{out}");
     }
 
     #[test]
