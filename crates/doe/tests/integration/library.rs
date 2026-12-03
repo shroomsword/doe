@@ -22,6 +22,21 @@ fn decode(name: &str, file: &str) -> Json {
     serde_json::from_str(&text).unwrap()
 }
 
+/// Like `decode`, with the Kaitai Struct gallery on the include paths too, for a type that imports its formats.
+fn decode_with_gallery(name: &str, file: &str) -> Json {
+    let gallery =
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../conformance/kaitai_struct_formats");
+    let text = parse_file(
+        &types().join("samples").join(file),
+        name,
+        &[types(), gallery],
+        Some(Path::new("/nonexistent/config.toml")),
+        OutputFormat::Json,
+    )
+    .unwrap_or_else(|e| panic!("{file} as {name}: {e}"));
+    serde_json::from_str(&text).unwrap()
+}
+
 fn name_of(v: &Json) -> &str {
     v["name"].as_str().unwrap_or("<unnamed>")
 }
@@ -71,7 +86,7 @@ fn ar_has_the_members_and_pads_an_odd_size() {
 
 #[test]
 fn pcapng_has_the_section_the_interface_and_the_packets() {
-    let v = decode("pcapng", "sample.pcapng");
+    let v = decode_with_gallery("pcapng", "sample.pcapng");
     let blocks = v["blocks"].as_array().unwrap();
     assert_eq!(blocks.len(), 4);
     let section = &blocks[0]["body"];
@@ -88,13 +103,12 @@ fn pcapng_has_the_section_the_interface_and_the_packets() {
     assert_eq!(interface["snap_len"], 65535);
     let packet = &blocks[2]["body"];
     assert_eq!(packet["interface_id"], 0);
-    assert_eq!(packet["captured_len"], 29);
-    assert_eq!(packet["original_len"], 29);
+    assert_eq!(packet["captured_len"], 57);
+    assert_eq!(packet["original_len"], 57);
     assert_eq!(packet["timestamp"], (0x0005_E2F6_u64 << 32) | 0x1234_5678);
-    assert_eq!(packet["packet"]["len"], 29);
     assert_eq!(
         packet["packet_padding"]["len"], 3,
-        "29 bytes are padded to 32"
+        "57 bytes are padded to 60"
     );
     let simple = &blocks[3]["body"];
     assert_eq!(simple["original_len"], 4);
@@ -102,8 +116,26 @@ fn pcapng_has_the_section_the_interface_and_the_packets() {
 }
 
 #[test]
+fn pcapng_reads_the_bytes_of_a_packet_with_the_type_of_its_link() {
+    let v = decode_with_gallery("pcapng", "sample.pcapng");
+    let blocks = v["blocks"].as_array().unwrap();
+    let packet = &blocks[2]["body"];
+    // link type 1 is Ethernet: the frame, with the IPv4 packet and the UDP datagram in it
+    assert_eq!(packet["link_code"], 1);
+    let frame = &packet["packet"];
+    assert_eq!(frame["src_mac"]["hex"], "020000000001");
+    assert_eq!(name_of(&frame["ether_type_1"]), "ipv4");
+    let ip = &frame["body"];
+    assert_eq!(ip["total_length"], 43);
+    assert_eq!(ip["protocol"], 17);
+    assert!(ip["body"].is_object(), "the IPv4 packet has its body read");
+    // a simple packet is not decoded
+    assert_eq!(blocks[3]["body"]["packet"]["len"], 4);
+}
+
+#[test]
 fn pcapng_options_are_entries_with_decoded_values() {
-    let v = decode("pcapng", "sample.pcapng");
+    let v = decode_with_gallery("pcapng", "sample.pcapng");
     let blocks = v["blocks"].as_array().unwrap();
     let entries = |block: usize| {
         blocks[block]["body"]["options"]["entries"]
