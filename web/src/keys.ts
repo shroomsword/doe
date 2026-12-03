@@ -11,6 +11,7 @@ export type Action =
   | 'theme'
   | 'open-file'
   | 'open-schema'
+  | 'new-schema'
   | 'browse'
   | 'reload-types'
   | 'imports'
@@ -78,6 +79,7 @@ export const KEYS: readonly Key[] = [
   { key: 'T', action: 'theme', label: 'Choose a theme' },
   { key: 'o', action: 'open-file', label: 'Open a file to parse' },
   { key: 'O', action: 'open-schema', label: 'Open a schema file' },
+  { key: 'n', action: 'new-schema', label: 'Start a new schema: empty the editor and forget the imports (asks first when there is work to lose)' },
   { key: 't', action: 'browse', label: 'Browse the types and schemas, and load one' },
   { key: 'L', action: 'reload-types', label: 'Read the type libraries of this machine again (with doe --ide)' },
   { key: 'i', action: 'imports', label: 'Add imports' },

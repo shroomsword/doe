@@ -1103,6 +1103,7 @@ export class App {
     const buttons: Record<string, Action> = {
       'open-input': 'open-file',
       'open-schema': 'open-schema',
+      'new-schema': 'new-schema',
       'add-files': 'imports',
       browse: 'browse',
       detect: 'detect',
@@ -1899,6 +1900,9 @@ export class App {
       case 'open-file':
         click('open-input');
         break;
+      case 'new-schema':
+        this.newSchema();
+        break;
       case 'open-schema':
         click('open-schema');
         break;
@@ -2171,6 +2175,13 @@ export class App {
       });
     };
     element('browse').addEventListener('click', () => this.browseTypes());
+    element('new-schema').addEventListener('click', () => this.newSchema());
+    element('new-go').addEventListener('click', () => {
+      element<HTMLDialogElement>('new-dialog').close();
+      this.startNewSchema();
+    });
+    element('new-cancel').addEventListener('click', () => element<HTMLDialogElement>('new-dialog').close());
+    element('new-close').addEventListener('click', () => element<HTMLDialogElement>('new-dialog').close());
     input('open-schema', (files) => void this.openSchema(files[0]));
     input('add-files', (files) => void this.addFiles(files));
     input('open-input', (files) => void this.openInput(files[0]));
@@ -2224,6 +2235,38 @@ export class App {
     const others = files.filter((file) => !isSchemaFile(file.name));
     if (schemas.length > 0) await this.addFiles(schemas);
     if (others[0]) await this.openInput(others[0]);
+  }
+
+  /** Start a new schema: at once when nothing would be lost, else after a question. */
+  private newSchema(): void {
+    const imports = this.ownImports();
+    const main = this.mainText.trim() !== '' && (this.mainOrigin === 'typed' || this.mainOrigin === 'file' || this.mainOrigin === 'added');
+    if (!main && imports === 0) {
+      this.startNewSchema();
+      return;
+    }
+    const lost = [main ? 'The text in the editor' : null, imports > 0 ? `${main ? 'the' : 'The'} ${imports} imported file${imports === 1 ? '' : 's'}` : null].filter((part) => part !== null).join(' and ');
+    element('new-text').textContent = `${lost} will be discarded. This cannot be undone.`;
+    element<HTMLDialogElement>('new-dialog').showModal();
+  }
+
+  /** How many imported files are the person's own (typed or added), which no library or gallery could give back. */
+  private ownImports(): number {
+    return [...this.files.keys()].filter((name) => {
+      const origin = this.origins.get(name) ?? 'added';
+      return origin !== 'gallery' && origin !== 'library' && origin !== 'bundled';
+    }).length;
+  }
+
+  /** Empty the editor and forget the imports, the path, the type to parse with and the radix choices of fields. The opened file stays. */
+  private startNewSchema(): void {
+    this.touched = true;
+    this.loadedType = null;
+    this.applyWork({ schema: '', files: {}, path: 'main.ksy' });
+    this.refreshNow();
+    this.persist();
+    this.say('Started a new schema');
+    this.editor.focus();
   }
 
   async openSchema(file: File | undefined): Promise<void> {

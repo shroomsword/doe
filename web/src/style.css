@@ -295,8 +295,9 @@ section:focus-within > .pane-title { box-shadow: inset 0 -2px 0 var(--accent); }
 #keys-table tr.unavailable { color: var(--muted); }
 #keys-table .why { font-size: .85em; }
 kbd { font-family: var(--mono); font-size: .9em; padding: 0 5px; border: 1px solid var(--line); border-radius: 3px; background: var(--panel); }
-#panes-dialog { width: min(22rem, calc(100vw - 32px)); padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: inherit; }
-#panes-dialog::backdrop { background: rgba(0, 0, 0, .4); }
+#new-dialog, #panes-dialog { width: min(22rem, calc(100vw - 32px)); padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: inherit; }
+#new-dialog::backdrop, #panes-dialog::backdrop { background: rgba(0, 0, 0, .4); }
+#new-body { padding: 8px 14px 14px; }
 #panes-body { padding: 4px 12px 12px; }
 #panes-list { list-style: none; margin: 0 0 8px; padding: 0; }
 #panes-list li { padding: 3px 0; }
