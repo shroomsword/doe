@@ -15,6 +15,7 @@ export const ORIGIN_LABEL: Record<Origin, string> = {
   gallery: 'Kaitai Struct gallery',
   library: 'type library of this machine',
   bundled: 'doe type library',
+  browser: 'type library in this browser',
 };
 
 /** Whether the text can be changed here: the main schema, and what the person added, can; what was fetched cannot, until a copy is made. */

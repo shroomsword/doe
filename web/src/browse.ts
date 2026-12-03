@@ -8,11 +8,24 @@ import type { HighlightStyle } from '@codemirror/language';
 import type { GalleryFormat } from './detect.js';
 import type { DetectWhy, Magic } from './doe.js';
 import { drawHighlighted, highlightStyle } from './highlight.js';
+import { LIBRARY_FOLDER, type LibraryFile, schemaId } from './library.js';
 import type { LocalType } from './local.js';
 import type { Row } from './schemas.js';
 import type { ThemeInfo } from './theme.js';
 
-export type Source = 'open' | 'library' | 'bundled' | 'gallery';
+export type Source = 'open' | 'browser' | 'library' | 'bundled' | 'gallery';
+
+/** What each source is called in the list and in the filter. */
+export const SOURCE_NAMES: Record<Source, string> = {
+  open: 'Editor',
+  browser: 'Browser',
+  library: 'System',
+  bundled: 'doe',
+  gallery: 'Kaitai',
+};
+
+/** The sources, in the order of the filter. */
+export const SOURCES: readonly Source[] = ['open', 'browser', 'library', 'bundled', 'gallery'];
 
 /** One type that can be used. */
 export interface Entry {
@@ -39,6 +52,10 @@ export interface Entry {
   current: boolean;
   /** An error that stops it being chosen, for an open schema that does not read. */
   error: string | null;
+  /** For a type of the browser library: the built-in types (as the list shows their paths) that it has the id of, and so hides. */
+  hides?: { path: string; source: Source }[];
+  /** For a built-in type: the type of the browser library that hides it, as the list shows its path. */
+  hiddenBy?: string;
 }
 
 /** The types of the open schemas. `parseType` is the one chosen to parse with, null for the schema's own. */
@@ -62,6 +79,47 @@ export function openEntries(rows: readonly Row[], parseType: string | null): Ent
     }
   }
   return out;
+}
+
+/** The types of the library kept in the browser. `currentPath` is the file of the main schema when it came from there. */
+export function browserEntries(files: readonly LibraryFile[], currentPath: string | null): Entry[] {
+  return files.map((file) => {
+    const base = file.path.split('/').pop() ?? file.path;
+    const doc = /^doc:[ \t]*(?![|>])(.+)$/m.exec(file.text)?.[1] ?? /^doc:[ \t]*[|>][-+]?[ \t]*\n[ \t]+(\S.*)$/m.exec(file.text)?.[1] ?? null;
+    const id = schemaId(file.text) ?? base.replace(/\.(ya?ml|ksy)$/i, '');
+    return {
+      source: 'browser',
+      id,
+      path: file.path,
+      doc: firstLine(doc),
+      // detection does not use the types of the browser library yet, so there is no signature to read
+      magic: [],
+      names: [id.toLowerCase(), base.toLowerCase()],
+      compileError: null,
+      verified: null,
+      current: currentPath === file.path,
+      error: null,
+    };
+  });
+}
+
+/** Mark the built-in types that a type of the browser library has the id of: the browser type wins, and both say so. */
+export function markShadows(entries: Entry[]): Entry[] {
+  const builtIn = entries.filter((e) => e.source === 'library' || e.source === 'bundled' || e.source === 'gallery');
+  for (const own of entries.filter((e) => e.source === 'browser')) {
+    const hidden = builtIn.filter((e) => e.id === own.id);
+    if (hidden.length > 0) own.hides = hidden.map((e) => ({ path: shownPath(e), source: e.source }));
+    for (const e of hidden) e.hiddenBy = shownPath(own);
+  }
+  return entries;
+}
+
+/** The sentence that the list opens with when types of the browser library hide built-in ones; empty when none do. */
+export function shadowSummary(entries: readonly Entry[]): string {
+  const hiding = entries.filter((e) => e.source === 'browser' && e.hides && e.hides.length > 0);
+  if (hiding.length === 0) return '';
+  const each = hiding.map((e) => `${e.id} hides ${(e.hides ?? []).map((hidden) => `${hidden.path} (${SOURCE_NAMES[hidden.source]})`).join(', ')}`);
+  return `${hiding.length} browser type${hiding.length === 1 ? '' : 's'} hide${hiding.length === 1 ? 's' : ''} built-in types: ${each.join('; ')}.`;
 }
 
 /** The types of the library of this machine. */
@@ -137,13 +195,15 @@ export function filterEntries(entries: readonly Entry[], text: string): Entry[] 
 
 const COLLATOR = new Intl.Collator('en', { numeric: true, sensitivity: 'base' });
 
-/** The path an entry shows, which says where the type is from: `open: ` for a schema in the editor, `local: ` and the last directory and file for the library of this machine, `library/…` for doe's own, the gallery's own directory and file. */
+/** The path an entry shows, which says where the type is from: `editor: ` for a schema in the editor, `browser/` and the path in the browser library, `system: ` and the last directory and file for the library of this machine, `library/…` for doe's own, the gallery's own directory and file. */
 export function shownPath(entry: Entry): string {
   switch (entry.source) {
     case 'open':
-      return `open: ${entry.path === '' ? '(editor)' : entry.path}`;
+      return `editor: ${entry.path === '' ? '(editor)' : entry.path}`;
+    case 'browser':
+      return `${LIBRARY_FOLDER}${entry.path}`;
     case 'library':
-      return `local: ${entry.path.split(/[\\/]/).filter((part) => part !== '').slice(-2).join('/')}`;
+      return `system: ${entry.path.split(/[\\/]/).filter((part) => part !== '').slice(-2).join('/')}`;
     default:
       return entry.path;
   }
@@ -169,6 +229,12 @@ export interface Handlers {
   pick(entry: Entry): void;
   /** The text of the schema of the entry, for reading. */
   text(entry: Entry): Promise<string>;
+  /** A type of the browser library was chosen to be edited. */
+  edit?(entry: Entry): void;
+  /** A type of the browser library was chosen to be renamed. */
+  rename?(entry: Entry): void;
+  /** A type of the browser library was chosen to be deleted. */
+  remove?(entry: Entry): void;
 }
 
 function make<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, className?: string): HTMLElementTagNameMap[K] {
@@ -186,6 +252,11 @@ export class TypeBrowser {
   private readonly note: HTMLElement;
   private readonly filter: HTMLInputElement;
   private readonly count: HTMLElement;
+  private readonly shadow: HTMLElement;
+  private readonly sourceButton: HTMLButtonElement;
+  private readonly sourceMenu: HTMLElement;
+  /** The sources that are shown; every one at first. */
+  private shown = new Set<Source>(SOURCES);
   private readonly list: HTMLElement;
   private readonly reader: HTMLElement;
   private readonly readerTitle: HTMLElement;
@@ -207,17 +278,29 @@ export class TypeBrowser {
     this.rankBox = find('#browse-rank');
     this.note = find('#browse-note');
     this.count = find('#browse-count');
+    this.shadow = find('#browse-shadow');
+    this.sourceButton = find('#browse-source-button');
+    this.sourceMenu = find('#browse-sources');
     this.list = find('#browse-list');
     this.reader = find('#browse-reader');
     this.readerTitle = find('#browse-reader-title');
     this.readerText = find('#browse-reader-text');
     this.filter.addEventListener('input', () => this.render());
+    this.sourceButton.addEventListener('click', () => this.toggleMenu());
+    this.sourceMenu.addEventListener('change', (event) => this.chooseSource(event.target as HTMLInputElement));
+    // the menu closes with a click anywhere else, and with Esc (which then does not close the dialog)
+    this.dialog.addEventListener('pointerdown', (event) => {
+      if (!this.sourceMenu.hidden && !(event.target as Element).closest('#browse-source-button, #browse-sources')) this.closeMenu();
+    });
     this.rankBox.addEventListener('change', () => void this.applyRanking());
     find('#browse-close').addEventListener('click', () => this.dialog.close());
     find('#browse-back').addEventListener('click', () => this.closeReader());
     // Esc leaves the text first, then the dialog
     this.dialog.addEventListener('cancel', (event) => {
-      if (!this.reader.hidden) {
+      if (!this.sourceMenu.hidden) {
+        event.preventDefault();
+        this.closeMenu();
+      } else if (!this.reader.hidden) {
         event.preventDefault();
         this.closeReader();
       }
@@ -236,6 +319,7 @@ export class TypeBrowser {
     this.rankBox.disabled = !this.handlers.canRank();
     this.rankBox.title = this.rankBox.disabled ? 'open a file first: the types are ranked by what it starts with' : 'show first the types that can be the type of the opened file';
     this.closeReader();
+    this.closeMenu();
     this.render();
     if (!this.dialog.open) this.dialog.showModal();
     // the type in use is in view in a long list
@@ -275,6 +359,47 @@ export class TypeBrowser {
     this.render();
   }
 
+  private toggleMenu(): void {
+    this.sourceMenu.hidden = !this.sourceMenu.hidden;
+    this.sourceButton.setAttribute('aria-expanded', String(!this.sourceMenu.hidden));
+  }
+
+  private closeMenu(): void {
+    this.sourceMenu.hidden = true;
+    this.sourceButton.setAttribute('aria-expanded', 'false');
+  }
+
+  /** A box of the menu was changed: one source, or all of them. */
+  private chooseSource(box: HTMLInputElement): void {
+    const source = box.dataset.source;
+    if (source === undefined) return;
+    if (source === 'all') this.shown = new Set(box.checked ? SOURCES : []);
+    else if (box.checked) this.shown.add(source as Source);
+    else this.shown.delete(source as Source);
+    this.render();
+  }
+
+  /** The menu: a box for each source, with how many types it has now, and one for all of them. */
+  private drawMenu(entries: readonly Entry[]): void {
+    const present = SOURCES.filter((source) => this.entries.some((e) => e.source === source));
+    const box = (source: string, label: string, checked: boolean, count: number | null): HTMLElement => {
+      const row = make('label');
+      const input = make('input');
+      input.type = 'checkbox';
+      input.dataset.source = source;
+      input.checked = checked;
+      row.append(input, make('span', label), ...(count === null ? [] : [make('span', String(count), 'browse-source-count')]));
+      return row;
+    };
+    const all = present.every((source) => this.shown.has(source));
+    this.sourceMenu.replaceChildren(
+      box('all', 'All sources', all, entries.length),
+      ...present.map((source) => box(source, SOURCE_NAMES[source], this.shown.has(source), entries.filter((e) => e.source === source).length)),
+    );
+    this.sourceButton.classList.toggle('active', !all);
+    this.sourceButton.title = all ? 'Filter the types by source' : `Filter the types by source (now: ${present.filter((s) => this.shown.has(s)).map((s) => SOURCE_NAMES[s]).join(', ') || 'none'})`;
+  }
+
   private closeReader(): void {
     this.reader.hidden = true;
     this.list.hidden = false;
@@ -289,8 +414,11 @@ export class TypeBrowser {
     if (this.rankBox.checked && !ranked) this.note.textContent = unknown > 0 ? `reading the signatures: ${this.entries.length - unknown} of ${this.entries.length}…` : 'ranking…';
     else if (unknown > 0) this.note.textContent = `reading the signatures: ${this.entries.length - unknown} of ${this.entries.length}…`;
     const source = ranked ? ranked.order.map((o) => this.entries[o.index]).filter((e): e is Entry => e !== undefined) : this.entries;
-    const kept = filterEntries(source, this.filter.value);
+    const named = filterEntries(source, this.filter.value);
+    this.drawMenu(named);
+    const kept = named.filter((entry) => this.shown.has(entry.source));
     this.count.textContent = `${kept.length} of ${this.entries.length}`;
+    this.shadow.textContent = shadowSummary(this.entries);
     this.list.replaceChildren();
     if (ranked) {
       this.note.textContent = `ranked by the opened file; ${ranked.excluded} left out because it does not start with their signature, ${this.entries.length - ranked.order.length - ranked.excluded} more because their name does not fit`;
@@ -320,6 +448,9 @@ export class TypeBrowser {
     const head = make('div', undefined, 'browse-head');
     head.append(make('strong', entry.id));
     if (entry.current) head.append(make('span', ' in use', 'browse-tag'));
+    if (entry.source === 'browser') head.append(make('span', 'browser', 'browse-chip browser'));
+    if (entry.hides && entry.hides.length > 0) head.append(make('span', `hides ${entry.hides.map((h) => h.path).join(', ')}`, 'browse-chip hides'));
+    if (entry.hiddenBy) head.append(make('span', `hidden by ${entry.hiddenBy}`, 'browse-chip hidden'));
     if (hasSignature(entry) === true) head.append(make('span', ' signature', 'browse-tag'));
     if (entry.verified) {
       const mark = make('span', entry.verified === 'real' ? ' ✓' : ' ○', 'browse-tag');
@@ -346,6 +477,26 @@ export class TypeBrowser {
     view.title = 'read the schema (read-only)';
     view.addEventListener('click', () => void this.view(entry));
     buttons.append(use, view);
+    if (entry.source === 'browser') {
+      const action = (text: string, title: string, run: ((entry: Entry) => void) | undefined): HTMLButtonElement => {
+        const button = make('button', text);
+        button.type = 'button';
+        button.title = title;
+        button.addEventListener('click', () => {
+          if (!run) return;
+          run(entry);
+        });
+        return button;
+      };
+      buttons.append(
+        action('Edit', 'open the type in the editor, to change it and save it again', (e) => {
+          this.dialog.close();
+          this.handlers.edit?.(e);
+        }),
+        action('Rename', 'give the type another name in the library', (e) => this.handlers.rename?.(e)),
+        action('Delete', 'take the type out of the library', (e) => this.handlers.remove?.(e)),
+      );
+    }
     item.append(buttons);
     return item;
   }

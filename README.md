@@ -1115,6 +1115,18 @@ link and of the saved work, and the status line says which type was parsed.
 
 *New schema* (the first button of the Schema pane, or `n`) empties the editor and forgets the imports, the path of the schema file, the type chosen in *Parse as* and the radix choices of fields; the file that is open stays. When the editor holds text that was typed or opened from a file, or there are imports that were added, it asks first and says that this cannot be undone; a schema that came from the gallery or a library can be fetched again, so nothing is asked for it.
 
+**The browser library** keeps types of the person's own in this browser (in IndexedDB; nothing is uploaded). *Save to the browser library* (the
+books icon in the title bar of the Schema pane) saves the main schema under its id, or another name (slashes make folders), and, as a choice that is on
+at first, the imports that were added with it; a name that is in the library already is a replacement. The types are listed in *Browse...* as the
+**Browser** source, with the path `browser/…`, and can be used, read, **edited** (opened in the editor, and saved again under the same name with
+no question), renamed and deleted. The list says which source each type is from: Editor (the open schemas), Browser, System (the library of the
+machine that runs `doe --ide`), doe (doe's own library) and Kaitai (the gallery); the filter button (a funnel) opens a list of boxes, one for each
+source, to show some of them. A type of the browser library that has the id of a built-in type **hides** it: the banner of the list says
+which, the browser type and the hidden one both have a chip, and the status line says it when the type in use is the one that hides. Types
+of the browser library are not used yet by detection (*Detect* and the *A* setting), and a built-in type that imports another is still read with
+the built-in one. When the browser will not keep the library (a private window, blocked or full storage) the list says so, and the library lasts until
+the page is closed or reloaded.
+
 The tools in the title bars of the Schema and Parsed panes (*Build*, *Open*, *Add imports*, *Browse...*, *Detect*) are icon buttons: pointing at one
 shows its name and what it does, and the key that does the same where it has one. *Open* in the Schema pane has a page with code brackets and
 *Open* in the Parsed pane a page with `01`; the *A* beside *Detect* is the setting that detects the schema when a file is opened.

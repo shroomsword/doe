@@ -75,16 +75,16 @@ test('the list is one list in alphabetical order by name, then path: case and ac
     entry('Tar', 'open', 'mine.ksy'),
   ];
   expect(names(sorted(shuffled))).toEqual([
-    'apple local: types/apple.yaml',
+    'apple system: types/apple.yaml',
     'Bee a/Bee.ksy',
     'élan x/elan.ksy',
     // 2 before 10, and a number before a letter
     't2 library/t2.yaml',
     't10 library/t10.yaml',
-    // the same name: told apart by the path ("library/" before "open: ")
+    // the same name: told apart by the path ("editor: " before "library/")
+    'tar editor: (editor)',
+    'Tar editor: mine.ksy',
     'tar library/tar.yaml',
-    'tar open: (editor)',
-    'Tar open: mine.ksy',
     'zip archive/zip.ksy',
   ]);
   // total: the same list from any order
@@ -92,7 +92,7 @@ test('the list is one list in alphabetical order by name, then path: case and ac
   expect(compareEntries(shuffled[0]!, shuffled[0]!)).toBe(0);
   // the filter finds a source by its path
   expect(filterEntries(shuffled, 'library/').map((e) => e.id).sort()).toEqual(['t10', 't2', 'tar']);
-  expect(filterEntries(shuffled, 'open:').map((e) => e.id).sort()).toEqual(['Tar', 'tar']);
+  expect(filterEntries(shuffled, 'editor:').map((e) => e.id).sort()).toEqual(['Tar', 'tar']);
   expect(filterEntries(shuffled, '.ksy').length).toBe(4);
 });
 
@@ -149,7 +149,7 @@ test('the viewer draws a schema with the colours of the editor, keeps its text a
   await expect(page.locator('#schemas li.schema')).toHaveCount(1);
   await page.click('#browse');
   const dialog = page.locator('#browse-dialog');
-  await dialog.locator('li', { hasText: 'open: ' }).first().locator('button', { hasText: 'View' }).click();
+  await dialog.locator('li', { hasText: 'editor: ' }).first().locator('button', { hasText: 'View' }).click();
   const text = page.locator('#browse-reader-text');
   await expect(text).toContainText('seq');
   // the text is the schema, unchanged
@@ -187,9 +187,9 @@ test('the dialog is one list with no group headings, alphabetical, with the sour
   const names = await dialog.locator('#browse-list li strong').allTextContents();
   expect(names.length).toBeGreaterThan(10);
   expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, 'en', { numeric: true, sensitivity: 'base' })));
-  // the open schema's types say "open:", the library's say "library/"
+  // the open schema's types say "editor:", the library's say "library/"
   const paths = await dialog.locator('#browse-list .browse-path').allTextContents();
-  expect(paths.some((p) => p.startsWith('open: '))).toBe(true);
+  expect(paths.some((p) => p.startsWith('editor: '))).toBe(true);
   expect(paths.some((p) => p.startsWith('library/'))).toBe(true);
   expect(await dialog.locator('li.current').count()).toBe(1);
   await expect(dialog.locator('li.current')).toBeInViewport();
@@ -199,8 +199,8 @@ test('the dialog is one list with no group headings, alphabetical, with the sour
   expect(library.length).toBeGreaterThan(5);
   expect(library.every((p) => p.startsWith('library/'))).toBe(true);
   await expect(page.locator('#browse-count')).toHaveText(`${library.length} of ${names.length}`);
-  await page.fill('#browse-filter', 'open:');
-  expect((await dialog.locator('#browse-list .browse-path').allTextContents()).every((p) => p.startsWith('open: '))).toBe(true);
+  await page.fill('#browse-filter', 'editor:');
+  expect((await dialog.locator('#browse-list .browse-path').allTextContents()).every((p) => p.startsWith('editor: '))).toBe(true);
 });
 
 test("the dialog lists the types of doe's own library with a library/ path", async ({ page }) => {
