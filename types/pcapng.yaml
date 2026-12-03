@@ -336,7 +336,7 @@ types:
       - id: packets
         type: u8
   raw_ip_packet:
-    doc: An IP packet with no link-layer header (link type 101): IPv4 or IPv6, by the version in the first four bits.
+    doc: An IP packet with no link-layer header (link type 101), IPv4 or IPv6 by the version in the first four bits.
     seq:
       - id: body
         size-eos: true
