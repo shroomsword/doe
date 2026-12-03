@@ -92,9 +92,52 @@ fn pcapng_has_the_section_the_interface_and_the_packets() {
     assert_eq!(packet["original_len"], 29);
     assert_eq!(packet["timestamp"], (0x0005_E2F6_u64 << 32) | 0x1234_5678);
     assert_eq!(packet["packet"]["len"], 29);
+    assert_eq!(
+        packet["packet_padding"]["len"], 3,
+        "29 bytes are padded to 32"
+    );
     let simple = &blocks[3]["body"];
     assert_eq!(simple["original_len"], 4);
     assert_eq!(blocks[3]["block_length"], blocks[3]["block_length_again"]);
+}
+
+#[test]
+fn pcapng_options_are_entries_with_decoded_values() {
+    let v = decode("pcapng", "sample.pcapng");
+    let blocks = v["blocks"].as_array().unwrap();
+    let entries = |block: usize| {
+        blocks[block]["body"]["options"]["entries"]
+            .as_array()
+            .unwrap()
+    };
+
+    // the section header: the application (3 bytes, so 1 byte of padding), a comment, and the end
+    let section = entries(0);
+    let codes: Vec<&str> = section.iter().map(|e| name_of(&e["code"])).collect();
+    assert_eq!(codes, ["userappl", "comment", "endofopt"]);
+    assert_eq!(section[0]["value"]["text"], "doe");
+    assert_eq!(section[0]["padding"]["len"], 1);
+    assert_eq!(section[1]["value"]["text"], "a capture made for tests");
+    assert!(section[1]["padding"].is_null(), "24 bytes need no padding");
+    assert_eq!(section[2]["len_value"], 0);
+
+    // the interface: a name, the time resolution, the speed, and the end
+    let interface = entries(1);
+    let codes: Vec<&str> = interface.iter().map(|e| name_of(&e["code"])).collect();
+    assert_eq!(codes, ["name", "tsresol", "speed", "endofopt"]);
+    assert_eq!(interface[0]["value"]["text"], "eth0");
+    assert_eq!(interface[1]["value"]["exponent"], 6);
+    assert_eq!(interface[1]["value"]["power_of_two"], false);
+    assert_eq!(interface[2]["value"]["bits_per_second"], 1_000_000_000_u64);
+    // the padding of the value of the resolution (1 byte, so 3 of padding)
+    assert_eq!(interface[1]["padding"]["len"], 3);
+
+    // the enhanced packet: a comment, its flags, and the end
+    let packet = entries(2);
+    let codes: Vec<&str> = packet.iter().map(|e| name_of(&e["code"])).collect();
+    assert_eq!(codes, ["comment", "flags", "endofopt"]);
+    assert_eq!(packet[0]["value"]["text"], "first packet");
+    assert_eq!(packet[1]["value"]["flags"], 1);
 }
 
 #[test]

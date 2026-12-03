@@ -5,9 +5,13 @@ doc: |
 #   big-endian one is refused): section header (version, section length), interface description (link type,
 #   snap length), enhanced packet (interface, 64-bit timestamp, captured and original lengths, the packet bytes)
 #   and simple packet blocks; any other block (name resolution, statistics, custom, decryption secrets) is read as
-#   its type and its bytes. The options of the blocks are bytes.
+#   its type and its bytes. The options of the section header, the interface description and the enhanced packet
+#   are lists of entries (code, length, value, the padding to four bytes) with the common codes named and decoded:
+#   comments, hardware, operating system and application as text; an interface's name, description, addresses,
+#   speed, time resolution, filter, FCS length and time offset; a packet's flags, hash and drop count. A code
+#   that is not listed is kept as its bytes, and so are the options of the other blocks.
 # Limits: only little-endian files; the packet bytes are not decoded (the `ethernet_frame` of the gallery reads
-#   them); options are not decoded.
+#   them); the time resolution of an interface (`if_tsresol`) is read, but `timestamp` does not use it.
 # Specification: IETF draft-ietf-opsawg-pcapng, "PCAP Next Generation (pcapng) Capture File Format".
 meta:
   id: pcapng
@@ -17,6 +21,35 @@ seq:
     type: block
     repeat: eos
 enums:
+  shb_option_code:
+    0: endofopt
+    1: comment
+    2: hardware
+    3: os
+    4: userappl
+  if_option_code:
+    0: endofopt
+    1: comment
+    2: name
+    3: description
+    4: ipv4addr
+    5: ipv6addr
+    6: macaddr
+    7: euiaddr
+    8: speed
+    9: tsresol
+    10: tzone
+    11: filter
+    12: os
+    13: fcslen
+    14: tsoffset
+    15: hardware
+  epb_option_code:
+    0: endofopt
+    1: comment
+    2: flags
+    3: hash
+    4: dropcount
   link_type:
     0: null_loopback
     1: ethernet
@@ -57,6 +90,7 @@ types:
       - id: section_length
         type: s8
       - id: options
+        type: shb_options
         size-eos: true
   interface_description:
     seq:
@@ -68,6 +102,7 @@ types:
       - id: snap_len
         type: u4
       - id: options
+        type: if_options
         size-eos: true
   enhanced_packet:
     seq:
@@ -83,8 +118,12 @@ types:
         type: u4
       - id: packet
         size: captured_len
-      - id: rest
-        doc: The padding to a multiple of four bytes, and the options.
+      - id: packet_padding
+        doc: The padding of the packet bytes to a multiple of four.
+        size: (4 - captured_len % 4) % 4
+        if: captured_len % 4 != 0
+      - id: options
+        type: epb_options
         size-eos: true
     instances:
       timestamp:
@@ -100,3 +139,174 @@ types:
     seq:
       - id: body
         size-eos: true
+  # The options. Each entry is a code, the length of its value, the value and the padding of the value to a multiple
+  # of four bytes. The codes mean different things in each kind of block, so each kind has its own entries; the list
+  # ends with an entry of code 0 (`endofopt`), which is read like the others.
+  shb_options:
+    seq:
+      - id: entries
+        type: shb_option
+        repeat: eos
+  shb_option:
+    seq:
+      - id: code
+        type: u2
+        enum: shb_option_code
+      - id: len_value
+        type: u2
+      - id: value
+        size: len_value
+        type:
+          switch-on: code
+          cases:
+            'shb_option_code::comment': utf8_text
+            'shb_option_code::hardware': utf8_text
+            'shb_option_code::os': utf8_text
+            'shb_option_code::userappl': utf8_text
+            _: raw
+      - id: padding
+        size: (4 - len_value % 4) % 4
+        if: len_value % 4 != 0
+  if_options:
+    seq:
+      - id: entries
+        type: if_option
+        repeat: eos
+  if_option:
+    seq:
+      - id: code
+        type: u2
+        enum: if_option_code
+      - id: len_value
+        type: u2
+      - id: value
+        size: len_value
+        type:
+          switch-on: code
+          cases:
+            'if_option_code::comment': utf8_text
+            'if_option_code::name': utf8_text
+            'if_option_code::description': utf8_text
+            'if_option_code::ipv4addr': ipv4_address
+            'if_option_code::ipv6addr': ipv6_address
+            'if_option_code::macaddr': mac_address
+            'if_option_code::euiaddr': eui_address
+            'if_option_code::speed': speed
+            'if_option_code::tsresol': time_resolution
+            'if_option_code::tzone': time_zone
+            'if_option_code::filter': capture_filter
+            'if_option_code::os': utf8_text
+            'if_option_code::fcslen': fcs_length
+            'if_option_code::tsoffset': time_offset
+            'if_option_code::hardware': utf8_text
+            _: raw
+      - id: padding
+        size: (4 - len_value % 4) % 4
+        if: len_value % 4 != 0
+  epb_options:
+    seq:
+      - id: entries
+        type: epb_option
+        repeat: eos
+  epb_option:
+    seq:
+      - id: code
+        type: u2
+        enum: epb_option_code
+      - id: len_value
+        type: u2
+      - id: value
+        size: len_value
+        type:
+          switch-on: code
+          cases:
+            'epb_option_code::comment': utf8_text
+            'epb_option_code::flags': packet_flags
+            'epb_option_code::hash': packet_hash
+            'epb_option_code::dropcount': drop_count
+            _: raw
+      - id: padding
+        size: (4 - len_value % 4) % 4
+        if: len_value % 4 != 0
+  # The values of the options.
+  utf8_text:
+    seq:
+      - id: text
+        type: str
+        size-eos: true
+        encoding: UTF-8
+  raw:
+    seq:
+      - id: bytes
+        size-eos: true
+  ipv4_address:
+    seq:
+      - id: address
+        size: 4
+      - id: netmask
+        size: 4
+  ipv6_address:
+    seq:
+      - id: address
+        size: 16
+      - id: prefix_length
+        type: u1
+  mac_address:
+    seq:
+      - id: address
+        size: 6
+  eui_address:
+    seq:
+      - id: address
+        size: 8
+  speed:
+    seq:
+      - id: bits_per_second
+        type: u8
+  time_resolution:
+    seq:
+      - id: raw
+        type: u1
+    instances:
+      power_of_two:
+        value: (raw & 0x80) != 0
+        doc: When set, a tick is 2 to the minus `exponent` seconds; else 10 to the minus `exponent` seconds (6 is microseconds, the default).
+      exponent:
+        value: raw & 0x7f
+  time_zone:
+    seq:
+      - id: raw
+        type: u4
+        doc: The draft calls it the time zone for GMT support and gives no layout; it is kept as the number.
+  capture_filter:
+    seq:
+      - id: kind
+        type: u1
+        doc: 0 is a libpcap filter string, 1 a BPF program.
+      - id: filter
+        size-eos: true
+  fcs_length:
+    seq:
+      - id: bits
+        type: u1
+        doc: The number of bits of frame check sequence that the interface adds to each packet (0 when none).
+  time_offset:
+    seq:
+      - id: seconds
+        type: s8
+  packet_flags:
+    seq:
+      - id: flags
+        type: u4
+        doc: Bits 0 and 1 are the direction (1 inbound, 2 outbound), 2 to 4 the reception type, 5 to 8 the FCS length, and the upper half the link-layer errors.
+  packet_hash:
+    seq:
+      - id: algorithm
+        type: u1
+        doc: 0 is 2's complement, 1 XOR, 2 CRC32, 3 MD5, 4 SHA-1, 5 Toeplitz.
+      - id: hash
+        size-eos: true
+  drop_count:
+    seq:
+      - id: packets
+        type: u8
