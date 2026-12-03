@@ -2391,6 +2391,11 @@ what was changed (`note`) for each theme.
 | `solarized-dark` | Solarized Dark | dark | Ethan Schoonover | MIT |
 | `solarized-light` | Solarized Light | light | Ethan Schoonover | MIT |
 | `tokyo-night` | Tokyo Night | dark | enkia | MIT |
+| `tomorrow` | Tomorrow | light | Chris Kempson | MIT |
+| `tomorrow-night` | Tomorrow Night | dark | Chris Kempson | MIT |
+| `tomorrow-night-blue` | Tomorrow Night Blue | dark | Chris Kempson | MIT |
+| `tomorrow-night-bright` | Tomorrow Night Bright | dark | Chris Kempson | MIT |
+| `tomorrow-night-eighties` | Tomorrow Night Eighties | dark | Chris Kempson | MIT |
 | `vimbones-dark` | Vimbones Dark | dark | mcchrish | MIT |
 | `vimbones-light` | Vimbones Light | light | mcchrish | MIT |
 | `zenbones-dark` | Zenbones Dark | dark | mcchrish | MIT |
