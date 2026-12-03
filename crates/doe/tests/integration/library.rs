@@ -137,7 +137,7 @@ fn pcapng_reads_the_bytes_of_a_packet_with_the_type_of_its_link() {
     assert_eq!(cooked["interface_id"], 1);
     assert_eq!(cooked["link_code"], 113);
     let sll = &cooked["packet"];
-    assert_eq!(name_of(&sll["packet_type"]), "to_us");
+    assert_eq!(name_of(&sll["packet_type"]), "to_this_host");
     assert_eq!(sll["protocol"], 0x0800);
     assert_eq!(sll["body"]["total_length"], 34);
     assert_eq!(sll["body"]["protocol"], 17);

@@ -69,11 +69,11 @@ enums:
     3: hash
     4: dropcount
   sll_packet_type:
-    0: to_us
+    0: to_this_host
     1: broadcast
     2: multicast
-    3: to_someone_else
-    4: sent_by_us
+    3: to_another_host
+    4: sent_by_this_host
   link_type:
     0: null_loopback
     1: ethernet
