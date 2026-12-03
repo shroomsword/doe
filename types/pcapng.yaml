@@ -10,12 +10,22 @@ doc: |
 #   comments, hardware, operating system and application as text; an interface's name, description, addresses,
 #   speed, time resolution, filter, FCS length and time offset; a packet's flags, hash and drop count. A code
 #   that is not listed is kept as its bytes, and so are the options of the other blocks.
-# Limits: only little-endian files; the packet bytes are not decoded (the `ethernet_frame` of the gallery reads
-#   them); the time resolution of an interface (`if_tsresol`) is read, but `timestamp` does not use it.
+#   The bytes of an enhanced packet are read with the gallery's `ethernet_frame` (link type 1) or, for raw IP
+#   (101), as `ipv4_packet` or `ipv6_packet` by the version in the first byte; any other link type, and a packet
+#   that was cut short (captured length under the original one), stay as bytes.
+# Limits: only little-endian files; the gallery's types must be on the include paths (`/network/...` imports: they
+#   are in the binary, and `doe --install-types` writes them); the interface of a packet is looked up as
+#   block `interface_id + 1`, which holds when the interface descriptions follow the section header, as they
+#   do in the files of the usual tools; the bytes of a simple packet are not decoded; the time resolution of an
+#   interface (`if_tsresol`) is read, but `timestamp` does not use it.
 # Specification: IETF draft-ietf-opsawg-pcapng, "PCAP Next Generation (pcapng) Capture File Format".
 meta:
   id: pcapng
   endian: le
+  imports:
+    - /network/ethernet_frame
+    - /network/ipv4_packet
+    - /network/ipv6_packet
 seq:
   - id: blocks
     type: block
@@ -118,6 +128,12 @@ types:
         type: u4
       - id: packet
         size: captured_len
+        type:
+          switch-on: link_code
+          cases:
+            1: ethernet_frame
+            101: raw_ip_packet
+            _: raw
       - id: packet_padding
         doc: The padding of the packet bytes to a multiple of four.
         size: (4 - captured_len % 4) % 4
@@ -126,6 +142,15 @@ types:
         type: epb_options
         size-eos: true
     instances:
+      link_code:
+        doc: |
+          The link type (a number of the `link_type` enum) of the interface that the packet names, taken from the block
+          after the section header and the interfaces before it; -1 when that block is not an interface description
+          or the packet was cut short, which leaves the bytes as they are.
+        value: >-
+          (captured_len == original_len and interface_id + 1 < _root.blocks.size and
+          _root.blocks[interface_id + 1].block_type == 1)
+          ? _root.blocks[interface_id + 1].body.as<interface_description>.link_type.to_i : -1
       timestamp:
         value: (timestamp_high << 32) | timestamp_low
         doc: In units of the interface's time resolution (microseconds unless it says otherwise).
@@ -310,3 +335,20 @@ types:
     seq:
       - id: packets
         type: u8
+  raw_ip_packet:
+    doc: An IP packet with no link-layer header (link type 101): IPv4 or IPv6, by the version in the first four bits.
+    seq:
+      - id: body
+        size-eos: true
+        type:
+          switch-on: version
+          cases:
+            4: ipv4_packet
+            6: ipv6_packet
+            _: raw
+    instances:
+      first_byte:
+        pos: 0
+        type: u1
+      version:
+        value: first_byte >> 4

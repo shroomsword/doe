@@ -64,8 +64,9 @@ def ar() -> bytes:
 
 
 def pcapng() -> bytes:
-    """A section header, an Ethernet interface and two packets (one enhanced, one simple), with options on the
-    first three blocks: one value whose length is not a multiple of four, so that it has padding."""
+    """A section header, an Ethernet interface and two packets (one enhanced, an Ethernet frame with an IPv4 and UDP
+    packet in it, and one simple), with options on the first three blocks: one value whose length is not a multiple
+    of four, so that it has padding."""
 
     def block(kind: int, body: bytes) -> bytes:
         body += b"\0" * (-len(body) % 4)
@@ -91,7 +92,10 @@ def pcapng() -> bytes:
         + option(8, struct.pack("<Q", 1_000_000_000))
         + end,
     )
-    packet = bytes.fromhex("ffffffffffff" "020000000001" "0800") + b"doe test packet"
+    payload = b"doe test packet"
+    udp = struct.pack(">HHHH", 40000, 53, 8 + len(payload), 0) + payload
+    ipv4 = struct.pack(">BBHHHBBH", 0x45, 0, 20 + len(udp), 1, 0, 64, 17, 0) + bytes([192, 0, 2, 1, 192, 0, 2, 2]) + udp
+    packet = bytes.fromhex("ffffffffffff" "020000000001" "0800") + ipv4
     enhanced = block(
         6,
         struct.pack("<IIIII", 0, 0x0005_E2F6, 0x1234_5678, len(packet), len(packet))
