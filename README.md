@@ -2379,6 +2379,9 @@ what was changed (`note`) for each theme.
 | `nord` | Nord | dark | Sven Greb (Arctic Ice Studio) | MIT |
 | `one-dark` | One Dark | dark | GitHub (Atom) | MIT |
 | `one-light` | One Light | light | GitHub (Atom) | MIT |
+| `rose-pine` | Rosé Pine | dark | Rosé Pine | MIT |
+| `rose-pine-dawn` | Rosé Pine Dawn | light | Rosé Pine | MIT |
+| `rose-pine-moon` | Rosé Pine Moon | dark | Rosé Pine | MIT |
 | `seafoam-pastel` | Seafoam Pastel | dark | iTerm2 Color Schemes | MIT |
 | `seoul256-dark` | seoul256 Dark | dark | Junegunn Choi | MIT |
 | `seoul256-light` | seoul256 Light | light | Junegunn Choi | MIT |
