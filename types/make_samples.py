@@ -110,7 +110,7 @@ def pcapng() -> bytes:
         )
 
     ethernet = bytes.fromhex("ffffffffffff" "020000000001" "0800") + udp_in_ipv4(b"doe test packet")
-    # packet type 0 (to us), ARPHRD_ETHER, an address of 6 bytes in 8, protocol 0x0800 (IPv4)
+    # packet type 0 (to this host), ARPHRD_ETHER, an address of 6 bytes in 8, protocol 0x0800 (IPv4)
     sll = struct.pack(">HHH", 0, 1, 6) + bytes.fromhex("020000000001") + b"\0\0" + struct.pack(">H", 0x0800) + udp_in_ipv4(b"cooked")
     short = bytes.fromhex("ffffffffffff" "020000000001" "0800") + udp_in_ipv4(b"abcd")
     simple = block(3, struct.pack("<I", len(short)) + short + b"\0" * (-len(short) % 4))
