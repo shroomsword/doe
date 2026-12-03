@@ -64,9 +64,9 @@ def ar() -> bytes:
 
 
 def pcapng() -> bytes:
-    """A section header, an Ethernet interface and two packets (one enhanced, an Ethernet frame with an IPv4 and UDP
-    packet in it, and one simple), with options on the first three blocks: one value whose length is not a multiple
-    of four, so that it has padding."""
+    """A section header and two interfaces (Ethernet and Linux cooked), with options on the first three blocks (one
+    value has a length that is not a multiple of four, so that it has padding), then three packets: an enhanced
+    one on each interface, with an IPv4 and UDP packet in them, and a simple one (on the first interface)."""
 
     def block(kind: int, body: bytes) -> bytes:
         body += b"\0" * (-len(body) % 4)
@@ -92,21 +92,29 @@ def pcapng() -> bytes:
         + option(8, struct.pack("<Q", 1_000_000_000))
         + end,
     )
-    payload = b"doe test packet"
-    udp = struct.pack(">HHHH", 40000, 53, 8 + len(payload), 0) + payload
-    ipv4 = struct.pack(">BBHHHBBH", 0x45, 0, 20 + len(udp), 1, 0, 64, 17, 0) + bytes([192, 0, 2, 1, 192, 0, 2, 2]) + udp
-    packet = bytes.fromhex("ffffffffffff" "020000000001" "0800") + ipv4
-    enhanced = block(
-        6,
-        struct.pack("<IIIII", 0, 0x0005_E2F6, 0x1234_5678, len(packet), len(packet))
-        + packet
-        + b"\0" * (-len(packet) % 4)
-        + option(1, b"first packet")
-        + option(2, struct.pack("<I", 1))
-        + end,
-    )
-    simple = block(3, struct.pack("<I", 4) + b"abcd")
-    return header + interface + enhanced + simple
+    cooked = block(1, struct.pack("<HHI", 113, 0, 65535) + option(2, b"any") + end)
+
+    def udp_in_ipv4(payload: bytes) -> bytes:
+        udp = struct.pack(">HHHH", 40000, 53, 8 + len(payload), 0) + payload
+        return struct.pack(">BBHHHBBH", 0x45, 0, 20 + len(udp), 1, 0, 64, 17, 0) + bytes([192, 0, 2, 1, 192, 0, 2, 2]) + udp
+
+    def enhanced(interface_id: int, packet: bytes, low: int) -> bytes:
+        return block(
+            6,
+            struct.pack("<IIIII", interface_id, 0x0005_E2F6, low, len(packet), len(packet))
+            + packet
+            + b"\0" * (-len(packet) % 4)
+            + option(1, b"first packet" if interface_id == 0 else b"cooked")
+            + option(2, struct.pack("<I", 1))
+            + end,
+        )
+
+    ethernet = bytes.fromhex("ffffffffffff" "020000000001" "0800") + udp_in_ipv4(b"doe test packet")
+    # packet type 0 (to us), ARPHRD_ETHER, an address of 6 bytes in 8, protocol 0x0800 (IPv4)
+    sll = struct.pack(">HHH", 0, 1, 6) + bytes.fromhex("020000000001") + b"\0\0" + struct.pack(">H", 0x0800) + udp_in_ipv4(b"cooked")
+    short = bytes.fromhex("ffffffffffff" "020000000001" "0800") + udp_in_ipv4(b"abcd")
+    simple = block(3, struct.pack("<I", len(short)) + short + b"\0" * (-len(short) % 4))
+    return header + interface + cooked + enhanced(0, ethernet, 0x1234_5678) + enhanced(1, sll, 0x1234_5679) + simple
 
 
 def leb128(n: int) -> bytes:
