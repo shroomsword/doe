@@ -2357,6 +2357,7 @@ what was changed (`note`) for each theme.
 
 | Id | Name | Variant | Author | Licence |
 |---|---|---|---|---|
+| `apprentice` | Apprentice | dark | Romain Lafourcade | MIT |
 | `catppuccin-frappe` | Catppuccin Frappé | dark | Catppuccin | MIT |
 | `catppuccin-latte` | Catppuccin Latte | light | Catppuccin | MIT |
 | `catppuccin-macchiato` | Catppuccin Macchiato | dark | Catppuccin | MIT |
