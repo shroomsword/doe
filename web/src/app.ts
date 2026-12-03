@@ -3,7 +3,7 @@
 // anywhere.
 
 import { CallEnded, DoeClient } from './client.js';
-import type { CompareList, CompareResponse, Diagnostic, Docs, ExportFormat, ExportResponse, InspectResponse, LanguageResponse, ParseResponse, Request, TraceNode } from './doe.js';
+import type { CompareList, CompareResponse, Diagnostic, Docs, ExportFormat, ExportResponse, InspectResponse, LanguageResponse, ParseResponse, Request, SignatureResponse, TraceNode } from './doe.js';
 import { SchemaEditor } from './editor.js';
 import { Help } from './help.js';
 import { type Action, type Needs, KEYS, byteQuery, findPattern, isField, keyName, keyOf } from './keys.js';
@@ -23,7 +23,7 @@ import { CUSTOM, SYSTEM, THEMES, Themes } from './theme.js';
 import { History, type Place, follow, startByte } from './pointers.js';
 import { COPY_FORMATS, COPY_LIMIT, copyText, pathText, resolvePath } from './copyas.js';
 import { Radixes, integerText, nextFieldRadix, nextRadix, radixInfo } from './radix.js';
-import { type Attempt, type Deps, type GalleryFormat, describe, detectGallery, galleryOrigin, isBundled } from './detect.js';
+import { BROWSER_BASE, type Attempt, type Deps, type GalleryFormat, describe, detectGallery, galleryOrigin, isBrowserPath, isBundled } from './detect.js';
 import { type Layer, MAX_LAYERS, describeLayers, payloadName } from './layers.js';
 import { GHOST_BASE, TreeView } from './tree.js';
 import { type Layout, type Mode, type PaneName, type Sizes, PANE_NAMES, applyLayout, currentMode, defaultLayout, dockOf, isDefault, loadLayout, saveLayout, shown, shownMovable, swapped, withDock, withSizes, withVisible } from './layout.js';
@@ -286,6 +286,7 @@ export class App {
     if (this.local) await this.showLocal(this.local);
     await this.loadGallery();
     this.browserLibrary = await BrowserLibrary.open();
+    this.libraryChanged();
     await this.restore();
     this.refresh();
     return this.client;
@@ -463,7 +464,8 @@ export class App {
         }
         return;
       }
-      if (!this.gallery) {
+      await this.browserFormatsReady;
+      if (!this.gallery && this.browserFormats.length === 0) {
         status.textContent = 'there is no gallery to look in';
         return;
       }
@@ -477,7 +479,8 @@ export class App {
         this.layerIndex = 0;
         this.renderLayers();
         this.refreshNow();
-        status.textContent = `detected ${format.id} (${found.attempts.length} tried)`;
+        const hides = isBrowserPath(format.path) ? this.builtInWith(format.id) : [];
+        status.textContent = `detected ${format.id} (${found.attempts.length} tried)${hides.length > 0 ? ` · ${format.path} hides ${hides.join(', ')}` : ''}`;
         this.showDetectReport(`${format.id} parses the file`, lines, false);
         // a file that holds another file (a .tar.gz) is shown as that file
         await this.followPayload(work, format.id, run);
@@ -499,10 +502,16 @@ export class App {
   /** What the detection needs from the page. */
   private galleryDeps(run: { cancelled: boolean }): Deps {
     const status = element('status');
+    // a type of the browser library wins over the built-in types of its id
+    const hidden = new Set(this.browserFormats.map((format) => format.id));
     return {
-      formats: this.gallery?.formats ?? [],
+      formats: [...this.browserFormats, ...(this.gallery?.formats ?? []).filter((format) => !hidden.has(format.id))],
       order: (sources, name, every) => this.client.order(sources, name, every),
-      fetchText: (path) => this.fetchGallery(path),
+      fetchText: (path) => {
+        if (!isBrowserPath(path)) return this.fetchGallery(path);
+        const text = this.browserLibrary?.get(path.slice(BROWSER_BASE.length));
+        return text === undefined ? Promise.reject(new Error(`${path} is not in the browser library any more`)) : Promise.resolve(text);
+      },
       parse: (request) => this.client.parse(request),
       progress: (text) => {
         status.textContent = text;
@@ -513,13 +522,15 @@ export class App {
 
   /** The work that opens a format of the gallery (or of doe's own library) with the files it imports. */
   private galleryWork(path: string, text: string, files: Record<string, string>): Work {
+    // the types of the browser library are in the schema's own files without the folder that detection gives them
+    const strip = (name: string): string => (isBrowserPath(name) ? name.slice(BROWSER_BASE.length) : name);
     return {
       schema: text,
-      files,
-      path,
+      files: Object.fromEntries(Object.entries(files).map(([name, content]) => [strip(name), content])),
+      path: strip(path),
       include_paths: [''],
       origin: galleryOrigin(path),
-      origins: Object.fromEntries(Object.keys(files).map((file) => [file, galleryOrigin(file)])),
+      origins: Object.fromEntries(Object.keys(files).map((file) => [strip(file), galleryOrigin(file)])),
     };
   }
 
@@ -2329,6 +2340,58 @@ export class App {
     this.persist();
   }
 
+  // detection with the types of the library
+
+  /** The types of the library as formats for detection, with their signatures, and what was found out about each (by library path). */
+  private browserFormats: GalleryFormat[] = [];
+  private browserSignatures = new Map<string, SignatureResponse>();
+  /** The signatures that were read, by the file and what it imports, so that a library that did not change is not compiled again. */
+  private readonly signatureCache = new Map<string, SignatureResponse>();
+  private browserFormatsReady: Promise<void> = Promise.resolve();
+
+  /** The library changed: read the signatures of its types again (the ones that did not change are kept). */
+  private libraryChanged(): void {
+    this.browserFormatsReady = this.browserFormatsReady.then(() => this.readBrowserFormats()).catch(() => undefined);
+  }
+
+  private async readBrowserFormats(): Promise<void> {
+    const library = this.browserLibrary;
+    const formats: GalleryFormat[] = [];
+    const signatures = new Map<string, SignatureResponse>();
+    for (const file of library?.list() ?? []) {
+      if (!library) break;
+      const imports = library.importsOf(file.path);
+      const files = Object.fromEntries(imports.map((path) => [path, library.get(path) ?? '']));
+      const key = [file.path, file.text, ...Object.values(files)].join('\u0000');
+      let answer = this.signatureCache.get(key);
+      if (!answer) {
+        try {
+          answer = await this.client.signature({ schema: file.text, files, path: file.path, include_paths: [''] });
+        } catch {
+          continue;
+        }
+        this.signatureCache.set(key, answer);
+      }
+      signatures.set(file.path, answer);
+      if (!answer.ok) continue;
+      const id = schemaId(file.text) ?? (file.path.split('/').pop() ?? file.path).replace(/\.(ya?ml|ksy)$/i, '');
+      formats.push({
+        path: `${BROWSER_BASE}${file.path}`,
+        id,
+        title: browserEntries([file], null)[0]?.doc ?? null,
+        imports: imports.map((path) => `${BROWSER_BASE}${path}`),
+        magic: answer.magic,
+        alternatives: answer.alternatives,
+        checks: answer.checks,
+        informative: answer.informative,
+        names: answer.names.length > 0 ? answer.names : [id.toLowerCase()],
+        base: BROWSER_BASE,
+      });
+    }
+    this.browserFormats = formats;
+    this.browserSignatures = signatures;
+  }
+
   private libraryFile(path: string): LibraryFile[] {
     const text = this.browserLibrary?.get(path);
     return text === undefined ? [] : [{ path, text }];
@@ -2441,6 +2504,7 @@ export class App {
     const choice = document.querySelector<HTMLInputElement>('input[name="import-conflict"]:checked')?.value;
     const result = await applyImport(plan, choice === 'both' || choice === 'skip' ? choice : 'replace', library);
     this.importing = null;
+    this.libraryChanged();
     element<HTMLDialogElement>('import-dialog').close();
     this.refreshBrowser();
     const said = [`${result.added} added`, `${result.replaced} replaced`, `${result.renamed} saved under another name`, `${result.skipped} skipped`].filter((text) => !text.startsWith('0 '));
@@ -2543,6 +2607,7 @@ export class App {
     if (ask.mode === 'delete') {
       if (ask.path) await library.remove(ask.path);
       if (this.libraryPath === ask.path) this.libraryPath = null;
+      this.libraryChanged();
       element<HTMLDialogElement>('library-dialog').close();
       this.refreshBrowser();
       this.say(`${ask.path ?? 'The type'} was taken out of the browser library`);
@@ -2559,6 +2624,7 @@ export class App {
         await library.rename(ask.path, path);
         if (this.libraryPath === ask.path) this.libraryPath = path;
       }
+      this.libraryChanged();
       element<HTMLDialogElement>('library-dialog').close();
       this.refreshBrowser();
       return;
@@ -2567,6 +2633,7 @@ export class App {
     const imports = element<HTMLInputElement>('library-imports').checked ? this.ownImportNames() : [];
     for (const name of imports) await library.put(name, this.files.get(name) ?? '');
     this.libraryPath = path;
+    this.libraryChanged();
     element<HTMLDialogElement>('library-dialog').close();
     this.refreshBrowser();
     const count = imports.length > 0 ? ` with ${imports.length} import${imports.length === 1 ? '' : 's'}` : '';
@@ -2683,6 +2750,20 @@ export class App {
     const changed = (): void => {
       if (this.browser.isOpen) this.browser.refresh(entries);
     };
+    const own = entries.filter((e) => e.source === 'browser');
+    if (own.length > 0) {
+      await this.browserFormatsReady;
+      for (const entry of own) {
+        const answer = this.browserSignatures.get(entry.path);
+        entry.magic = answer?.ok ? answer.magic : [];
+        entry.alternatives = answer?.ok ? answer.alternatives : [];
+        entry.checks = answer?.ok ? answer.checks : 0;
+        entry.informative = answer?.ok ? answer.informative : false;
+        if (answer?.ok) entry.names = [...new Set([...entry.names, ...answer.names])];
+        entry.compileError = answer && !answer.ok ? (answer.diagnostics[0]?.message ?? 'the schema does not compile') : null;
+      }
+      changed();
+    }
     const library = entries.filter((e) => e.source === 'library');
     const fromLibrary = this.local && library.length > 0 ? this.local.signatures().catch(() => []) : Promise.resolve([]);
     for (const entry of entries.filter((e) => e.source === 'open')) {

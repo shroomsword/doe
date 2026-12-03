@@ -1130,8 +1130,10 @@ folders, leaves out the other files and the names that the library cannot have, 
 (the new ones get `_2`, `_3`... before the extension) or skip them; the status line says what was added, replaced, renamed and skipped, and how many
 browser types now hide built-in ones. Nothing is uploaded.
 
-Types of the browser library are not used yet by detection (*Detect* and the *A* setting), and a built-in type that imports another is still read with
-the built-in one. When the browser will not keep the library (a private window, blocked or full storage) the list says so, and the library lasts until
+The types of the browser library take part in **detection**: *Detect* (and the *A* setting) tries them with the others, in the order of their
+signatures and names, a browser type hides the built-in types of its id there too (they are not tried), and Browse ranks them by the opened file and
+shows a type that does not compile with its error. A built-in type that imports another is still read with the built-in import: a browser type
+does not replace a built-in type that is imported, only one that is chosen or found. When the browser will not keep the library (a private window, blocked or full storage) the list says so, and the library lasts until
 the page is closed or reloaded.
 
 The tools in the title bars of the Schema and Parsed panes (*Build*, *Open*, *Add imports*, *Browse...*, *Detect*) are icon buttons: pointing at one

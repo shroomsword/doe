@@ -92,8 +92,7 @@ export function browserEntries(files: readonly LibraryFile[], currentPath: strin
       id,
       path: file.path,
       doc: firstLine(doc),
-      // detection does not use the types of the browser library yet, so there is no signature to read
-      magic: [],
+      magic: null,
       names: [id.toLowerCase(), base.toLowerCase()],
       compileError: null,
       verified: null,
