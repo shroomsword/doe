@@ -36,10 +36,10 @@ test('Detect finds the schema of the file among the types of the browser library
   await keep(page, 'example', EXAMPLE_SCHEMA);
   await openExample(page);
   await page.locator('#detect').click();
-  await expect(page.locator('#status')).toContainText('detected example', { timeout: 20_000 });
+  // the report stays; the status line goes on to say what was parsed
+  await expect(page.locator('#detect-report')).toContainText('example parses the file', { timeout: 20_000 });
   await expect(page.locator('.cm-content')).toContainText('id: example');
   await expect(page.locator('#schemas li[data-origin="browser"]')).toHaveCount(1);
-  await expect(page.locator('#detect-report')).toContainText('example parses the file');
 });
 
 test('a browser type wins over a built-in type of its id in detection, and the status says what it hides', async ({ page }) => {
@@ -47,9 +47,10 @@ test('a browser type wins over a built-in type of its id in detection, and the s
   await keep(page, 'tar', MAGIC_ONLY('tar'));
   await openExample(page);
   await page.locator('#detect').click();
-  await expect(page.locator('#status')).toContainText('detected tar', { timeout: 20_000 });
-  await expect(page.locator('#status')).toContainText('browser/tar.yaml hides library/tar.yaml (doe)');
+  await expect(page.locator('#detect-report')).toContainText('tar parses the file (browser/tar.yaml hides library/tar.yaml (doe))', { timeout: 20_000 });
   await expect(page.locator('#schemas li[data-origin="browser"]')).toHaveCount(1);
+  // and the status line of the parse says it as long as that type is the one in use
+  await expect(page.locator('#status')).toContainText('tar.yaml (browser library) hides library/tar.yaml (doe)');
 });
 
 test('Browse ranks the browser types by the opened file, with their signatures', async ({ page }) => {
@@ -74,6 +75,6 @@ test('a browser type that does not compile is listed with its error and is not t
   await expect(broken.locator('.browse-error')).toHaveCount(1, { timeout: 20_000 });
   await page.locator('#browse-close').click();
   await page.locator('#detect').click();
-  await expect(page.locator('#status')).toContainText('detected good', { timeout: 20_000 });
+  await expect(page.locator('#detect-report')).toContainText('good parses the file', { timeout: 20_000 });
   await expect(page.locator('#detect-report')).not.toContainText('broken');
 });

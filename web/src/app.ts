@@ -480,8 +480,9 @@ export class App {
         this.renderLayers();
         this.refreshNow();
         const hides = isBrowserPath(format.path) ? this.builtInWith(format.id) : [];
-        status.textContent = `detected ${format.id} (${found.attempts.length} tried)${hides.length > 0 ? ` · ${format.path} hides ${hides.join(', ')}` : ''}`;
-        this.showDetectReport(`${format.id} parses the file`, lines, false);
+        const hiding = hides.length > 0 ? ` (${format.path} hides ${hides.join(', ')})` : '';
+        status.textContent = `detected ${format.id} (${found.attempts.length} tried)${hiding}`;
+        this.showDetectReport(`${format.id} parses the file${hiding}`, lines, false);
         // a file that holds another file (a .tar.gz) is shown as that file
         await this.followPayload(work, format.id, run);
       } else if (run.cancelled) {
