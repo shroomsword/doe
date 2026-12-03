@@ -1,0 +1,41 @@
+# GitHub-hosted macOS runners are sometimes not available, and a job that waits for one is cancelled after 15 minutes
+# without a single step having run (#492). That says nothing about the change, and a re-run passes. This workflow
+# re-runs such a CI run once, when that is the only thing wrong with it; a job that failed in a step is left for a
+# person to look at. A timeout cannot help here: there is no step to time out.
+name: Retry jobs that never got a runner
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  actions: write
+
+jobs:
+  retry:
+    # `failure` is what a run with a cancelled job ends as (a run that a person cancelled is `cancelled`); only the first
+    # attempt is retried, and the retry is attempt 2.
+    if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Re-run the jobs that were never started
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$REPO/actions/runs/$RUN/jobs?per_page=100" --paginate --jq '.jobs[]' | jq -s '.' > jobs.json
+          # never started: cancelled, with no steps and no runner
+          unstarted=$(jq '[.[] | select(.conclusion == "cancelled" and (.steps | length) == 0 and ((.runner_name // "") == ""))] | length' jobs.json)
+          # failed in a step (the summary job `ci` fails when any job does, so it is not counted)
+          failed=$(jq '[.[] | select((.name != "ci") and (.conclusion == "failure" or .conclusion == "timed_out" or (.conclusion == "cancelled" and (.steps | length) > 0)))] | length' jobs.json)
+          echo "never started: $unstarted, failed or stopped in a step: $failed"
+          if [[ "$unstarted" -gt 0 && "$failed" -eq 0 ]]; then
+            echo "Re-running the failed jobs of run $RUN once."
+            gh api -X POST "repos/$REPO/actions/runs/$RUN/rerun-failed-jobs"
+          else
+            echo "Nothing to retry."
+          fi
