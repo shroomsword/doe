@@ -14,10 +14,10 @@ doc: |
 #   (101), as `ipv4_packet` or `ipv6_packet` by the version in the first byte; any other link type, and a packet
 #   that was cut short (captured length under the original one), stay as bytes.
 # Limits: only little-endian files; the gallery's types must be on the include paths (`/network/...` imports: they
-#   are in the binary, and `doe --install-types` writes them); the interface of a packet is looked up as
-#   block `interface_id + 1`, which holds when the interface descriptions follow the section header, as they
-#   do in the files of the usual tools; the bytes of a simple packet are not decoded; the time resolution of an
-#   interface (`if_tsresol`) is read, but `timestamp` does not use it.
+#   are in the binary, and `doe --install-types` writes them); only the packets of the first interface (the
+#   interface description right after the section header) are decoded, since the schema language cannot search
+#   the earlier blocks for the interface of a packet; the bytes of a simple packet are not decoded; the time
+#   resolution of an interface (`if_tsresol`) is read, but `timestamp` does not use it.
 # Specification: IETF draft-ietf-opsawg-pcapng, "PCAP Next Generation (pcapng) Capture File Format".
 meta:
   id: pcapng
@@ -28,7 +28,8 @@ meta:
     - /network/ipv6_packet
 seq:
   - id: blocks
-    type: block
+    type: >-
+      block(_index > 1 and blocks[1].block_type == 1 ? blocks[1].body.as<interface_description>.link_type.to_i : -1)
     repeat: eos
 enums:
   shb_option_code:
@@ -71,6 +72,10 @@ enums:
     147: user0
 types:
   block:
+    params:
+      - id: first_link_code
+        type: s4
+        doc: The link type of the interface description right after the section header, or -1 when there is none.
     seq:
       - id: block_type
         type: u4
@@ -82,7 +87,7 @@ types:
           cases:
             0x0a0d0d0a: section_header
             1: interface_description
-            6: enhanced_packet
+            6: enhanced_packet(first_link_code)
             3: simple_packet
             _: other
         size: block_length - 12
@@ -115,6 +120,9 @@ types:
         type: if_options
         size-eos: true
   enhanced_packet:
+    params:
+      - id: first_link_code
+        type: s4
     seq:
       - id: interface_id
         type: u4
@@ -144,13 +152,10 @@ types:
     instances:
       link_code:
         doc: |
-          The link type (a number of the `link_type` enum) of the interface that the packet names, taken from the block
-          after the section header and the interfaces before it; -1 when that block is not an interface description
-          or the packet was cut short, which leaves the bytes as they are.
-        value: >-
-          (captured_len == original_len and interface_id + 1 < _root.blocks.size and
-          _root.blocks[interface_id + 1].block_type == 1)
-          ? _root.blocks[interface_id + 1].body.as<interface_description>.link_type.to_i : -1
+          The link type (a number of the `link_type` enum) that the packet is read with: that of the first interface,
+          for a packet of that interface (`interface_id` 0) that was not cut short; -1 for any other, which leaves the
+          bytes as they are.
+        value: 'captured_len == original_len and interface_id == 0 ? first_link_code : -1'
       timestamp:
         value: (timestamp_high << 32) | timestamp_low
         doc: In units of the interface's time resolution (microseconds unless it says otherwise).
