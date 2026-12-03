@@ -1099,8 +1099,9 @@ impl Compiler {
     /// folder of one (the gallery installed by `doe --install-types` is
     /// `~/.doe/types/kaitai`): it is looked for in the include paths, and then
     /// in the folders from the importing file's up to the include path, nearest
-    /// first. Any other is looked for next to the importing file first and then
-    /// in the include paths.
+    /// first, and last in the `kaitai` folder of each include path (so that a
+    /// type of the library imports a format of the gallery). Any other is looked
+    /// for next to the importing file first and then in the include paths.
     fn resolve_import(&self, import: &str, importing_dir: Option<&Path>) -> Result<PathBuf> {
         if let Some(rest) = import.strip_prefix('/') {
             let dirs: Vec<&Path> = self.include_paths.iter().map(PathBuf::as_path).collect();
@@ -1113,7 +1114,23 @@ impl Compiler {
                         Ok(found) => Ok(found),
                         Err(DoeError::SchemaNotFound { searched: more, .. }) => {
                             searched.extend(more);
-                            Err(DoeError::SchemaNotFound { name, searched })
+                            // last, the gallery as `doe --install-types` writes it (`<include path>/kaitai`), for a
+                            // type of the library (`<include path>/doe`) that imports a format of the gallery
+                            let gallery: Vec<PathBuf> = self
+                                .include_paths
+                                .iter()
+                                .map(|dir| dir.join(INSTALLED_GALLERY))
+                                .collect();
+                            let gallery: Vec<&Path> =
+                                gallery.iter().map(PathBuf::as_path).collect();
+                            match find_schema(self.source.as_ref(), import, rest, &gallery) {
+                                Ok(found) => Ok(found),
+                                Err(DoeError::SchemaNotFound { searched: more, .. }) => {
+                                    searched.extend(more);
+                                    Err(DoeError::SchemaNotFound { name, searched })
+                                }
+                                Err(other) => Err(other),
+                            }
                         }
                         Err(other) => Err(other),
                     }
@@ -1142,6 +1159,9 @@ impl Compiler {
 // ─────────────────────────────────────────────────────────────────────────────
 // Helper structs and functions
 // ─────────────────────────────────────────────────────────────────────────────
+
+/// The folder of an include path that holds the Kaitai Struct gallery when `doe --install-types` has written it.
+const INSTALLED_GALLERY: &str = "kaitai";
 
 /// The folders from `dir` up to, but not including, the first include path that
 /// holds it, nearest first: where the root of a library can be when it is a
