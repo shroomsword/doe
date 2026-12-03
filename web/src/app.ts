@@ -12,7 +12,8 @@ import { HexView, RemoteBytes } from './hex.js';
 import { type LibrariesEvent, type LocalApi, type LocalType, detectLocal } from './local.js';
 import { BuildMode } from './build.js';
 import { schemaHelp } from './editor-help.js';
-import { type Entry, type Ranking, TypeBrowser, galleryEntries, libraryEntries, openEntries } from './browse.js';
+import { type Entry, type Ranking, SOURCE_NAMES, TypeBrowser, browserEntries, galleryEntries, libraryEntries, markShadows, openEntries } from './browse.js';
+import { BrowserLibrary, fileNameOf, schemaId, validName } from './library.js';
 import { type Path, byteRange, checkSize, describeRange, findByte, findNode, nodeAt, pathName, pathOfProblem } from './model.js';
 import { ProblemsView } from './problems.js';
 import { type Origin, SchemaList, editable, isKnownType, listing, parsedAs } from './schemas.js';
@@ -76,6 +77,10 @@ export class App {
   /** The file that the remembered work was last used with, to say which one to open again. */
   private lastInputName: string | null = null;
   private readonly files = new Map<string, string>();
+  /** The types that are kept in this browser; null until the page has opened them. */
+  private library: BrowserLibrary | null = null;
+  /** The file of the library that the editor holds (it was edited from there, or saved there), so that saving it again is not a question. */
+  private libraryPath: string | null = null;
   /** Where each imported file came from (`added` when it is not here). */
   private readonly origins = new Map<string, Origin>();
   private schemaPath = 'main.ksy';
@@ -162,6 +167,9 @@ export class App {
       rank: (entries) => this.rankEntries(entries),
       pick: (entry) => void this.pickEntry(entry),
       text: (entry) => this.entryText(entry),
+      edit: (entry) => this.useBrowserType(entry.path, true),
+      rename: (entry) => this.askLibrary({ mode: 'rename', path: entry.path }),
+      remove: (entry) => this.askLibrary({ mode: 'delete', path: entry.path }),
     });
     this.help = new Help(element<HTMLDialogElement>('help-dialog'), element('help-body'), element('help'), element('help-close'));
     this.themes = new Themes((theme) => {
@@ -267,6 +275,7 @@ export class App {
     this.local = await detectLocal();
     if (this.local) await this.showLocal(this.local);
     await this.loadGallery();
+    this.library = await BrowserLibrary.open();
     await this.restore();
     this.refresh();
     return this.client;
@@ -285,6 +294,7 @@ export class App {
   }
 
   private applyWork(work: Work): void {
+    this.libraryPath = null;
     this.files.clear();
     this.origins.clear();
     for (const [name, text] of Object.entries(work.files)) this.files.set(name, text);
@@ -2175,6 +2185,14 @@ export class App {
       });
     };
     element('browse').addEventListener('click', () => this.browseTypes());
+    element('save-library').addEventListener('click', () => this.askLibrary({ mode: 'save', path: null }));
+    element('library-name').addEventListener('input', () => this.libraryAsked());
+    element('library-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      void this.libraryDone();
+    });
+    element('library-cancel').addEventListener('click', () => element<HTMLDialogElement>('library-dialog').close());
+    element('library-close').addEventListener('click', () => element<HTMLDialogElement>('library-dialog').close());
     element('new-schema').addEventListener('click', () => this.newSchema());
     element('new-go').addEventListener('click', () => {
       element<HTMLDialogElement>('new-dialog').close();
@@ -2254,7 +2272,7 @@ export class App {
   private ownImports(): number {
     return [...this.files.keys()].filter((name) => {
       const origin = this.origins.get(name) ?? 'added';
-      return origin !== 'gallery' && origin !== 'library' && origin !== 'bundled';
+      return origin !== 'gallery' && origin !== 'library' && origin !== 'bundled' && origin !== 'browser';
     }).length;
   }
 
@@ -2267,6 +2285,164 @@ export class App {
     this.persist();
     this.say('Started a new schema');
     this.editor.focus();
+  }
+
+  // ── the library kept in the browser ────────────────────────────────────────
+
+  /** What the library dialog is asking, while it is open. */
+  private libraryAsk: { mode: 'save' | 'rename' | 'delete'; path: string | null } | null = null;
+
+  /** Open a type of the library in the editor: to parse with it, or (`edit`) to change it, and save it again. */
+  private useBrowserType(path: string, edit: boolean): void {
+    const library = this.library;
+    const text = library?.get(path);
+    if (!library || text === undefined) return;
+    const files: Record<string, string> = {};
+    for (const imported of library.importsOf(path)) files[imported] = library.get(imported) ?? '';
+    this.touched = true;
+    this.applyWork({
+      schema: text,
+      files,
+      path,
+      include_paths: [''],
+      origin: edit ? 'typed' : 'browser',
+      origins: Object.fromEntries(Object.keys(files).map((file) => [file, 'browser' as const])),
+    });
+    if (edit) this.libraryPath = path;
+    this.refreshNow();
+    this.persist();
+  }
+
+  /** The paths that the built-in sources have a type of this id at, as the list shows them. */
+  private builtInWith(id: string): string[] {
+    const found: string[] = [];
+    for (const format of this.gallery?.formats ?? []) if (format.id === id) found.push(`${format.path} (${SOURCE_NAMES[format.bundled ? 'bundled' : 'gallery']})`);
+    for (const type of this.localTypes) if (type.id === id) found.push(`${type.path.split(/[\\/]/).slice(-2).join('/')} (${SOURCE_NAMES.library})`);
+    return found;
+  }
+
+  /** The imports of the main schema that are the person's own, which are saved with it. */
+  private ownImportNames(): string[] {
+    return [...this.files.keys()].filter((name) => {
+      const origin = this.origins.get(name) ?? 'added';
+      return origin === 'typed' || origin === 'file' || origin === 'added';
+    });
+  }
+
+  private askLibrary(ask: { mode: 'save' | 'rename' | 'delete'; path: string | null }): void {
+    if (!this.library) return;
+    if (ask.mode === 'save' && this.noSchema()) {
+      this.say('There is no schema to save: the editor is empty');
+      return;
+    }
+    this.libraryAsk = ask;
+    const title = { save: 'Save to the browser library', rename: 'Rename in the browser library', delete: 'Delete from the browser library' }[ask.mode];
+    element('library-title').textContent = title;
+    const stem = (path: string): string => path.replace(/\.(ya?ml|ksy)$/i, '');
+    const name = element<HTMLInputElement>('library-name');
+    element('library-name-box').hidden = ask.mode === 'delete';
+    if (ask.mode === 'save') {
+      const own = this.ownImportNames();
+      name.value = this.libraryPath ? stem(this.libraryPath) : (schemaId(this.mainText) ?? stem(this.schemaPath.split('/').pop() ?? 'schema'));
+      element('library-imports-box').hidden = own.length === 0;
+      element<HTMLInputElement>('library-imports').checked = true;
+      element('library-imports-text').textContent = `Also save the ${own.length} import${own.length === 1 ? '' : 's'} used (${own.join(', ')})`;
+    } else {
+      element('library-imports-box').hidden = true;
+      name.value = ask.path ? stem(ask.path) : '';
+    }
+    element('library-error').hidden = true;
+    this.libraryAsked();
+    element<HTMLDialogElement>('library-dialog').showModal();
+    if (ask.mode !== 'delete') {
+      name.focus();
+      name.select();
+    }
+  }
+
+  /** The text and the button of the library dialog, for the name that is typed now. */
+  private libraryAsked(): void {
+    const ask = this.libraryAsk;
+    const library = this.library;
+    if (!ask || !library) return;
+    const typed = element<HTMLInputElement>('library-name').value.trim();
+    const path = fileNameOf(typed);
+    const text = element('library-text');
+    const go = element<HTMLButtonElement>('library-go');
+    text.classList.remove('warn');
+    if (ask.mode === 'delete') {
+      text.textContent = `${ask.path ?? ''} will be taken out of the browser library. This cannot be undone.`;
+      go.textContent = 'Delete';
+      return;
+    }
+    const exists = typed !== '' && library.has(path) && path !== (ask.mode === 'rename' ? ask.path : this.libraryPath);
+    const notes: string[] = [];
+    if (ask.mode === 'save') {
+      const id = schemaId(this.mainText);
+      const hidden = id ? this.builtInWith(id) : [];
+      if (hidden.length > 0) notes.push(`The id ${id ?? ''} hides ${hidden.join(', ')}.`);
+      if (exists) notes.push(`A type named ${typed} is in the library already.`);
+      text.textContent = notes.length > 0 ? notes.join(' ') : 'Stored in this browser only.';
+      text.classList.toggle('warn', exists);
+      go.textContent = exists ? 'Replace' : 'Save';
+    } else {
+      text.textContent = exists ? `A type named ${typed} is in the library already.` : 'Folders are written with slashes: team/png.';
+      text.classList.toggle('warn', exists);
+      go.textContent = 'Rename';
+      go.disabled = exists;
+    }
+    if (ask.mode === 'save') go.disabled = false;
+  }
+
+  /** The library dialog was submitted. */
+  private async libraryDone(): Promise<void> {
+    const ask = this.libraryAsk;
+    const library = this.library;
+    if (!ask || !library) return;
+    const error = element('library-error');
+    const fail = (message: string): void => {
+      error.textContent = message;
+      error.hidden = false;
+    };
+    if (ask.mode === 'delete') {
+      if (ask.path) await library.remove(ask.path);
+      if (this.libraryPath === ask.path) this.libraryPath = null;
+      element<HTMLDialogElement>('library-dialog').close();
+      this.refreshBrowser();
+      this.say(`${ask.path ?? 'The type'} was taken out of the browser library`);
+      return;
+    }
+    const typed = element<HTMLInputElement>('library-name').value.trim();
+    if (!validName(typed.replace(/\.(ya?ml|ksy)$/i, ''))) {
+      fail('The name has letters, digits, _ . and -, in folders separated by slashes, and each part starts with a letter, digit or _.');
+      return;
+    }
+    const path = fileNameOf(typed);
+    if (ask.mode === 'rename') {
+      if (ask.path && path !== ask.path) {
+        await library.rename(ask.path, path);
+        if (this.libraryPath === ask.path) this.libraryPath = path;
+      }
+      element<HTMLDialogElement>('library-dialog').close();
+      this.refreshBrowser();
+      return;
+    }
+    await library.put(path, this.mainText);
+    const imports = element<HTMLInputElement>('library-imports').checked ? this.ownImportNames() : [];
+    for (const name of imports) await library.put(name, this.files.get(name) ?? '');
+    this.libraryPath = path;
+    element<HTMLDialogElement>('library-dialog').close();
+    this.refreshBrowser();
+    const count = imports.length > 0 ? ` with ${imports.length} import${imports.length === 1 ? '' : 's'}` : '';
+    this.say(`Saved ${path}${count} to the browser library${library.persistent ? '' : ' (kept until the page is closed: this browser is not storing it)'}`);
+    this.persist();
+  }
+
+  /** When the type in use is a browser type that has the id of a built-in one, the status says so. */
+  private shadowNote(id: string | null): string | null {
+    if (!id || !this.library || this.mainOrigin !== 'browser') return null;
+    const hidden = this.builtInWith(id);
+    return hidden.length > 0 ? `${this.schemaPath} (browser library) hides ${hidden.join(', ')}` : null;
   }
 
   async openSchema(file: File | undefined): Promise<void> {
@@ -2332,13 +2508,38 @@ export class App {
   private browseTypes(): void {
     const rows = listing(this.found, this.schemaPath, this.mainOrigin, this.files, this.origins, this.diagnostics.length).rows;
     const current = this.mainOrigin === 'gallery' || this.mainOrigin === 'bundled' ? this.schemaPath : null;
-    const entries = [
-      ...openEntries(rows, this.parseType),
-      ...libraryEntries(this.localTypes).map((entry) => ({ ...entry, current: this.mainOrigin === 'library' && entry.path === this.schemaPath })),
-      ...galleryEntries(this.gallery?.formats ?? [], current),
-    ];
+    const entries = this.typeEntries(rows, current);
+    this.showStorage();
     this.browser.open(entries);
     void this.readSignatures(entries);
+  }
+
+  /** Every type that can be used, with the built-in ones that a type of the browser library hides marked. */
+  private typeEntries(rows: ReturnType<typeof listing>['rows'], current: string | null): Entry[] {
+    return markShadows([
+      ...openEntries(rows, this.parseType),
+      ...browserEntries(this.library?.list() ?? [], this.mainOrigin === 'browser' || this.libraryPath !== null ? (this.libraryPath ?? this.schemaPath) : null),
+      ...libraryEntries(this.localTypes).map((entry) => ({ ...entry, current: this.mainOrigin === 'library' && entry.path === this.schemaPath })),
+      ...galleryEntries(this.gallery?.formats ?? [], current),
+    ]);
+  }
+
+  /** Show the list again after the library changed, in the dialog that is open. */
+  private refreshBrowser(): void {
+    if (!this.browser.isOpen) return;
+    const rows = listing(this.found, this.schemaPath, this.mainOrigin, this.files, this.origins, this.diagnostics.length).rows;
+    const current = this.mainOrigin === 'gallery' || this.mainOrigin === 'bundled' ? this.schemaPath : null;
+    this.showStorage();
+    this.browser.refresh(this.typeEntries(rows, current));
+  }
+
+  /** Say in the list when the browser is not keeping the library. */
+  private showStorage(): void {
+    const library = this.library;
+    element('browse-storage').textContent =
+      library && !library.persistent
+        ? 'This browser is not keeping the library (a private window, or storage is blocked or full). It lasts until the page is closed or reloaded.'
+        : '';
   }
 
   /** Find out what the open and library types start with, a few at a time, and show it as it comes. */
@@ -2393,6 +2594,8 @@ export class App {
   private async pickEntry(entry: Entry): Promise<void> {
     if (entry.source === 'open') {
       this.chooseType(entry.id);
+    } else if (entry.source === 'browser') {
+      this.useBrowserType(entry.path, false);
     } else if (entry.source === 'library' && this.local) {
       await this.openType(this.local, entry.path);
     } else if (entry.source === 'gallery' || entry.source === 'bundled') {
@@ -2406,6 +2609,11 @@ export class App {
     if (entry.source === 'open') {
       const text = entry.path === this.schemaPath ? (this.active === null ? this.editor.text : this.mainText) : this.files.get(entry.path);
       if (text === undefined) throw new Error('the schema is not open any more');
+      return text;
+    }
+    if (entry.source === 'browser') {
+      const text = this.library?.get(entry.path);
+      if (text === undefined) throw new Error('the type is not in the library any more');
       return text;
     }
     if (entry.source === 'library') {
@@ -2744,6 +2952,8 @@ export class App {
     const size = this.serverInput?.size ?? this.bytes?.length;
     if (this.inputName && size !== undefined) parts.push(`${this.inputName}, ${size} bytes${this.serverInput ? ' (on this machine)' : ''}${this.layers.length > 1 ? ` (layer ${this.layerIndex + 1} of ${this.layers.length}: ${describeLayers(this.layers)})` : ''}`);
     parts.push(response.diagnostics.length > 0 ? 'the schema has problems' : response.ok ? `parsed as ${this.parseType ?? response.id ?? '?'}` : problems > 0 ? 'the parse failed' : 'ok');
+    const shadow = this.parseType === null ? this.shadowNote(response.id) : null;
+    if (shadow) parts.push(shadow);
     element('status').textContent = parts.join(' · ');
   }
 

@@ -3,11 +3,11 @@
 // imports goes here: never the binary.
 
 /** Where a schema came from: typed in the editor, opened from a file, added as an import, or taken from the gallery or the library. */
-export type Origin = 'typed' | 'file' | 'added' | 'gallery' | 'library' | 'bundled';
+export type Origin = 'typed' | 'file' | 'added' | 'gallery' | 'library' | 'bundled' | 'browser';
 
 import { type Radix, isRadix } from './radix.js';
 
-const ORIGINS: readonly string[] = ['typed', 'file', 'added', 'gallery', 'library', 'bundled'];
+const ORIGINS: readonly string[] = ['typed', 'file', 'added', 'gallery', 'library', 'bundled', 'browser'];
 
 /** What is remembered (and what a link holds). */
 export interface Work {

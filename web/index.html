@@ -37,6 +37,7 @@
             <button id="build-toggle" type="button" class="icon" aria-pressed="false" aria-label="Build" title="Build the schema from the bytes of the open file: add fields with a dialog instead of typing YAML (B)"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3" y="3" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="3" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="13" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 13v8M13 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
             <label class="button icon" aria-label="Open a schema file" title="Load a schema file into the editor as the main schema, replacing its text. Imports that were added stay."><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v4h4M10 12l-2 2 2 2M14 12l2 2-2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><input id="open-schema" type="file" accept=".ksy,.yaml,.yml" /></label>
             <label class="button icon" aria-label="Add imports" title="Add the schema files that the main schema imports (imports:). They are found by name; the main schema is not changed. A dropped .ksy or .yaml file does the same."><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M12 4v10M8 10l4 4 4-4M4 15v5h16v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><input id="add-files" type="file" accept=".ksy,.yaml,.yml" multiple /></label>
+            <button id="save-library" type="button" class="icon" aria-label="Save to the browser library" title="Save the main schema, and the imports it uses, to the library kept in this browser"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3" y="4" width="5" height="16" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><rect x="10" y="4" width="5" height="16" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17.5 12v8M14 16h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
             <button id="browse" type="button" class="icon" aria-label="Browse the types" title="List the types that can be used, filter them, read one and parse with it"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3 6h9M3 11h6M3 16h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15.5" cy="14.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M18.5 17.5L22 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
           </div>
         </div>
@@ -130,9 +131,15 @@
         <h3 id="browse-title">Types</h3>
         <label>Filter <input id="browse-filter" type="search" autocomplete="off" placeholder="name, path or doc" /></label>
         <label id="browse-rank-box"><input id="browse-rank" type="checkbox" /> Rank by the opened file</label>
+        <span id="browse-source-box">
+          <button id="browse-source-button" type="button" class="icon" aria-label="Filter by source" aria-haspopup="true" aria-expanded="false" title="Filter the types by source"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3 5h18l-7 8v6l-4 2v-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+          <div id="browse-sources" role="group" aria-label="Sources" hidden></div>
+        </span>
         <span id="browse-count"></span>
         <button id="browse-close" type="button">Close</button>
       </div>
+      <p id="browse-storage" role="status"></p>
+      <p id="browse-shadow" role="status"></p>
       <p id="browse-note" role="status"></p>
       <div id="browse-list"></div>
       <div id="browse-reader" hidden>
@@ -158,6 +165,24 @@
         <p class="note">A theme file is TOML, as <code>doe --tui</code> reads it. The one that is loaded is kept in this browser, and the choice too. A choice shows at once.</p>
         <p id="theme-note" role="status"></p>
       </div>
+    </dialog>
+    <dialog id="library-dialog" aria-labelledby="library-title">
+      <div class="browse-bar">
+        <h3 id="library-title"></h3>
+        <button id="library-close" type="button">Close</button>
+      </div>
+      <form id="library-form" novalidate>
+        <div id="library-body">
+          <label id="library-name-box">Name <input id="library-name" type="text" autocomplete="off" spellcheck="false" /></label>
+          <label id="library-imports-box"><input id="library-imports" type="checkbox" checked /> <span id="library-imports-text"></span></label>
+          <p id="library-text"></p>
+          <p id="library-error" role="alert" hidden></p>
+          <div class="columns-buttons">
+            <button type="submit" id="library-go"></button>
+            <button type="button" id="library-cancel">Cancel</button>
+          </div>
+        </div>
+      </form>
     </dialog>
     <dialog id="new-dialog" aria-labelledby="new-title">
       <div class="browse-bar">
