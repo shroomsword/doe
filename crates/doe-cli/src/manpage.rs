@@ -206,8 +206,8 @@ struct Writer {
     links: Vec<(usize, String)>,
     /// Whether a cell has been written in the table row being read.
     cell_in_row: bool,
-    /// Whether the text being written is in a cell of a table, where a long word has to be breakable.
-    in_cell: bool,
+    /// How many cells of a table are open (0 or 1): the text in a cell is narrow, and a long word has to be breakable.
+    cells_open: usize,
     /// The column specification of the table being read, and where its source starts in `out`: a table that is
     /// longer than a page cannot be broken by tbl, so a long one is cut into several.
     table: (String, usize),
@@ -225,7 +225,7 @@ impl Writer {
             heading: None,
             links: Vec::new(),
             cell_in_row: false,
-            in_cell: false,
+            cells_open: 0,
             table: (String::new(), 0),
         }
     }
@@ -258,7 +258,7 @@ impl Writer {
                 '-' | '\u{2500}' => {
                     self.out.push_str("\\-");
                     // a cell is narrow, and `tomorrow-night-eighties` is wider than one: a line may break after a hyphen
-                    if self.in_cell && c == '-' {
+                    if self.cells_open > 0 && c == '-' {
                         self.out.push_str("\\:");
                     }
                 }
@@ -472,7 +472,7 @@ fn start(w: &mut Writer, tag: Tag<'_>) {
                 w.out.push('\t');
             }
             w.cell_in_row = true;
-            w.in_cell = true;
+            w.cells_open = 1;
             w.out.push_str("T{\n");
             w.line_start = true;
         }
@@ -522,7 +522,7 @@ fn end(w: &mut Writer, tag: TagEnd) {
         TagEnd::TableCell => {
             w.newline();
             w.out.push_str("T}");
-            w.in_cell = false;
+            w.cells_open = 0;
             w.line_start = false;
         }
         TagEnd::TableHead | TagEnd::TableRow => {
