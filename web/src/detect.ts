@@ -23,6 +23,8 @@ export interface GalleryFormat {
   bundled?: boolean;
   /** Parsed in the tests with a file of the format: written by its own tool, or built by hand. */
   verified?: 'real' | 'crafted';
+  /** A prefix that the paths of the format and of its imports have here and not in the schema's own files (`browser/` for the library kept in the browser). */
+  base?: string;
 }
 
 /** The folder of the types of doe's own library in the manifest and beside the page (`library/tar.yaml`). */
@@ -33,9 +35,17 @@ export function isBundled(path: string): boolean {
   return path.startsWith(BUNDLED_FOLDER);
 }
 
+/** The folder of the types of the library kept in the browser in the paths that detection uses (`browser/team/png.yaml`). */
+export const BROWSER_BASE = 'browser/';
+
+/** Whether a path is of a type of the library kept in the browser. */
+export function isBrowserPath(path: string): boolean {
+  return path.startsWith(BROWSER_BASE);
+}
+
 /** Where a path of the manifest comes from, as the schema list says it. */
-export function galleryOrigin(path: string): 'bundled' | 'gallery' {
-  return isBundled(path) ? 'bundled' : 'gallery';
+export function galleryOrigin(path: string): 'bundled' | 'gallery' | 'browser' {
+  return isBrowserPath(path) ? 'browser' : isBundled(path) ? 'bundled' : 'gallery';
 }
 
 export interface Attempt {
@@ -110,7 +120,9 @@ export async function detectGallery(deps: Deps, name: string | null, all: boolea
       continue;
     }
     try {
-      const answer = await deps.parse({ schema: text, files, path: format.path, include_paths: [''] });
+      const base = format.base ?? '';
+      const strip = (path: string): string => (base !== '' && path.startsWith(base) ? path.slice(base.length) : path);
+      const answer = await deps.parse({ schema: text, files: Object.fromEntries(Object.entries(files).map(([path, content]) => [strip(path), content])), path: strip(format.path), include_paths: [''] });
       if (answer.ok && answer.error === null && answer.diagnostics.length === 0) {
         attempt.result = 'fit';
         found.chosen = { format, text, files };
