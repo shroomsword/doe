@@ -78,7 +78,7 @@ export class App {
   private lastInputName: string | null = null;
   private readonly files = new Map<string, string>();
   /** The types that are kept in this browser; null until the page has opened them. */
-  private library: BrowserLibrary | null = null;
+  private browserLibrary: BrowserLibrary | null = null;
   /** The file of the library that the editor holds (it was edited from there, or saved there), so that saving it again is not a question. */
   private libraryPath: string | null = null;
   /** Where each imported file came from (`added` when it is not here). */
@@ -275,7 +275,7 @@ export class App {
     this.local = await detectLocal();
     if (this.local) await this.showLocal(this.local);
     await this.loadGallery();
-    this.library = await BrowserLibrary.open();
+    this.browserLibrary = await BrowserLibrary.open();
     await this.restore();
     this.refresh();
     return this.client;
@@ -2294,7 +2294,7 @@ export class App {
 
   /** Open a type of the library in the editor: to parse with it, or (`edit`) to change it, and save it again. */
   private useBrowserType(path: string, edit: boolean): void {
-    const library = this.library;
+    const library = this.browserLibrary;
     const text = library?.get(path);
     if (!library || text === undefined) return;
     const files: Record<string, string> = {};
@@ -2330,7 +2330,7 @@ export class App {
   }
 
   private askLibrary(ask: { mode: 'save' | 'rename' | 'delete'; path: string | null }): void {
-    if (!this.library) return;
+    if (!this.browserLibrary) return;
     if (ask.mode === 'save' && this.noSchema()) {
       this.say('There is no schema to save: the editor is empty');
       return;
@@ -2363,7 +2363,7 @@ export class App {
   /** The text and the button of the library dialog, for the name that is typed now. */
   private libraryAsked(): void {
     const ask = this.libraryAsk;
-    const library = this.library;
+    const library = this.browserLibrary;
     if (!ask || !library) return;
     const typed = element<HTMLInputElement>('library-name').value.trim();
     const path = fileNameOf(typed);
@@ -2397,7 +2397,7 @@ export class App {
   /** The library dialog was submitted. */
   private async libraryDone(): Promise<void> {
     const ask = this.libraryAsk;
-    const library = this.library;
+    const library = this.browserLibrary;
     if (!ask || !library) return;
     const error = element('library-error');
     const fail = (message: string): void => {
@@ -2440,7 +2440,7 @@ export class App {
 
   /** When the type in use is a browser type that has the id of a built-in one, the status says so. */
   private shadowNote(id: string | null): string | null {
-    if (!id || !this.library || this.mainOrigin !== 'browser') return null;
+    if (!id || !this.browserLibrary || this.mainOrigin !== 'browser') return null;
     const hidden = this.builtInWith(id);
     return hidden.length > 0 ? `${this.schemaPath} (browser library) hides ${hidden.join(', ')}` : null;
   }
@@ -2518,7 +2518,7 @@ export class App {
   private typeEntries(rows: ReturnType<typeof listing>['rows'], current: string | null): Entry[] {
     return markShadows([
       ...openEntries(rows, this.parseType),
-      ...browserEntries(this.library?.list() ?? [], this.mainOrigin === 'browser' || this.libraryPath !== null ? (this.libraryPath ?? this.schemaPath) : null),
+      ...browserEntries(this.browserLibrary?.list() ?? [], this.mainOrigin === 'browser' || this.libraryPath !== null ? (this.libraryPath ?? this.schemaPath) : null),
       ...libraryEntries(this.localTypes).map((entry) => ({ ...entry, current: this.mainOrigin === 'library' && entry.path === this.schemaPath })),
       ...galleryEntries(this.gallery?.formats ?? [], current),
     ]);
@@ -2535,7 +2535,7 @@ export class App {
 
   /** Say in the list when the browser is not keeping the library. */
   private showStorage(): void {
-    const library = this.library;
+    const library = this.browserLibrary;
     element('browse-storage').textContent =
       library && !library.persistent
         ? 'This browser is not keeping the library (a private window, or storage is blocked or full). It lasts until the page is closed or reloaded.'
@@ -2612,7 +2612,7 @@ export class App {
       return text;
     }
     if (entry.source === 'browser') {
-      const text = this.library?.get(entry.path);
+      const text = this.browserLibrary?.get(entry.path);
       if (text === undefined) throw new Error('the type is not in the library any more');
       return text;
     }
