@@ -1115,7 +1115,7 @@ link and of the saved work, and the status line says which type was parsed.
 
 *New schema* (the first button of the Schema pane, or `n`) empties the editor and forgets the imports, the path of the schema file, the type chosen in *Parse as* and the radix choices of fields; the file that is open stays. When the editor holds text that was typed or opened from a file, or there are imports that were added, it asks first and says that this cannot be undone; a schema that came from the gallery or a library can be fetched again, so nothing is asked for it.
 
-**The browser library** keeps types of the person's own in this browser (in IndexedDB; nothing is uploaded). *Save to the browser library* (the
+**The browser library** keeps types of the person's own in this browser (in `IndexedDB`; nothing is uploaded). *Save to the browser library* (the
 books icon in the title bar of the Schema pane) saves the main schema under its id, or another name (slashes make folders), and, as a choice that is on
 at first, the imports that were added with it; a name that is in the library already is a replacement. The types are listed in *Browse...* as the
 **Browser** source, with the path `browser/…`, and can be used, read, **edited** (opened in the editor, and saved again under the same name with
