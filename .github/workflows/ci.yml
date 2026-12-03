@@ -22,6 +22,7 @@ env:
 jobs:
   lint:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dtolnay/rust-toolchain@686976e191b89faba57d3206551f0f330d8cb249 # stable
@@ -68,6 +69,7 @@ jobs:
           - os: windows-latest
             target: x86_64-pc-windows-msvc
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
     defaults:
       run:
         shell: bash
@@ -99,6 +101,7 @@ jobs:
   # main, read from the badge that the pages workflow publishes.
   coverage:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -141,6 +144,7 @@ jobs:
       matrix:
         include: ${{ fromJSON(github.event_name == 'pull_request' && '[{"os":"ubuntu-latest","target":"x86_64-unknown-linux-gnu"},{"os":"windows-latest","target":"x86_64-pc-windows-msvc"}]' || '[{"os":"ubuntu-latest","target":"x86_64-unknown-linux-gnu"},{"os":"macos-latest","target":"aarch64-apple-darwin"},{"os":"macos-latest","target":"x86_64-apple-darwin"},{"os":"windows-latest","target":"x86_64-pc-windows-msvc"}]') }}
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     defaults:
       run:
         shell: bash
@@ -174,6 +178,7 @@ jobs:
 
   doc:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
       RUSTDOCFLAGS: -D warnings
     steps:
@@ -188,6 +193,7 @@ jobs:
   # and the job succeeds, so the ci aggregate is not blocked.
   semver:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       pull-requests: read
@@ -244,6 +250,7 @@ jobs:
   # regression check, not fuzzing: real fuzzing runs are done by hand (see the README).
   fuzz:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dtolnay/rust-toolchain@686976e191b89faba57d3206551f0f330d8cb249 # stable
@@ -273,6 +280,7 @@ jobs:
   # run in Node's WASI runtime; Node is on the runner.
   wasm:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dtolnay/rust-toolchain@686976e191b89faba57d3206551f0f330d8cb249 # stable
@@ -293,6 +301,7 @@ jobs:
   # wasm-bindgen CLI must be the version of the wasm-bindgen crate (crates/doe-wasm/Cargo.toml).
   web:
     runs-on: ubuntu-latest
+    timeout-minutes: 35
     defaults:
       run:
         working-directory: web
@@ -324,10 +333,13 @@ jobs:
         working-directory: .
         run: cargo build -p doe-cli --locked
 
+      # A stall here has held a run for half an hour: it fails in 10 minutes, with the step named in the log.
       - name: Install the browsers
+        timeout-minutes: 10
         run: npx playwright install --with-deps chromium firefox
 
       - name: Test in the browsers
+        timeout-minutes: 20
         run: npm test
 
   # Aggregate result. This is the only check the ruleset requires.
@@ -335,6 +347,7 @@ jobs:
     if: always()
     needs: [lint, test, coverage, build, doc, semver, fuzz, wasm, web]
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Check results
         env:
