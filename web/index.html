@@ -33,6 +33,7 @@
         <div class="pane-title">
           <h2 id="h-schema">Schema <small id="editing"></small></h2>
           <div class="pane-actions">
+            <button id="new-schema" type="button" class="icon" aria-label="New schema" title="Start a new schema: empty the editor and forget the imports"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v4h4M12 11v6M9 14h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
             <button id="build-toggle" type="button" class="icon" aria-pressed="false" aria-label="Build" title="Build the schema from the bytes of the open file: add fields with a dialog instead of typing YAML (B)"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3" y="3" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="3" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="13" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 13v8M13 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
             <label class="button icon" aria-label="Open a schema file" title="Load a schema file into the editor as the main schema, replacing its text. Imports that were added stay."><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v4h4M10 12l-2 2 2 2M14 12l2 2-2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><input id="open-schema" type="file" accept=".ksy,.yaml,.yml" /></label>
             <label class="button icon" aria-label="Add imports" title="Add the schema files that the main schema imports (imports:). They are found by name; the main schema is not changed. A dropped .ksy or .yaml file does the same."><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M12 4v10M8 10l4 4 4-4M4 15v5h16v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><input id="add-files" type="file" accept=".ksy,.yaml,.yml" multiple /></label>
@@ -156,6 +157,19 @@
         <p><label class="button" title="Load a theme file (TOML, as doe --tui reads it); it is kept in this browser">Load theme<input id="open-theme" type="file" accept=".toml" /></label></p>
         <p class="note">A theme file is TOML, as <code>doe --tui</code> reads it. The one that is loaded is kept in this browser, and the choice too. A choice shows at once.</p>
         <p id="theme-note" role="status"></p>
+      </div>
+    </dialog>
+    <dialog id="new-dialog" aria-labelledby="new-title">
+      <div class="browse-bar">
+        <h3 id="new-title">Start a new schema?</h3>
+        <button id="new-close" type="button">Close</button>
+      </div>
+      <div id="new-body">
+        <p id="new-text"></p>
+        <div class="columns-buttons">
+          <button type="button" id="new-go">Discard and start new</button>
+          <button type="button" id="new-cancel">Cancel</button>
+        </div>
       </div>
     </dialog>
     <dialog id="panes-dialog" aria-labelledby="panes-title">

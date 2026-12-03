@@ -1113,6 +1113,8 @@ makes it the person's own. The title of the Parsed pane says which type the file
 open schemas (the main schema's own, by default); the choice is part of a share
 link and of the saved work, and the status line says which type was parsed.
 
+*New schema* (the first button of the Schema pane, or `n`) empties the editor and forgets the imports, the path of the schema file, the type chosen in *Parse as* and the radix choices of fields; the file that is open stays. When the editor holds text that was typed or opened from a file, or there are imports that were added, it asks first and says that this cannot be undone; a schema that came from the gallery or a library can be fetched again, so nothing is asked for it.
+
 The tools in the title bars of the Schema and Parsed panes (*Build*, *Open*, *Add imports*, *Browse...*, *Detect*) are icon buttons: pointing at one
 shows its name and what it does, and the key that does the same where it has one. *Open* in the Schema pane has a page with code brackets and
 *Open* in the Parsed pane a page with `01`; the *A* beside *Detect* is the setting that detects the schema when a file is opened.
@@ -1240,6 +1242,7 @@ selected, does not close it).
 | `T` | Choose a theme |
 | `o` | Open a file to parse |
 | `O` | Open a schema file |
+| `n` | Start a new schema: empty the editor and forget the imports (asks first when there is work to lose) |
 | `t` | Browse the types and schemas, and load one |
 | `L` | Read the type libraries of this machine again (with doe --ide) |
 | `i` | Add imports |
