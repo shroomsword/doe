@@ -516,3 +516,16 @@ body.pane-resizing-col iframe, body.pane-resizing-row iframe, body.pane-resizing
 #library-text { margin: 0; font-size: .85em; color: var(--muted); }
 #library-text.warn { color: var(--bad); }
 #library-error { margin: 0; color: var(--bad); font-size: .85em; }
+#browse-library { background: var(--bg); }
+#browse-export-box { position: relative; display: inline-flex; }
+#browse-export-menu { position: absolute; top: calc(100% + 4px); left: 0; z-index: 2; display: flex; flex-direction: column; min-width: 16rem; padding: 4px 0; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
+#browse-export-menu button { text-align: left; border: 0; border-radius: 0; background: none; padding: 5px 12px; font-size: .9em; }
+#browse-export-menu button:hover:not(:disabled) { background: var(--panel); }
+#import-dialog { width: min(32rem, calc(100vw - 32px)); padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: inherit; }
+#import-dialog::backdrop { background: rgba(0, 0, 0, .4); }
+#import-body { padding: 10px 14px 14px; display: flex; flex-direction: column; gap: 8px; }
+#import-body p { margin: 0; }
+#import-choose { display: flex; gap: 8px; flex-wrap: wrap; }
+#import-conflict { display: flex; flex-direction: column; gap: 3px; border: 1px solid var(--line); border-radius: 4px; font-size: .9em; }
+#import-conflict label { display: flex; gap: 6px; align-items: center; }
+#import-error { color: var(--bad); font-size: .85em; }

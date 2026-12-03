@@ -1122,8 +1122,15 @@ at first, the imports that were added with it; a name that is in the library alr
 no question), renamed and deleted. The list says which source each type is from: Editor (the open schemas), Browser, System (the library of the
 machine that runs `doe --ide`), doe (doe's own library) and Kaitai (the gallery); the filter button (a funnel) opens a list of boxes, one for each
 source, to show some of them. A type of the browser library that has the id of a built-in type **hides** it: the banner of the list says
-which, the browser type and the hidden one both have a chip, and the status line says it when the type in use is the one that hides. Types
-of the browser library are not used yet by detection (*Detect* and the *A* setting), and a built-in type that imports another is still read with
+which, the browser type and the hidden one both have a chip, and the status line says it when the type in use is the one that hides. **Export** (in *Browse...*, with the Browser source shown) writes the library to disk: *Export all as a zip* (`doe-types.zip`, the files in their
+folders, as `doe -I` reads them from a folder), *Export the shown types as a zip* (the types that the filter leaves), or *Export the shown types
+as single files*, which writes them to a folder that is chosen, with their folders, in the browsers that can write to one (Chromium), and else
+downloads each file by its name. **Import** takes files, a zip (stored or deflated) or a folder of `.yaml`, `.yml` and `.ksy` files, keeps their
+folders, leaves out the other files and the names that the library cannot have, and for the paths that are in the library already asks whether to replace them, keep both
+(the new ones get `_2`, `_3`... before the extension) or skip them; the status line says what was added, replaced, renamed and skipped, and how many
+browser types now hide built-in ones. Nothing is uploaded.
+
+Types of the browser library are not used yet by detection (*Detect* and the *A* setting), and a built-in type that imports another is still read with
 the built-in one. When the browser will not keep the library (a private window, blocked or full storage) the list says so, and the library lasts until
 the page is closed or reloaded.
 

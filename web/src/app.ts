@@ -13,7 +13,8 @@ import { type LibrariesEvent, type LocalApi, type LocalType, detectLocal } from 
 import { BuildMode } from './build.js';
 import { schemaHelp } from './editor-help.js';
 import { type Entry, type Ranking, SOURCE_NAMES, TypeBrowser, browserEntries, galleryEntries, libraryEntries, markShadows, openEntries } from './browse.js';
-import { BrowserLibrary, fileNameOf, schemaId, validName } from './library.js';
+import { BrowserLibrary, type ImportPlan, type LibraryFile, applyImport, fileNameOf, planImport, schemaId, validName } from './library.js';
+import { ZIP_LIMITS, makeZip, readZip } from './zip.js';
 import { type Path, byteRange, checkSize, describeRange, findByte, findNode, nodeAt, pathName, pathOfProblem } from './model.js';
 import { ProblemsView } from './problems.js';
 import { type Origin, SchemaList, editable, isKnownType, listing, parsedAs } from './schemas.js';
@@ -46,8 +47,14 @@ interface SaveHandle {
   name: string;
   createWritable(): Promise<{ write(data: string): Promise<void>; close(): Promise<void> }>;
 }
+/** The part of a directory handle that exporting the types as files uses. */
+interface DirectoryHandle {
+  getDirectoryHandle(name: string, options: { create: boolean }): Promise<DirectoryHandle>;
+  getFileHandle(name: string, options: { create: boolean }): Promise<{ createWritable(): Promise<{ write(data: string): Promise<void>; close(): Promise<void> }> }>;
+}
 type WindowWithPicker = Window & {
   showSaveFilePicker?: (options: { suggestedName: string; types: { description: string; accept: Record<string, string[]> }[] }) => Promise<SaveHandle>;
+  showDirectoryPicker?: (options: { mode: 'readwrite' }) => Promise<DirectoryHandle>;
 };
 
 const SCHEMA_EXTENSIONS = ['.ksy', '.yaml', '.yml'];
@@ -170,6 +177,9 @@ export class App {
       edit: (entry) => this.useBrowserType(entry.path, true),
       rename: (entry) => this.askLibrary({ mode: 'rename', path: entry.path }),
       remove: (entry) => this.askLibrary({ mode: 'delete', path: entry.path }),
+      exportAll: () => void this.exportLibrary(this.browserLibrary?.list() ?? [], 'zip'),
+      exportShown: (entries, as) => void this.exportLibrary(entries.flatMap((entry) => this.libraryFile(entry.path)), as),
+      importTypes: () => this.openImport(),
     });
     this.help = new Help(element<HTMLDialogElement>('help-dialog'), element('help-body'), element('help'), element('help-close'));
     this.themes = new Themes((theme) => {
@@ -2186,6 +2196,12 @@ export class App {
     };
     element('browse').addEventListener('click', () => this.browseTypes());
     element('save-library').addEventListener('click', () => this.askLibrary({ mode: 'save', path: null }));
+    for (const id of ['import-files', 'import-folder']) {
+      element<HTMLInputElement>(id).addEventListener('change', (event) => void this.readImport([...((event.target as HTMLInputElement).files ?? [])]));
+    }
+    element('import-go').addEventListener('click', () => void this.importDone());
+    element('import-cancel').addEventListener('click', () => element<HTMLDialogElement>('import-dialog').close());
+    element('import-close').addEventListener('click', () => element<HTMLDialogElement>('import-dialog').close());
     element('library-name').addEventListener('input', () => this.libraryAsked());
     element('library-form').addEventListener('submit', (event) => {
       event.preventDefault();
@@ -2311,6 +2327,126 @@ export class App {
     if (edit) this.libraryPath = path;
     this.refreshNow();
     this.persist();
+  }
+
+  private libraryFile(path: string): LibraryFile[] {
+    const text = this.browserLibrary?.get(path);
+    return text === undefined ? [] : [{ path, text }];
+  }
+
+  /** Write the files of the library to disk: a zip, or the files themselves (in folders, where the browser lets a folder be chosen). */
+  private async exportLibrary(files: LibraryFile[], as: 'zip' | 'files'): Promise<void> {
+    if (files.length === 0) {
+      this.say('There are no types to export');
+      return;
+    }
+    const count = `${files.length} file${files.length === 1 ? '' : 's'}`;
+    if (as === 'zip') {
+      this.downloadBytes('doe-types.zip', makeZip(files), 'application/zip');
+      this.say(`Exported ${count} as doe-types.zip`);
+      return;
+    }
+    const pick = (window as WindowWithPicker).showDirectoryPicker;
+    if (typeof pick === 'function') {
+      try {
+        const root = await pick.call(window, { mode: 'readwrite' });
+        for (const file of files) {
+          const parts = file.path.split('/');
+          const name = parts.pop() ?? file.path;
+          let folder = root;
+          for (const part of parts) folder = await folder.getDirectoryHandle(part, { create: true });
+          const writable = await (await folder.getFileHandle(name, { create: true })).createWritable();
+          await writable.write(file.text);
+          await writable.close();
+        }
+        this.say(`Exported ${count} to the folder, with their folders`);
+      } catch (error) {
+        if (!(error instanceof DOMException && error.name === 'AbortError')) this.say(`Could not write the files: ${String(error)}`);
+      }
+      return;
+    }
+    // no folder to write to: each file is downloaded by its own name (the folders are in the zip only)
+    for (const file of files) this.downloadText(file.path.split('/').pop() ?? file.path, file.text);
+    this.say(`Exported ${count}, each by its file name: this browser cannot write folders, and a zip keeps them`);
+  }
+
+  private downloadBytes(name: string, bytes: Uint8Array, type: string): void {
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(new Blob([new Uint8Array(bytes)], { type }));
+    link.href = url;
+    link.download = name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  }
+
+  // importing into the library
+
+  private importing: ImportPlan | null = null;
+
+  private openImport(): void {
+    this.importing = null;
+    element('import-plan').hidden = true;
+    element('import-error').hidden = true;
+    element<HTMLButtonElement>('import-go').disabled = true;
+    for (const id of ['import-files', 'import-folder']) element<HTMLInputElement>(id).value = '';
+    element<HTMLDialogElement>('import-dialog').showModal();
+  }
+
+  /** The files that were chosen: the files of a zip, and the other files by their names (a folder's by their paths in it). */
+  private async readImport(files: File[]): Promise<void> {
+    const library = this.browserLibrary;
+    if (!library || files.length === 0) return;
+    const error = element('import-error');
+    error.hidden = true;
+    const incoming: LibraryFile[] = [];
+    try {
+      for (const file of files) {
+        if (/\.zip$/i.test(file.name)) {
+          incoming.push(...(await readZip(new Uint8Array(await file.arrayBuffer()))));
+        } else if (file.size <= ZIP_LIMITS.file) {
+          const inFolder = file.webkitRelativePath.split('/').slice(1).join('/');
+          incoming.push({ path: inFolder === '' ? file.name : inFolder, text: await file.text() });
+        }
+      }
+    } catch (failure) {
+      this.importing = null;
+      element('import-plan').hidden = true;
+      element<HTMLButtonElement>('import-go').disabled = true;
+      error.textContent = failure instanceof Error ? failure.message : String(failure);
+      error.hidden = false;
+      return;
+    }
+    const plan = planImport(incoming, library);
+    this.importing = plan;
+    const from = files.length === 1 ? (files[0]?.name ?? 'the file') : `${files.length} files`;
+    const total = plan.add.length + plan.clash.length;
+    const parts = [`From ${from}: ${total} schema file${total === 1 ? '' : 's'} (.yaml, .yml, .ksy)`];
+    if (plan.ignored > 0) parts.push(`${plan.ignored} other file${plan.ignored === 1 ? ' was' : 's were'} left out (not a schema file, or a name that the library cannot have)`);
+    element('import-summary').textContent = `${parts.join('; ')}. ${plan.add.length} new${plan.clash.length > 0 ? `, ${plan.clash.length} with a path that is in the library already` : ''}.`;
+    element('import-conflict').hidden = plan.clash.length === 0;
+    element('import-conflict-text').textContent = `${plan.clash.length} ${plan.clash.length === 1 ? 'path is' : 'paths are'} in the library already (${plan.clash
+      .slice(0, 4)
+      .map((file) => file.path)
+      .join(', ')}${plan.clash.length > 4 ? ', …' : ''}):`;
+    element('import-plan').hidden = false;
+    element<HTMLButtonElement>('import-go').disabled = total === 0;
+  }
+
+  private async importDone(): Promise<void> {
+    const plan = this.importing;
+    const library = this.browserLibrary;
+    if (!plan || !library) return;
+    const choice = document.querySelector<HTMLInputElement>('input[name="import-conflict"]:checked')?.value;
+    const result = await applyImport(plan, choice === 'both' || choice === 'skip' ? choice : 'replace', library);
+    this.importing = null;
+    element<HTMLDialogElement>('import-dialog').close();
+    this.refreshBrowser();
+    const said = [`${result.added} added`, `${result.replaced} replaced`, `${result.renamed} saved under another name`, `${result.skipped} skipped`].filter((text) => !text.startsWith('0 '));
+    const rows = listing(this.found, this.schemaPath, this.mainOrigin, this.files, this.origins, this.diagnostics.length).rows;
+    const hiding = this.typeEntries(rows, null).filter((entry) => entry.source === 'browser' && (entry.hides?.length ?? 0) > 0).length;
+    this.say(`Imported to the browser library: ${said.join(', ') || 'nothing'}${hiding > 0 ? `; ${hiding} browser type${hiding === 1 ? '' : 's'} now hide${hiding === 1 ? 's' : ''} built-in types` : ''}`);
   }
 
   /** The paths that the built-in sources have a type of this id at, as the list shows them. */

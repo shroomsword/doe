@@ -138,6 +138,18 @@
         <span id="browse-count"></span>
         <button id="browse-close" type="button">Close</button>
       </div>
+      <div id="browse-library" class="browse-bar" hidden>
+        <span class="note">Library kept in this browser:</span>
+        <span id="browse-export-box">
+          <button id="browse-export" type="button" aria-haspopup="menu" aria-expanded="false" title="Write the library to disk, as a zip or as single files">Export &#9662;</button>
+          <div id="browse-export-menu" role="menu" hidden>
+            <button id="export-all" type="button" role="menuitem">Export all as a zip</button>
+            <button id="export-shown" type="button" role="menuitem">Export the shown types as a zip</button>
+            <button id="export-files" type="button" role="menuitem">Export the shown types as single files&hellip;</button>
+          </div>
+        </span>
+        <button id="browse-import" type="button" title="Add types to the library from files, a zip or a folder">Import&hellip;</button>
+      </div>
       <p id="browse-storage" role="status"></p>
       <p id="browse-shadow" role="status"></p>
       <p id="browse-note" role="status"></p>
@@ -164,6 +176,32 @@
         <p><label class="button" title="Load a theme file (TOML, as doe --tui reads it); it is kept in this browser">Load theme<input id="open-theme" type="file" accept=".toml" /></label></p>
         <p class="note">A theme file is TOML, as <code>doe --tui</code> reads it. The one that is loaded is kept in this browser, and the choice too. A choice shows at once.</p>
         <p id="theme-note" role="status"></p>
+      </div>
+    </dialog>
+    <dialog id="import-dialog" aria-labelledby="import-title">
+      <div class="browse-bar">
+        <h3 id="import-title">Import to the browser library</h3>
+        <button id="import-close" type="button">Close</button>
+      </div>
+      <div id="import-body">
+        <p id="import-choose">
+          <label class="button">Files or a zip&hellip;<input id="import-files" type="file" multiple accept=".zip,.yaml,.yml,.ksy" /></label>
+          <label class="button">A folder&hellip;<input id="import-folder" type="file" webkitdirectory /></label>
+        </p>
+        <div id="import-plan" hidden>
+          <p id="import-summary"></p>
+          <fieldset id="import-conflict" hidden>
+            <legend id="import-conflict-text"></legend>
+            <label><input type="radio" name="import-conflict" value="replace" checked /> Replace the ones in the library</label>
+            <label><input type="radio" name="import-conflict" value="both" /> Keep both (the new ones are saved with _2 added to the name)</label>
+            <label><input type="radio" name="import-conflict" value="skip" /> Skip them</label>
+          </fieldset>
+        </div>
+        <p id="import-error" role="alert" hidden></p>
+        <div class="columns-buttons">
+          <button type="button" id="import-go" disabled>Import</button>
+          <button type="button" id="import-cancel">Cancel</button>
+        </div>
       </div>
     </dialog>
     <dialog id="library-dialog" aria-labelledby="library-title">
