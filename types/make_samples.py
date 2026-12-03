@@ -64,17 +64,43 @@ def ar() -> bytes:
 
 
 def pcapng() -> bytes:
-    """A section header, an Ethernet interface and two packets (one enhanced, one simple)."""
+    """A section header, an Ethernet interface and two packets (one enhanced, one simple), with options on the
+    first three blocks: one value whose length is not a multiple of four, so that it has padding."""
 
     def block(kind: int, body: bytes) -> bytes:
         body += b"\0" * (-len(body) % 4)
         length = len(body) + 12
         return struct.pack("<II", kind, length) + body + struct.pack("<I", length)
 
-    header = block(0x0A0D0D0A, struct.pack("<IHHq", 0x1A2B3C4D, 1, 0, -1))
-    interface = block(1, struct.pack("<HHI", 1, 0, 65535))
+    def option(code: int, value: bytes) -> bytes:
+        return struct.pack("<HH", code, len(value)) + value + b"\0" * (-len(value) % 4)
+
+    end = option(0, b"")
+    header = block(
+        0x0A0D0D0A,
+        struct.pack("<IHHq", 0x1A2B3C4D, 1, 0, -1)
+        + option(4, b"doe")
+        + option(1, b"a capture made for tests")
+        + end,
+    )
+    interface = block(
+        1,
+        struct.pack("<HHI", 1, 0, 65535)
+        + option(2, b"eth0")
+        + option(9, bytes([6]))
+        + option(8, struct.pack("<Q", 1_000_000_000))
+        + end,
+    )
     packet = bytes.fromhex("ffffffffffff" "020000000001" "0800") + b"doe test packet"
-    enhanced = block(6, struct.pack("<IIIII", 0, 0x0005_E2F6, 0x1234_5678, len(packet), len(packet)) + packet)
+    enhanced = block(
+        6,
+        struct.pack("<IIIII", 0, 0x0005_E2F6, 0x1234_5678, len(packet), len(packet))
+        + packet
+        + b"\0" * (-len(packet) % 4)
+        + option(1, b"first packet")
+        + option(2, struct.pack("<I", 1))
+        + end,
+    )
     simple = block(3, struct.pack("<I", 4) + b"abcd")
     return header + interface + enhanced + simple
 

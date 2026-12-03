@@ -112,7 +112,7 @@ doe -I types --json capture.pcapng pcapng | jq '.blocks[].body.link_type.name'
 |------|-----------|
 | `tar` | tar archives (ustar and V7): every entry's header and contents, up to the zeroed blocks that end it |
 | `ar` | Unix `ar` archives (static libraries `.a`, and the layer of a Debian `.deb` package): the members, with their headers and bytes |
-| `pcapng` | pcapng packet captures: the section header, interfaces, and enhanced and simple packets (little-endian files) |
+| `pcapng` | pcapng packet captures: the section header, interfaces, and enhanced and simple packets, with their options (comments, an interface's name, address, speed and time resolution, a packet's flags; little-endian files) |
 | `wasm` | WebAssembly modules: the sections, with their ids and sizes (LEB128) and bytes |
 | `npy` | numpy `.npy` array files: the header text and the data |
 | `woff` | WOFF web fonts: the header and the table directory |
