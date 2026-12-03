@@ -203,7 +203,12 @@ header select { max-width: 14rem; text-overflow: ellipsis; }
 header label { display: inline-flex; gap: 4px; align-items: center; max-width: 100%; }
 
 
-#detect-auto-box { display: inline-flex; gap: 4px; align-items: center; font-size: 12px; }
+/* a checkbox that looks like the toggle icon buttons: the real input covers the label, so it is the thing that is clicked and focused */
+.toggle { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 2em; padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); font: 700 11px/1 var(--mono); cursor: pointer; }
+.toggle:hover { border-color: var(--accent); }
+.toggle input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.toggle:has(input:checked) { border-color: var(--accent); background: var(--select); }
+.toggle:has(input:focus-visible) { outline: 2px solid var(--accent); }
 #detect-report { font-size: 12px; margin: 4px 8px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 4px; max-height: 12em; overflow: auto; }
 #detect-report[hidden] { display: none; }
 #detect-report ul { margin: 2px 0; padding-left: 1.2em; }

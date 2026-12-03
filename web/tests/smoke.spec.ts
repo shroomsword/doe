@@ -111,23 +111,38 @@ test('a parse that fails keeps what was read and marks where', async ({ page }) 
   expect(answer.value).toMatchObject({ count: 3 });
 });
 
+test('the buttons of the title bars of the Schema and Parsed panes are icons, with the words as their names and tooltips', async ({ page }) => {
+  for (const id of ['build-toggle', 'open-schema', 'add-files', 'browse', 'open-input', 'detect']) {
+    const control = page.locator(`#${id}`);
+    const button = control.locator('xpath=self::button | ancestor::label[contains(@class, "button")]');
+    await expect(button.locator('svg')).toHaveCount(1);
+    // no words are shown, and the button has a name and a tooltip
+    expect(await button.evaluate((el) => [...el.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE).map((node) => node.textContent ?? '').join('').trim())).toBe('');
+    expect(await button.getAttribute('aria-label')).toBeTruthy();
+    expect(await button.getAttribute('title')).toBeTruthy();
+  }
+  // auto is a toggle with the letter A, and its input is what is clicked
+  await expect(page.locator('#detect-auto-box')).toHaveText('A');
+  await expect(page.locator('#detect-auto')).toHaveAttribute('aria-label', 'Detect automatically');
+});
+
 test('the buttons of the schema are in the title bar of the Schema pane, and say what they do', async ({ page }) => {
   const button = (id: string) => page.locator(`label.button:has(#${id})`);
-  await expect(button('open-schema')).toContainText('Open');
+  await expect(button('open-schema')).toHaveAttribute('aria-label', 'Open a schema file');
   await expect(button('open-schema')).toHaveAttribute('title', /replacing its text.*Imports that were added stay/);
-  await expect(button('add-files')).toContainText('Add imports');
+  await expect(button('add-files')).toHaveAttribute('aria-label', 'Add imports');
   await expect(button('add-files')).toHaveAttribute('title', /main schema is not changed/);
-  await expect(button('open-input')).toContainText('Open');
+  await expect(button('open-input')).toHaveAttribute('aria-label', 'Open the file to parse');
   await expect(button('open-input')).toHaveAttribute('title', /never uploaded/);
 });
 
-test('Open, Add imports and Browse... are at the right end of the Schema pane\'s title bar, before its maximize and close buttons, not in the header', async ({ page }) => {
+test('the buttons Open, Add imports and Browse are at the right end of the Schema pane\'s title bar, before its maximize and close buttons, not in the header', async ({ page }) => {
   const bar = page.locator('#pane-editor .pane-title');
   const heading = bar.locator('h2');
   const actions = bar.locator('.pane-actions');
   await expect(actions.locator('#open-schema')).toHaveCount(1);
   await expect(actions.locator('#add-files')).toHaveCount(1);
-  await expect(actions.locator('#browse')).toHaveText('Browse...');
+  await expect(actions.locator('#browse')).toHaveAttribute('aria-label', 'Browse the types');
   await expect(page.locator('header #open-schema, header #add-files, header #browse')).toHaveCount(0);
   // in that order, to the right of the heading, ending at the right edge of the bar
   const boxes = await Promise.all(['label.button:has(#open-schema)', 'label.button:has(#add-files)', '#browse'].map((s) => actions.locator(s).boundingBox()));
@@ -155,7 +170,7 @@ test('Open, Detect and auto are in the title bar of the Parsed pane, and the det
   const bar = page.locator('#pane-tree .pane-title');
   const actions = bar.locator('.pane-actions');
   await expect(actions.locator('#open-input')).toHaveCount(1);
-  await expect(actions.locator('#detect')).toHaveText('Detect');
+  await expect(actions.locator('#detect')).toHaveAttribute('aria-label', 'Detect');
   await expect(actions.locator('#detect-auto')).toHaveCount(1);
   await expect(page.locator('header #open-input, header #detect, header #detect-auto, header #detect-report')).toHaveCount(0);
   // in that order, to the right of the heading

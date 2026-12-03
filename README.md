@@ -1113,6 +1113,10 @@ makes it the person's own. The title of the Parsed pane says which type the file
 open schemas (the main schema's own, by default); the choice is part of a share
 link and of the saved work, and the status line says which type was parsed.
 
+The tools in the title bars of the Schema and Parsed panes (*Build*, *Open*, *Add imports*, *Browse...*, *Detect*) are icon buttons: pointing at one
+shows its name and what it does, and the key that does the same where it has one. *Open* in the Schema pane has a page with code brackets and
+*Open* in the Parsed pane a page with `01`; the *A* beside *Detect* is the setting that detects the schema when a file is opened.
+
 *Browse...* in the title bar of the Schema pane opens one list of every type that can be used: the
 types of the open schemas, the type library of this machine (with `doe --ide`),
 the [doe type library](#type-library) (`tar`, `pcapng`, `wasm`...) and the formats
