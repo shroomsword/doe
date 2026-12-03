@@ -185,3 +185,74 @@ export class BrowserLibrary {
     return null;
   }
 }
+
+/** What importing some files into the library would do. */
+export interface ImportPlan {
+  /** The files that are not in the library yet. */
+  add: LibraryFile[];
+  /** The files whose paths are in the library already. */
+  clash: LibraryFile[];
+  /** How many files were left out: not a schema file, or a name that the library cannot have, or a path that came twice. */
+  ignored: number;
+}
+
+/** What the files that came would do to the library: which are new, which would replace one, and which are left out. */
+export function planImport(files: readonly LibraryFile[], library: BrowserLibrary): ImportPlan {
+  const plan: ImportPlan = { add: [], clash: [], ignored: 0 };
+  const seen = new Set<string>();
+  for (const file of files) {
+    const path = file.path.replace(/\\/g, '/').replace(/^(\.\/)+/, '').replace(/^\/+/, '');
+    if (!/\.(ya?ml|ksy)$/i.test(path) || !validName(path) || seen.has(path)) {
+      plan.ignored += 1;
+      continue;
+    }
+    seen.add(path);
+    (library.has(path) ? plan.clash : plan.add).push({ path, text: file.text });
+  }
+  return plan;
+}
+
+/** What importing did. */
+export interface ImportResult {
+  added: number;
+  replaced: number;
+  /** The files that were saved under another name because theirs was taken. */
+  renamed: number;
+  /** The files that were not saved because theirs was taken. */
+  skipped: number;
+}
+
+/** A path like `path`, with `_2`, `_3`... before its extension, that is not in the library and not in `taken`. */
+export function freePath(path: string, library: BrowserLibrary, taken: ReadonlySet<string>): string {
+  const dot = path.lastIndexOf('.');
+  const stem = dot > path.lastIndexOf('/') ? path.slice(0, dot) : path;
+  const extension = dot > path.lastIndexOf('/') ? path.slice(dot) : '';
+  for (let n = 2; ; n += 1) {
+    const candidate = `${stem}_${n}${extension}`;
+    if (!library.has(candidate) && !taken.has(candidate)) return candidate;
+  }
+}
+
+/** Put the files of a plan in the library; the ones whose paths are taken are replaced, saved under another name, or left out. */
+export async function applyImport(plan: ImportPlan, onClash: 'replace' | 'both' | 'skip', library: BrowserLibrary): Promise<ImportResult> {
+  const result: ImportResult = { added: 0, replaced: 0, renamed: 0, skipped: 0 };
+  const taken = new Set(plan.add.map((file) => file.path));
+  for (const file of plan.add) {
+    await library.put(file.path, file.text);
+    result.added += 1;
+  }
+  for (const file of plan.clash) {
+    if (onClash === 'skip') {
+      result.skipped += 1;
+    } else if (onClash === 'both') {
+      const path = freePath(file.path, library, taken);
+      taken.add(path);
+      await library.put(path, file.text);
+      result.renamed += 1;
+    } else {
+      await library.put(file.path, file.text);
+      result.replaced += 1;
+    }
+  }
+  return result;
+}

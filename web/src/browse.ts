@@ -235,6 +235,12 @@ export interface Handlers {
   rename?(entry: Entry): void;
   /** A type of the browser library was chosen to be deleted. */
   remove?(entry: Entry): void;
+  /** The whole library was asked to be exported as a zip. */
+  exportAll?(): void;
+  /** The types of the library that the list shows now were asked to be exported, as a zip or as single files. */
+  exportShown?(entries: Entry[], as: 'zip' | 'files'): void;
+  /** An import into the library was asked for. */
+  importTypes?(): void;
 }
 
 function make<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, className?: string): HTMLElementTagNameMap[K] {
@@ -253,6 +259,14 @@ export class TypeBrowser {
   private readonly filter: HTMLInputElement;
   private readonly count: HTMLElement;
   private readonly shadow: HTMLElement;
+  private readonly libraryBar: HTMLElement;
+  private readonly exportButton: HTMLButtonElement;
+  private readonly exportMenu: HTMLElement;
+  private readonly exportAllButton: HTMLButtonElement;
+  private readonly exportShownButton: HTMLButtonElement;
+  private readonly exportFilesButton: HTMLButtonElement;
+  /** The types of the browser library that the list shows now (the filter by name and by source is applied). */
+  private shownBrowser: Entry[] = [];
   private readonly sourceButton: HTMLButtonElement;
   private readonly sourceMenu: HTMLElement;
   /** The sources that are shown; every one at first. */
@@ -279,6 +293,12 @@ export class TypeBrowser {
     this.note = find('#browse-note');
     this.count = find('#browse-count');
     this.shadow = find('#browse-shadow');
+    this.libraryBar = find('#browse-library');
+    this.exportButton = find('#browse-export');
+    this.exportMenu = find('#browse-export-menu');
+    this.exportAllButton = find('#export-all');
+    this.exportShownButton = find('#export-shown');
+    this.exportFilesButton = find('#export-files');
     this.sourceButton = find('#browse-source-button');
     this.sourceMenu = find('#browse-sources');
     this.list = find('#browse-list');
@@ -288,18 +308,34 @@ export class TypeBrowser {
     this.filter.addEventListener('input', () => this.render());
     this.sourceButton.addEventListener('click', () => this.toggleMenu());
     this.sourceMenu.addEventListener('change', (event) => this.chooseSource(event.target as HTMLInputElement));
+    this.exportButton.addEventListener('click', () => this.toggleExport());
+    this.exportAllButton.addEventListener('click', () => {
+      this.closeExport();
+      this.handlers.exportAll?.();
+    });
+    this.exportShownButton.addEventListener('click', () => {
+      this.closeExport();
+      this.handlers.exportShown?.(this.shownBrowser, 'zip');
+    });
+    this.exportFilesButton.addEventListener('click', () => {
+      this.closeExport();
+      this.handlers.exportShown?.(this.shownBrowser, 'files');
+    });
+    find('#browse-import').addEventListener('click', () => this.handlers.importTypes?.());
     // the menu closes with a click anywhere else, and with Esc (which then does not close the dialog)
     this.dialog.addEventListener('pointerdown', (event) => {
       if (!this.sourceMenu.hidden && !(event.target as Element).closest('#browse-source-button, #browse-sources')) this.closeMenu();
+      if (!this.exportMenu.hidden && !(event.target as Element).closest('#browse-export, #browse-export-menu')) this.closeExport();
     });
     this.rankBox.addEventListener('change', () => void this.applyRanking());
     find('#browse-close').addEventListener('click', () => this.dialog.close());
     find('#browse-back').addEventListener('click', () => this.closeReader());
     // Esc leaves the text first, then the dialog
     this.dialog.addEventListener('cancel', (event) => {
-      if (!this.sourceMenu.hidden) {
+      if (!this.sourceMenu.hidden || !this.exportMenu.hidden) {
         event.preventDefault();
         this.closeMenu();
+        this.closeExport();
       } else if (!this.reader.hidden) {
         event.preventDefault();
         this.closeReader();
@@ -320,6 +356,7 @@ export class TypeBrowser {
     this.rankBox.title = this.rankBox.disabled ? 'open a file first: the types are ranked by what it starts with' : 'show first the types that can be the type of the opened file';
     this.closeReader();
     this.closeMenu();
+    this.closeExport();
     this.render();
     if (!this.dialog.open) this.dialog.showModal();
     // the type in use is in view in a long list
@@ -362,6 +399,16 @@ export class TypeBrowser {
   private toggleMenu(): void {
     this.sourceMenu.hidden = !this.sourceMenu.hidden;
     this.sourceButton.setAttribute('aria-expanded', String(!this.sourceMenu.hidden));
+  }
+
+  private toggleExport(): void {
+    this.exportMenu.hidden = !this.exportMenu.hidden;
+    this.exportButton.setAttribute('aria-expanded', String(!this.exportMenu.hidden));
+  }
+
+  private closeExport(): void {
+    this.exportMenu.hidden = true;
+    this.exportButton.setAttribute('aria-expanded', 'false');
   }
 
   private closeMenu(): void {
@@ -419,6 +466,12 @@ export class TypeBrowser {
     const kept = named.filter((entry) => this.shown.has(entry.source));
     this.count.textContent = `${kept.length} of ${this.entries.length}`;
     this.shadow.textContent = shadowSummary(this.entries);
+    // the tools of the library are there when the Browser source is shown
+    this.shownBrowser = kept.filter((entry) => entry.source === 'browser');
+    this.libraryBar.hidden = !this.shown.has('browser');
+    this.exportAllButton.disabled = !this.entries.some((entry) => entry.source === 'browser');
+    this.exportShownButton.disabled = this.shownBrowser.length === 0;
+    this.exportFilesButton.disabled = this.shownBrowser.length === 0;
     this.list.replaceChildren();
     if (ranked) {
       this.note.textContent = `ranked by the opened file; ${ranked.excluded} left out because it does not start with their signature, ${this.entries.length - ranked.order.length - ranked.excluded} more because their name does not fit`;
