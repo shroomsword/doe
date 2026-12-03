@@ -88,7 +88,7 @@ fn ar_has_the_members_and_pads_an_odd_size() {
 fn pcapng_has_the_section_the_interface_and_the_packets() {
     let v = decode_with_gallery("pcapng", "sample.pcapng");
     let blocks = v["blocks"].as_array().unwrap();
-    assert_eq!(blocks.len(), 4);
+    assert_eq!(blocks.len(), 6);
     let section = &blocks[0]["body"];
     assert_eq!(
         (
@@ -101,7 +101,8 @@ fn pcapng_has_the_section_the_interface_and_the_packets() {
     let interface = &blocks[1]["body"];
     assert_eq!(name_of(&interface["link_type"]), "ethernet");
     assert_eq!(interface["snap_len"], 65535);
-    let packet = &blocks[2]["body"];
+    assert_eq!(name_of(&blocks[2]["body"]["link_type"]), "linux_sll");
+    let packet = &blocks[3]["body"];
     assert_eq!(packet["interface_id"], 0);
     assert_eq!(packet["captured_len"], 57);
     assert_eq!(packet["original_len"], 57);
@@ -110,17 +111,18 @@ fn pcapng_has_the_section_the_interface_and_the_packets() {
         packet["packet_padding"]["len"], 3,
         "57 bytes are padded to 60"
     );
-    let simple = &blocks[3]["body"];
-    assert_eq!(simple["original_len"], 4);
-    assert_eq!(blocks[3]["block_length"], blocks[3]["block_length_again"]);
+    let simple = &blocks[5]["body"];
+    assert_eq!(simple["original_len"], 46);
+    assert_eq!(simple["packet_padding"]["len"], 2);
+    assert_eq!(blocks[5]["block_length"], blocks[5]["block_length_again"]);
 }
 
 #[test]
 fn pcapng_reads_the_bytes_of_a_packet_with_the_type_of_its_link() {
     let v = decode_with_gallery("pcapng", "sample.pcapng");
     let blocks = v["blocks"].as_array().unwrap();
-    let packet = &blocks[2]["body"];
-    // link type 1 is Ethernet: the frame, with the IPv4 packet and the UDP datagram in it
+    // interface 0 is Ethernet (link type 1): the frame, with the IPv4 packet and the UDP datagram in it
+    let packet = &blocks[3]["body"];
     assert_eq!(packet["link_code"], 1);
     let frame = &packet["packet"];
     assert_eq!(frame["src_mac"]["hex"], "020000000001");
@@ -129,8 +131,23 @@ fn pcapng_reads_the_bytes_of_a_packet_with_the_type_of_its_link() {
     assert_eq!(ip["total_length"], 43);
     assert_eq!(ip["protocol"], 17);
     assert!(ip["body"].is_object(), "the IPv4 packet has its body read");
-    // a simple packet is not decoded
-    assert_eq!(blocks[3]["body"]["packet"]["len"], 4);
+
+    // interface 1 is Linux cooked (113): its header, and the IPv4 packet that it holds
+    let cooked = &blocks[4]["body"];
+    assert_eq!(cooked["interface_id"], 1);
+    assert_eq!(cooked["link_code"], 113);
+    let sll = &cooked["packet"];
+    assert_eq!(name_of(&sll["packet_type"]), "to_us");
+    assert_eq!(sll["protocol"], 0x0800);
+    assert_eq!(sll["body"]["total_length"], 34);
+    assert_eq!(sll["body"]["protocol"], 17);
+
+    // a simple packet is read with the link type of interface 0, and is not cut short
+    let simple = &blocks[5]["body"];
+    assert_eq!(simple["complete"], true);
+    assert_eq!(simple["link_code"], 1);
+    assert_eq!(name_of(&simple["packet"]["ether_type_1"]), "ipv4");
+    assert_eq!(simple["packet"]["body"]["total_length"], 32);
 }
 
 #[test]
@@ -165,7 +182,7 @@ fn pcapng_options_are_entries_with_decoded_values() {
     assert_eq!(interface[1]["padding"]["len"], 3);
 
     // the enhanced packet: a comment, its flags, and the end
-    let packet = entries(2);
+    let packet = entries(3);
     let codes: Vec<&str> = packet.iter().map(|e| name_of(&e["code"])).collect();
     assert_eq!(codes, ["comment", "flags", "endofopt"]);
     assert_eq!(packet[0]["value"]["text"], "first packet");

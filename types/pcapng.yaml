@@ -11,13 +11,15 @@ doc: |
 #   speed, time resolution, filter, FCS length and time offset; a packet's flags, hash and drop count. A code
 #   that is not listed is kept as its bytes, and so are the options of the other blocks.
 #   The bytes of an enhanced packet are read with the gallery's `ethernet_frame` (link type 1) or, for raw IP
-#   (101), as `ipv4_packet` or `ipv6_packet` by the version in the first byte; any other link type, and a packet
-#   that was cut short (captured length under the original one), stay as bytes.
+#   (101), as `ipv4_packet` or `ipv6_packet` by the version in the first byte, or, for Linux cooked (113), as
+#   `linux_sll`, which has its payload as IPv4 or IPv6; any other link type, and a packet that was cut short
+#   (captured length under the original one), stay as bytes. The simple packet block is read the same way.
 # Limits: only little-endian files; the gallery's types must be on the include paths (`/network/...` imports: they
-#   are in the binary, and `doe --install-types` writes them); only the packets of the first interface (the
-#   interface description right after the section header) are decoded, since the schema language cannot search
-#   the earlier blocks for the interface of a packet; the bytes of a simple packet are not decoded; the time
-#   resolution of an interface (`if_tsresol`) is read, but `timestamp` does not use it.
+#   are in the binary, and `doe --install-types` writes them); the packets of the first four interfaces are
+#   decoded, and only when the interface descriptions follow the section header one after the other, since the
+#   schema language cannot search the blocks read so far from inside a block, and the field that repeats the blocks
+#   passes the link types down; the link types without a type here (PPP, 802.11, radiotap, null/loopback) are
+#   bytes; the time resolution of an interface (`if_tsresol`) is read, but `timestamp` does not use it.
 # Specification: IETF draft-ietf-opsawg-pcapng, "PCAP Next Generation (pcapng) Capture File Format".
 meta:
   id: pcapng
@@ -29,7 +31,12 @@ meta:
 seq:
   - id: blocks
     type: >-
-      block(_index > 1 and blocks[1].block_type == 1 ? blocks[1].body.as<interface_description>.link_type.to_i : -1)
+      block(
+      (_index > 1 and blocks[1].block_type == 1) ? blocks[1].body.as<interface_description>.link_type.to_i : -1,
+      (_index > 2 and blocks[1].block_type == 1 and blocks[2].block_type == 1) ? blocks[2].body.as<interface_description>.link_type.to_i : -1,
+      (_index > 3 and blocks[1].block_type == 1 and blocks[2].block_type == 1 and blocks[3].block_type == 1) ? blocks[3].body.as<interface_description>.link_type.to_i : -1,
+      (_index > 4 and blocks[1].block_type == 1 and blocks[2].block_type == 1 and blocks[3].block_type == 1 and blocks[4].block_type == 1) ? blocks[4].body.as<interface_description>.link_type.to_i : -1,
+      (_index > 1 and blocks[1].block_type == 1) ? blocks[1].body.as<interface_description>.snap_len : 0)
     repeat: eos
 enums:
   shb_option_code:
@@ -61,6 +68,12 @@ enums:
     2: flags
     3: hash
     4: dropcount
+  sll_packet_type:
+    0: to_us
+    1: broadcast
+    2: multicast
+    3: to_someone_else
+    4: sent_by_us
   link_type:
     0: null_loopback
     1: ethernet
@@ -73,9 +86,22 @@ enums:
 types:
   block:
     params:
-      - id: first_link_code
+      - id: link0
         type: s4
-        doc: The link type of the interface description right after the section header, or -1 when there is none.
+        doc: |
+          The link type of interface 0, the first interface description after the section header, or -1 when there
+          is none. `link1` to `link3` are those of the next three, which are read only when the interface descriptions
+          follow the section header one after the other. The schema language cannot search the blocks read so far
+          from inside a block, so these are worked out by the field that repeats the blocks and passed down.
+      - id: link1
+        type: s4
+      - id: link2
+        type: s4
+      - id: link3
+        type: s4
+      - id: snap0
+        type: s4
+        doc: The snap length of interface 0 (0 when there is none, or no limit).
     seq:
       - id: block_type
         type: u4
@@ -87,8 +113,8 @@ types:
           cases:
             0x0a0d0d0a: section_header
             1: interface_description
-            6: enhanced_packet(first_link_code)
-            3: simple_packet
+            6: enhanced_packet(link0, link1, link2, link3)
+            3: simple_packet(link0, snap0)
             _: other
         size: block_length - 12
       - id: block_length_again
@@ -121,7 +147,13 @@ types:
         size-eos: true
   enhanced_packet:
     params:
-      - id: first_link_code
+      - id: link0
+        type: s4
+      - id: link1
+        type: s4
+      - id: link2
+        type: s4
+      - id: link3
         type: s4
     seq:
       - id: interface_id
@@ -141,6 +173,7 @@ types:
           cases:
             1: ethernet_frame
             101: raw_ip_packet
+            113: linux_sll
             _: raw
       - id: packet_padding
         doc: The padding of the packet bytes to a multiple of four.
@@ -152,19 +185,51 @@ types:
     instances:
       link_code:
         doc: |
-          The link type (a number of the `link_type` enum) that the packet is read with: that of the first interface,
-          for a packet of that interface (`interface_id` 0) that was not cut short; -1 for any other, which leaves the
-          bytes as they are.
-        value: 'captured_len == original_len and interface_id == 0 ? first_link_code : -1'
+          The link type (a number of the `link_type` enum) that the packet is read with: that of its interface when it
+          is one of the first four and the packet was not cut short; -1 for any other, which leaves the bytes as they
+          are.
+        value: >-
+          captured_len != original_len ? -1 :
+          interface_id == 0 ? link0 :
+          interface_id == 1 ? link1 :
+          interface_id == 2 ? link2 :
+          interface_id == 3 ? link3 : -1
       timestamp:
         value: (timestamp_high << 32) | timestamp_low
         doc: In units of the interface's time resolution (microseconds unless it says otherwise).
   simple_packet:
+    params:
+      - id: link0
+        type: s4
+      - id: snap0
+        type: s4
     seq:
       - id: original_len
         type: u4
       - id: packet
+        size: data_len
+        type:
+          switch-on: link_code
+          cases:
+            1: ethernet_frame
+            101: raw_ip_packet
+            113: linux_sll
+            _: raw
+      - id: packet_padding
+        doc: The padding of the packet bytes to a multiple of four.
         size-eos: true
+        if: complete and original_len % 4 != 0
+    instances:
+      complete:
+        doc: |
+          Whether the packet was not cut short: it has all `original_len` bytes, and the snap length of interface 0
+          (which a simple packet uses) did not cut it. The block has no length of the captured data of its own.
+        value: original_len <= _io.size - 4 and (snap0 == 0 or original_len <= snap0)
+      data_len:
+        value: 'complete ? original_len : _io.size - 4'
+      link_code:
+        doc: The link type that the packet is read with, that of interface 0, or -1 for a packet that was cut short.
+        value: 'complete ? link0 : -1'
   other:
     seq:
       - id: body
@@ -340,6 +405,28 @@ types:
     seq:
       - id: packets
         type: u8
+  linux_sll:
+    doc: The header of a Linux "cooked" capture (link type 113), whose fields are big-endian, and its payload.
+    seq:
+      - id: packet_type
+        type: u2be
+        enum: sll_packet_type
+      - id: arphrd_type
+        type: u2be
+      - id: len_address
+        type: u2be
+      - id: address
+        size: 8
+      - id: protocol
+        type: u2be
+      - id: body
+        size-eos: true
+        type:
+          switch-on: protocol
+          cases:
+            0x0800: ipv4_packet
+            0x86dd: ipv6_packet
+            _: raw
   raw_ip_packet:
     doc: An IP packet with no link-layer header (link type 101), IPv4 or IPv6 by the version in the first four bits.
     seq:
