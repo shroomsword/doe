@@ -973,7 +973,7 @@ without any says so in the table. A real file of such a format, from a tool or
 from the world, is always welcome in place of a built one.
 
 The others compile, but no file has been compared to the reference yet, so one
-of them may still fail on a file, or read it differently (the web IDE's *Browse...* marks
+of them may still fail on a file, or read it differently (the web IDE's *Browse* marks
 the formats that have a file: ✓ for one written by its own tool, ○ for one built by hand). Give the gallery as an
 include path, so that the imports between its definitions resolve:
 
@@ -1109,20 +1109,20 @@ library, or from the type library of this machine) and a cross with the number o
 that are not there are listed too, with the file that asked for them. Picking an
 entry shows its text in the editor, and what was added or typed can be edited;
 what was fetched from the gallery or a library is read-only until *Edit a copy*
-makes it the person's own. The title of the Parsed pane says which type the file is parsed as (the one chosen in *Parse as*, else the id of the main schema, also while the parse fails). *Parse as* chooses the type to parse with from the types of all the
+makes it the user's own. The title of the Parsed pane says which type the file is parsed as (the one chosen in *Parse as*, else the id of the main schema, also while the parse fails). *Parse as* chooses the type to parse with from the types of all the
 open schemas (the main schema's own, by default); the choice is part of a share
 link and of the saved work, and the status line says which type was parsed.
 
-*New schema* (the first button of the Schema pane, or `n`) empties the editor and forgets the imports, the path of the schema file, the type chosen in *Parse as* and the radix choices of fields; the file that is open stays. When the editor holds text that was typed or opened from a file, or there are imports that were added, it asks first and says that this cannot be undone; a schema that came from the gallery or a library can be fetched again, so nothing is asked for it.
+*New schema* (the first icon button in the title bar of the Schema pane, or `n`) empties the editor and forgets the imports, the path of the schema file, the type chosen in *Parse as* and the radix choices of fields; the file that is open stays. When the editor holds text that was typed or opened from a file, or there are imports that were added, it asks first and says that this cannot be undone; a schema that came from the gallery or a library can be fetched again, so nothing is asked for it.
 
-**The browser library** keeps types of the person's own in this browser (in `IndexedDB`; nothing is uploaded). *Save to the browser library* (the
+**The browser library** keeps types of the user's own in this browser (in `IndexedDB`; nothing is uploaded). *Save to the browser library* (the
 books icon in the title bar of the Schema pane) saves the main schema under its id, or another name (slashes make folders), and, as a choice that is on
-at first, the imports that were added with it; a name that is in the library already is a replacement. The types are listed in *Browse...* as the
+at first, the imports that were added with it; a name that is in the library already is a replacement. The types are listed in *Browse* as the
 **Browser** source, with the path `browser/…`, and can be used, read, **edited** (opened in the editor, and saved again under the same name with
 no question), renamed and deleted. The list says which source each type is from: Editor (the open schemas), Browser, System (the library of the
 machine that runs `doe --ide`), doe (doe's own library) and Kaitai (the gallery); the filter button (a funnel) opens a list of boxes, one for each
 source, to show some of them. A type of the browser library that has the id of a built-in type **hides** it: the banner of the list says
-which, the browser type and the hidden one both have a chip, and the status line says it when the type in use is the one that hides. **Export** (in *Browse...*, with the Browser source shown) writes the library to disk: *Export all as a zip* (`doe-types.zip`, the files in their
+which, the browser type and the hidden one both have a chip, and the status line says it when the type in use is the one that hides. **Export** (in *Browse*, with the Browser source shown) writes the library to disk: *Export all as a zip* (`doe-types.zip`, the files in their
 folders, as `doe -I` reads them from a folder), *Export the shown types as a zip* (the types that the filter leaves), or *Export the shown types
 as single files*, which writes them to a folder that is chosen, with their folders, in the browsers that can write to one (Chromium), and else
 downloads each file by its name. **Import** takes files, a zip (stored or deflated) or a folder of `.yaml`, `.yml` and `.ksy` files, keeps their
@@ -1136,11 +1136,13 @@ shows a type that does not compile with its error. A built-in type that imports 
 does not replace a built-in type that is imported, only one that is chosen or found. When the browser will not keep the library (a private window, blocked or full storage) the list says so, and the library lasts until
 the page is closed or reloaded.
 
-The tools in the title bars of the Schema and Parsed panes (*Build*, *Open*, *Add imports*, *Browse...*, *Detect*) are icon buttons: pointing at one
-shows its name and what it does, and the key that does the same where it has one. *Open* in the Schema pane has a page with code brackets and
-*Open* in the Parsed pane a page with `01`; the *A* beside *Detect* is the setting that detects the schema when a file is opened.
+The tools in the title bars of the Schema and Parsed panes are icon buttons: pointing at one shows its name and what it does, and the key that does the same
+where it has one. This help uses those names. In the Schema pane: *New schema* (a page with a plus), *Build* (blocks with a plus), *Open a schema file* (a page with
+code brackets), *Add imports* (an arrow into a tray), *Save to the browser library* (books with a plus) and *Browse* (a list with a magnifier). In the Parsed pane:
+*Open the file to parse* (a page with `01`), *Detect* (a wand with sparks), the *A* toggle beside it, *Detect automatically* (the setting that detects the schema
+when a file is opened), *Save* (a disk), *Copy as…* (two sheets), *Compare with…* (two columns) and the radix button (`10`, `0x`, `0b` or `0o`).
 
-*Browse...* in the title bar of the Schema pane opens one list of every type that can be used: the
+*Browse* (the list with a magnifier) in the title bar of the Schema pane opens one list of every type that can be used: the
 types of the open schemas, the type library of this machine (with `doe --ide`),
 the [doe type library](#type-library) (`tar`, `pcapng`, `wasm`...) and the formats
 of the Kaitai Struct gallery, in one list sorted by name and then path (case and
@@ -1193,7 +1195,7 @@ Four things make the page pleasant to come back to:
   anywhere, and clearing the site's data in the browser (or emptying the editor)
   starts the page empty. The file itself is not kept: open it again.
 - **Gallery:** the list of the [Kaitai Struct gallery](https://github.com/kaitai-io/kaitai_struct_formats)
-  formats is in the page, in *Browse...*; using one downloads its definition (and what it
+  formats is in the page, in *Browse*; using one downloads its definition (and what it
   imports) from GitHub at the commit that the page was built with. The
   definitions are not part of the page, since not all of them are CC0.
   The list has the **doe type library** (`types/`, see
@@ -1219,8 +1221,8 @@ Four things make the page pleasant to come back to:
   config file with the file system's change notifications (inotify on Linux,
   `FSEvents` on macOS, `ReadDirectoryChangesW` on Windows), and a second or so after a
   `.yaml` or `.ksy` file is added, changed or removed, or the config changes
-  `include_paths`, the list in the header and *Browse...* are made again, with no restart and
-  no reload of the page (your filter and the type you chose stay). Nothing polls: neither
+  `include_paths`, the list in the header and *Browse* are made again, with no restart and
+  no reload of the page (the filter and the chosen type stay). Nothing polls: neither
   the server nor the page. The page holds one connection to the server for the news
   (`GET /api/types/events`) and says so in the header when it is lost. If the type
   that is open was **changed on disk**, the page says so and offers *Reload it*; the text in
@@ -1441,7 +1443,7 @@ the colour of the one of the sequence, then of an instance, like the next-field 
 button at the left of the columns button in the title bar of the Bytes pane, turns the colours off and on; it is kept in the
 browser's local storage. The index of which field owns which byte is made after the tree is shown.
 
-**Build** (in the Schema pane, or `B`) writes the schema from the bytes of the open file, with no YAML typed: the same
+**Build** (the blocks icon in the title bar of the Schema pane, or `B`) writes the schema from the bytes of the open file, with no YAML typed: the same
 builder as `doe --tui FILE --build OUT` (the rules are one implementation, in the `doe-draft` crate, with the same tests).
 A panel lists the fields that the schema has and where each one is (`0x4..0x6`, or the bits of a bit field). **Add field…**
 (`A`) opens a dialog for the kind (`u1`…`s8`, `f4`, `f8`, `bytes`, `str`, `strz`, `magic`, bits, or a type of an imported
@@ -1458,21 +1460,21 @@ why, in the dialog and in the status line, and leaves the text alone. The builde
 empty editor): for any other text the panel says which line it does not understand, and rewrites nothing. A file that
 `doe --ide` reads on this machine cannot be built on in the page; open it in the page, or use `doe --tui --build`.
 
-**Compare with…** (in the Parsed pane) asks for a second file and parses it with the schema of the first, in the page: neither
+**Compare with…** (the two columns icon in the title bar of the Parsed pane) asks for a second file and parses it with the schema of the first, in the page: neither
 file is uploaded, and both are in memory, so each is as big as a file the page can parse (a file that the server of `doe --ide` reads
 cannot be compared). The comparison is **by field path**, not by offset, as in the terminal viewer (see
 [Terminal viewer](#terminal-viewer)): a field that moved is the same field, the elements of a list are matched by index, and the
 length of a list is a difference. The tree of the first file is marked: `≠` a field that differs, `±` a field with differences below
 it (and how many), `−` a field or element that only this file has, and `+` rows after the children of a parent for what only the other
 file has; the bytes that differ are underlined, by matched field; the line under the pane says the value of the field in the other
-file; and the button next to *Stop comparing* says how many fields differ (`A: 3 of 1204 fields differ · 1 only in A · 2 only in
+file; and the summary next to *Stop comparing* (the two columns with a red cross) says how many fields differ (`A: 3 of 1204 fields differ · 1 only in A · 2 only in
 B`, or `A: identical`). `>` and `<` go to the next and the previous difference (in the Bytes pane, the next run of bytes that
 differ), `=` leaves out what is the same, and `V` makes the other file the one that is shown, at the same field. The side-by-side button (two arrows, next to *Stop comparing*)
 or `|` puts the two trees side by side under the names of the files, with the same field selected in both and a click in either
 selecting it in the other; the way chosen is kept in the browser, and the tree of the first file with marks is the first one.
 *Stop comparing* puts the page back.
 
-**Match by…** (in the Parsed pane while comparing, or `#`) matches the elements of the selected list by one of their fields,
+**Match by…** (the link icon in the title bar of the Parsed pane while comparing, or `#`) matches the elements of the selected list by one of their fields,
 instead of by index: the elements that have the same value of the field are the same element wherever they are, so an element
 that was inserted, removed or moved is one difference or none, and the length of the list is not a difference of its own. The
 dialog lists the fields that are different in every element (any field can be typed; nothing typed, or **By index**, goes back
@@ -1488,7 +1490,7 @@ goes to the outermost value that starts at its number and says that it is a gues
 starts, is said and nothing moves. `Alt+←` and `Alt+→` go back and forward through the places jumped from (the last 100; a jump after going
 back drops the places ahead), as `Ctrl-O` and `Ctrl-N` do in the terminal viewer.
 
-**Copy as….** `Y`, or the *Copy as…* button in the title bar of the Parsed pane, asks how to copy the selected
+**Copy as….** `Y`, or the *Copy as…* icon (two sheets) in the title bar of the Parsed pane, asks how to copy the selected
 field and each choice has a letter: `p` its path (`entries[2].len`, written like an expression; `$` is the root alone;
 names are the ids of the schema, elements are `[index]` from 0), `v` its value as the tree shows it (in the radix of the
 field), `j` its JSON (what `doe --json` prints for it), `x` its bytes as hex with spaces (`01 02`), `X` as hex without

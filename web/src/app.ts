@@ -185,6 +185,7 @@ export class App {
     this.themes = new Themes((theme) => {
       this.editor.setTheme(theme);
       this.browser.setTheme(theme);
+      this.help.setTheme(theme);
       this.archive.setTheme(highlightStyle(theme));
     });
     this.radixes = new Radixes(() => {

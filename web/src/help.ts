@@ -2,7 +2,10 @@
 // from the README (help.html, served with the page), with its table of
 // contents. Internal links scroll inside the dialog.
 
+import type { HighlightStyle } from '@codemirror/language';
+import { drawHighlighted, highlightStyle } from './highlight.js';
 import { PaneSearch } from './search.js';
+import type { ThemeInfo } from './theme.js';
 
 export class Help {
   private loaded = false;
@@ -11,6 +14,12 @@ export class Help {
   private hits: HTMLElement[] = [];
   private query = '';
   private current = 0;
+  /** The colours of the examples, those of the theme in use. */
+  private style: HighlightStyle | null = null;
+  /** The headings that the table of contents lists, in the order of the text, and the entry that is marked now. */
+  private headings: { id: string; heading: HTMLElement; link: HTMLElement }[] = [];
+  private marked: HTMLElement | null = null;
+  private tracking = false;
 
   constructor(
     private readonly dialog: HTMLDialogElement,
@@ -58,6 +67,8 @@ export class Help {
         if (!response.ok) throw new Error(`${response.status}`);
         this.body.innerHTML = await response.text();
         this.loaded = true;
+        this.drawExamples();
+        this.trackSection();
       } catch (error) {
         this.body.textContent = `The help could not be loaded (${error instanceof Error ? error.message : String(error)}).`;
         return;
@@ -118,6 +129,67 @@ export class Help {
     this.hits = [];
     this.query = '';
     this.current = 0;
+  }
+
+  /** Draw the theme's colours on the examples (and again when the theme changes). */
+  setTheme(theme: ThemeInfo): void {
+    this.style = highlightStyle(theme);
+    if (this.loaded) this.drawExamples();
+  }
+
+  /** The `yaml` examples with the syntax colours of the editor; the other blocks stay as they are. */
+  private drawExamples(): void {
+    const style = this.style;
+    if (!style) return;
+    for (const code of this.body.querySelectorAll<HTMLElement>('pre > code.language-yaml')) {
+      // the text of the block is kept the first time, since drawing it again replaces the elements with the colours
+      const text = code.dataset.source ?? code.textContent ?? '';
+      code.dataset.source = text;
+      drawHighlighted(code, text, style);
+    }
+  }
+
+  /** Mark the entry of the table of contents whose section is being read, and keep following the scroll. */
+  private trackSection(): void {
+    this.headings = [];
+    for (const link of this.body.querySelectorAll<HTMLAnchorElement>('.help-toc a[data-help]')) {
+      const heading = this.body.querySelector<HTMLElement>(`#${CSS.escape(`help-${link.dataset.help ?? ''}`)}`);
+      if (heading) this.headings.push({ id: link.dataset.help ?? '', heading, link });
+    }
+    if (this.tracking) return;
+    this.tracking = true;
+    let waiting = false;
+    this.body.addEventListener('scroll', () => {
+      if (waiting) return;
+      waiting = true;
+      requestAnimationFrame(() => {
+        waiting = false;
+        this.markSection();
+      });
+    });
+    this.markSection();
+  }
+
+  /** The section being read is the last heading that is at or above a little under the top of the text. */
+  private markSection(): void {
+    if (this.headings.length === 0) return;
+    const top = this.body.getBoundingClientRect().top + 24;
+    let current = this.headings[0];
+    for (const entry of this.headings) {
+      if (entry.heading.getBoundingClientRect().top <= top) current = entry;
+      else break;
+    }
+    if (!current || this.marked === current.link) return;
+    this.marked?.removeAttribute('aria-current');
+    current.link.setAttribute('aria-current', 'true');
+    this.marked = current.link;
+    // the entry stays in view in a table of contents that has to scroll itself
+    const toc = current.link.closest<HTMLElement>('.help-toc');
+    if (toc) {
+      const at = current.link.offsetTop;
+      if (at < toc.scrollTop) toc.scrollTop = at - 8;
+      else if (at + current.link.offsetHeight > toc.scrollTop + toc.clientHeight) toc.scrollTop = at + current.link.offsetHeight - toc.clientHeight + 8;
+    }
   }
 
   /** Scroll to a section of the help. */
