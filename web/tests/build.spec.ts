@@ -231,8 +231,9 @@ test('a field can go before or after the selected one, and the ones after it mov
   await add(page, 'u1', 'a');
   await add(page, 'u1', 'b');
   await add(page, 'u1', 'c');
-  const names = async (): Promise<string[]> => page.locator('#build-fields li[role="option"] .name').allTextContents();
-  expect(await names()).toEqual(['a', 'b', 'c']);
+  // the list is drawn again when the worker has answered, a moment after a dialog closes: so it is waited for, not read once
+  const names = page.locator('#build-fields li[role="option"] .name');
+  await expect(names).toHaveText(['a', 'b', 'c']);
   // after the first
   await page.locator('#build-fields li[role="option"]').first().click();
   await page.locator('#build-add').click();
@@ -242,7 +243,7 @@ test('a field can go before or after the selected one, and the ones after it mov
   await page.locator('#build-name').fill('mid');
   await page.locator('#build-apply').click();
   await expect(page.locator('#build-dialog')).toBeHidden();
-  expect(await names()).toEqual(['a', 'mid', 'b', 'c']);
+  await expect(names).toHaveText(['a', 'mid', 'b', 'c']);
   // the ones after it moved: b was at byte 1 and is at byte 2
   await expect(page.locator('#build-fields li[role="option"]').nth(2)).toContainText('0x2..0x3');
   // before the last
@@ -252,7 +253,7 @@ test('a field can go before or after the selected one, and the ones after it mov
   await page.locator('#build-name').fill('pre');
   await page.locator('#build-apply').click();
   await expect(page.locator('#build-dialog')).toBeHidden();
-  expect(await names()).toEqual(['a', 'mid', 'b', 'pre', 'c']);
+  await expect(names).toHaveText(['a', 'mid', 'b', 'pre', 'c']);
   // the bytes of a signature are the file's where the field goes
   await page.locator('#build-fields li[role="option"]').nth(1).click();
   await page.locator('#build-add').click();
