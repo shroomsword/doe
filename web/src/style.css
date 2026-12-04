@@ -229,7 +229,7 @@ header label { display: inline-flex; gap: 4px; align-items: center; max-width: 1
 
 /* the browser of types */
 #browse-dialog { width: min(52rem, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: inherit; }
-#help-dialog { width: min(60rem, calc(100vw - 32px)); height: calc(100vh - 32px); padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: inherit; }
+#help-dialog { width: min(90rem, calc(100vw - 32px)); height: calc(100vh - 32px); padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: inherit; }
 #help-dialog::backdrop { background: rgba(0, 0, 0, .4); }
 #help-dialog[open] { display: flex; flex-direction: column; }
 #help-body { flex: 1; min-height: 0; overflow: auto; display: flex; flex-wrap: wrap; align-items: flex-start; }
@@ -237,10 +237,15 @@ mark.help-hit { background: color-mix(in srgb, gold 55%, transparent); color: in
 mark.help-hit.current { background: gold; color: #000; outline: 2px solid var(--accent, currentColor); }
 .help-toc { flex: 0 0 15rem; max-width: 100%; position: sticky; top: 0; max-height: 100%; overflow: auto; padding: 8px 12px; border-right: 1px solid var(--line); }
 .help-toc ul { list-style: none; margin: 0; padding: 0; }
+.help-toc a { display: block; padding: 0 6px; border-left: 3px solid transparent; color: inherit; text-decoration: none; }
+.help-toc a:hover { text-decoration: underline; }
+/* the section that is being read */
+.help-toc a[aria-current="true"] { border-left-color: var(--accent); background: var(--select); font-weight: 600; }
 .help-toc li { padding: 1px 0; font-size: .9em; }
 .help-toc li.level-3 { padding-left: 14px; font-size: .85em; }
 /* break-word, not anywhere: a long token wraps, but a table column keeps room for its longest word (anywhere let a column shrink to one letter) */
 .help-text { flex: 1 1 24rem; min-width: 0; padding: 0 16px 16px; overflow-wrap: break-word; }
+.help-text > p, .help-text > ul, .help-text > ol, .help-text > blockquote { max-width: 80ch; }
 .help-text pre { overflow: auto; padding: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; }
 .help-text code { font-family: var(--mono); font-size: .9em; }
 .help-table { overflow-x: auto; max-width: 100%; }
@@ -529,3 +534,6 @@ body.pane-resizing-col iframe, body.pane-resizing-row iframe, body.pane-resizing
 #import-conflict { display: flex; flex-direction: column; gap: 3px; border: 1px solid var(--line); border-radius: 4px; font-size: .9em; }
 #import-conflict label { display: flex; gap: 6px; align-items: center; }
 #import-error { color: var(--bad); font-size: .85em; }
+
+/* the X at the right end of the top bar of a dialog, drawn as the X of a pane (see .pane-close) */
+.dialog-close { display: inline-flex; align-items: center; padding: 2px 5px; margin-left: auto; flex: 0 0 auto; order: 99; }

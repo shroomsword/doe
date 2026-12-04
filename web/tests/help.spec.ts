@@ -29,10 +29,98 @@ test('links to sections that are left out are text, and links elsewhere open in 
   expect(html).toContain('github.com/shroomsword/doe/blob/main/types/README.md');
 });
 
+const page_ = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'index.html'), 'utf8');
+
+test('the help says "the user", and names the controls as the page has them (the icons, with their names)', () => {
+  const { html } = buildHelp(readme);
+  const text = html.replace(/<[^>]*>/g, ' ');
+  expect(text).not.toMatch(/\bthe person\b/i);
+  // the old text of the buttons that are icons now: the one *Browse...* left is the button of the dialog that saves the parsed value
+  expect(html.split('<em>Browse...</em>').length - 1).toBe(1);
+  expect(html).toContain('<em>Browse...</em> chooses the folder');
+  // each name that the legend of the icons uses is the name of a control of the page
+  const names: [string, string][] = [
+    ['New schema', 'New schema'],
+    ['Build', 'Build'],
+    ['Open a schema file', 'Open a schema file'],
+    ['Add imports', 'Add imports'],
+    ['Save to the browser library', 'Save to the browser library'],
+    ['Browse', 'Browse the types'],
+    ['Open the file to parse', 'Open the file to parse'],
+    ['Detect', 'Detect'],
+    ['Detect automatically', 'Detect automatically'],
+    ['Save', 'Save'],
+    ['Copy as…', 'Copy as…'],
+    ['Compare with…', 'Compare with…'],
+  ];
+  for (const [name, label] of names) {
+    expect(html, `the help names ${name}`).toContain(`<em>${name}</em>`);
+    expect(page_, `the page has a control named ${label}`).toContain(`aria-label="${label}"`);
+  }
+});
+
 test.describe('in the page', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
     await page.waitForFunction(() => (window as unknown as { doe?: { ready: boolean } }).doe?.ready === true);
+  });
+
+  test('the help closes with an X at the top right, and is wider, with a readable line length', async ({ page }) => {
+    await page.setViewportSize({ width: 1700, height: 900 });
+    await page.locator('#help').click();
+    const close = page.locator('#help-close');
+    await expect(close).toHaveAttribute('aria-label', 'Close the help');
+    await expect(close.locator('svg')).toHaveCount(1);
+    expect(((await close.textContent()) ?? '').trim()).toBe('');
+    const dialog = (await page.locator('#help-dialog').boundingBox())!;
+    const button = (await close.boundingBox())!;
+    // at the right end of the bar, and the dialog is 90 rem wide where the window has the room
+    expect(dialog.width).toBeGreaterThan(1400);
+    expect(button.x + button.width).toBeGreaterThan(dialog.x + dialog.width - 40);
+    expect(button.y).toBeLessThan(dialog.y + 60);
+    // the paragraphs keep a line length that can be read, the tables and examples use the room
+    await expect(page.locator('#help-body .help-text > p').first()).toBeVisible();
+    const width = await page.locator('#help-body .help-text > p').first().evaluate((el) => el.getBoundingClientRect().width);
+    expect(width).toBeLessThan(900);
+    await close.click();
+    await expect(page.locator('#help-dialog')).toBeHidden();
+  });
+
+  test('the table of contents marks the section that is being read, and follows a jump to another', async ({ page }) => {
+    await page.locator('#help').click();
+    const current = page.locator('#help-body .help-toc a[aria-current="true"]');
+    await expect(current).toHaveCount(1);
+    await expect(current).toHaveText('Web IDE');
+    await page.locator('#help-body .help-toc a', { hasText: /^Kaitai Struct compatibility$/ }).click();
+    await expect(current).toHaveCount(1);
+    await expect(current).toHaveText('Kaitai Struct compatibility');
+    // the marked entry is in view in the contents
+    const inView = await current.evaluate((link) => {
+      const toc = link.closest('.help-toc')!.getBoundingClientRect();
+      const box = link.getBoundingClientRect();
+      return box.top >= toc.top - 1 && box.bottom <= toc.bottom + 1;
+    });
+    expect(inView).toBe(true);
+  });
+
+  test('the examples in YAML are drawn with the syntax colours, and the other blocks as they were', async ({ page }) => {
+    await page.locator('#help').click();
+    const yaml = page.locator('#help-body pre > code.language-yaml').first();
+    await expect(yaml).toBeVisible();
+    await expect(yaml.locator('span[class]').first()).toBeAttached();
+    // the text is the text of the example
+    const text = await yaml.textContent();
+    expect((text ?? '').length).toBeGreaterThan(10);
+    await expect(page.locator('#help-body pre > code.language-sh span').first()).toHaveCount(0);
+    // the colours follow the theme: another theme changes the colour of a token
+    const colourOf = (): Promise<string> => yaml.locator('span[class]').first().evaluate((el) => getComputedStyle(el).color);
+    const before = await colourOf();
+    await page.locator('#help-close').click();
+    await page.locator('#theme-button').click();
+    await page.selectOption('#theme', 'dracula');
+    await page.locator('#theme-close').click();
+    await page.locator('#help').click();
+    expect(await colourOf()).not.toBe(before);
   });
 
   test('? opens the help, and Close and Esc close it', async ({ page }) => {
