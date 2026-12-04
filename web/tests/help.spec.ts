@@ -65,7 +65,7 @@ test.describe('in the page', () => {
     await page.waitForFunction(() => (window as unknown as { doe?: { ready: boolean } }).doe?.ready === true);
   });
 
-  test('the help closes with an X at the top right, and is wider, with a readable line length', async ({ page }) => {
+  test('the help closes with an X at the top right, and is wider, and its text spans the width', async ({ page }) => {
     await page.setViewportSize({ width: 1700, height: 900 });
     await page.locator('#help').click();
     const close = page.locator('#help-close');
@@ -78,10 +78,15 @@ test.describe('in the page', () => {
     expect(dialog.width).toBeGreaterThan(1400);
     expect(button.x + button.width).toBeGreaterThan(dialog.x + dialog.width - 40);
     expect(button.y).toBeLessThan(dialog.y + 60);
-    // the paragraphs keep a line length that can be read, the tables and examples use the room
-    await expect(page.locator('#help-body .help-text > p').first()).toBeVisible();
-    const width = await page.locator('#help-body .help-text > p').first().evaluate((el) => el.getBoundingClientRect().width);
-    expect(width).toBeLessThan(900);
+    // the text uses the room: a paragraph is as wide as the column of text, up to the right edge of the dialog
+    const paragraph = page.locator('#help-body .help-text > p').first();
+    await expect(paragraph).toBeVisible();
+    const box = (await paragraph.boundingBox())!;
+    expect(box.width).toBeGreaterThan(1000);
+    expect(box.x + box.width).toBeGreaterThan(dialog.x + dialog.width - 60);
+    // and so are a list and a table, which were as wide as the text before
+    const list = (await page.locator('#help-body .help-text > ul').first().boundingBox())!;
+    expect(list.x + list.width).toBeGreaterThan(dialog.x + dialog.width - 60);
     await close.click();
     await expect(page.locator('#help-dialog')).toBeHidden();
   });
