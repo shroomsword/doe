@@ -38,7 +38,7 @@ export class ProblemsView {
     this.element.innerHTML = this.items
       .map((item, index) => {
         const where = item.position ? `<span class="where">${item.position.line}:${item.position.column}</span>` : '';
-        return `<button type="button" class="problem" data-item="${index}" role="listitem"><span class="kind">${escape(item.kind)}</span>${where}<span class="message">${escape(item.message)}</span></button>`;
+        return `<button type="button" class="problem${item.severity === 'warning' ? ' warning' : ''}" data-item="${index}" role="listitem"><span class="kind">${escape(item.kind)}</span>${where}<span class="message">${escape(item.message)}</span></button>`;
       })
       .join('');
   }

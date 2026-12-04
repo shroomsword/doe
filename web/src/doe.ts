@@ -21,7 +21,7 @@ export interface Position {
 }
 
 export interface Diagnostic {
-  severity: 'error';
+  severity: 'error' | 'warning';
   kind: 'request' | 'yaml' | 'schema' | 'input' | 'parse' | 'text' | 'fix';
   message: string;
   position: Position | null;

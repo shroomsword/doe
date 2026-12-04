@@ -183,14 +183,16 @@ test.describe('wide window', () => {
     expect(await stored(page)).toBeNull();
   });
 
-  test('a parse that fails opens the Status pane, so that the message is not lost', async ({ page }) => {
+  test('a parse that fails does not open a Status pane that is closed (an error pops up instead: see alerts.spec.ts)', async ({ page }) => {
     await page.locator('#pane-status').focus();
     await page.keyboard.press('x');
     await expect(page.locator('#pane-status')).toBeHidden();
     await page.locator('.cm-content').click();
     await page.keyboard.press('Control+A');
     await page.keyboard.type('id: x\nseq:\n  - id: a\n    type: nosuchtype\n');
-    await expect(page.locator('#pane-status')).toBeVisible({ timeout: 15000 });
+    // the schema was checked (the status line, which is in the closed pane, says so), and the pane is still closed
+    await expect(page.locator('#status')).toContainText('the schema has problems', { timeout: 15000 });
+    await expect(page.locator('#pane-status')).toBeHidden();
   });
 
   test('junk in the storage is the default, and a record of the first version shows every pane', async ({ page }) => {
