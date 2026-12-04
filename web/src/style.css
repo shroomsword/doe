@@ -245,6 +245,10 @@ mark.help-hit.current { background: gold; color: #000; outline: 2px solid var(--
 .help-toc li.level-3 { padding-left: 14px; font-size: .85em; }
 /* break-word, not anywhere: a long token wraps, but a table column keeps room for its longest word (anywhere let a column shrink to one letter) */
 .help-text { flex: 1 1 24rem; min-width: 0; padding: 0 16px 16px; overflow-wrap: break-word; }
+/* the line length is the width of the dialog, unless the person chooses a limit with the button in the top bar of the help */
+.help-limited .help-text > p, .help-limited .help-text > ul, .help-limited .help-text > ol, .help-limited .help-text > blockquote { max-width: 80ch; }
+#help-measure { display: inline-flex; align-items: center; padding: 2px 6px; }
+#help-measure[aria-pressed="true"] { border-color: var(--accent); background: var(--select); }
 .help-text pre { overflow: auto; padding: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; }
 .help-text code { font-family: var(--mono); font-size: .9em; }
 .help-table { overflow-x: auto; max-width: 100%; }
