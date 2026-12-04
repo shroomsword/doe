@@ -140,6 +140,43 @@ test('a dialog with something to go back from goes back first, as Esc does: the 
   await expect(page.locator('#browse-dialog')).toBeHidden();
 });
 
+test('every dialog that has a top bar closes with an X (an icon with a name), and none has a button that says Close', async ({ page }) => {
+  await ready(page);
+  const found = await page.evaluate(() =>
+    [...document.querySelectorAll('dialog')].map((dialog) => ({
+      id: dialog.id,
+      xs: [...dialog.querySelectorAll('.dialog-close')].map((x) => ({ svg: x.querySelectorAll('svg').length, label: x.getAttribute('aria-label') ?? '', text: (x.textContent ?? '').trim(), title: x.getAttribute('title') ?? '' })),
+      // a button of the top bar whose text is Close (the dialogs that act have their own Cancel, which is not a close button)
+      words: [...dialog.querySelectorAll('.browse-bar > button')].filter((b) => (b.textContent ?? '').trim() === 'Close').length,
+    })),
+  );
+  // the two dialogs of an action that end with Cancel have no top bar button
+  const bare = ['copy-dialog', 'save-dialog'];
+  expect(found.length).toBeGreaterThan(12);
+  for (const dialog of found) {
+    expect(dialog.words, `${dialog.id} has a Close button`).toBe(0);
+    if (bare.includes(dialog.id)) continue;
+    expect(dialog.xs.length, `${dialog.id} has one X`).toBe(1);
+    const x = dialog.xs[0]!;
+    expect(x.svg, dialog.id).toBe(1);
+    expect(x.text, dialog.id).toBe('');
+    expect(x.label, dialog.id).toMatch(/^Close the .+ dialog$|^Close the help$/);
+    expect(x.title, dialog.id).toBe('Close (Esc)');
+  }
+});
+
+test('the X of a dialog closes it', async ({ page }) => {
+  await ready(page);
+  for (const dialog of DIALOGS) {
+    if (dialog.id === 'save-dialog') continue;
+    await dialog.setup?.(page);
+    await dialog.open(page);
+    await expect(page.locator(`#${dialog.id}`)).toBeVisible();
+    await page.locator(`#${dialog.id} .dialog-close`).click();
+    await expect(page.locator(`#${dialog.id}`), dialog.id).toBeHidden();
+  }
+});
+
 test('the buttons of the dialogs still close them', async ({ page }) => {
   await ready(page);
   for (const [open, close, id] of [['#help', '#help-close', 'help-dialog'], ['#panes-button', '#panes-close', 'panes-dialog'], ['#theme-button', '#theme-close', 'theme-dialog']] as const) {
