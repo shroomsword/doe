@@ -7,6 +7,9 @@ import { drawHighlighted, highlightStyle } from './highlight.js';
 import { PaneSearch } from './search.js';
 import type { ThemeInfo } from './theme.js';
 
+/** Whether the lines of the text are limited to 80 characters (off at first: the text uses the width of the dialog). */
+const LIMIT_KEY = 'doe.help.limit';
+
 export class Help {
   private loaded = false;
   private search: PaneSearch | undefined;
@@ -27,6 +30,28 @@ export class Help {
     open: HTMLElement,
     close: HTMLElement,
   ) {
+    // the line length: the whole width of the dialog, or 80 characters; the choice is kept in the browser
+    const limit = dialog.querySelector<HTMLButtonElement>('#help-measure');
+    let limited = false;
+    try {
+      limited = localStorage.getItem(LIMIT_KEY) === '1';
+    } catch {
+      // no storage: the choice is not kept
+    }
+    const apply = (): void => {
+      dialog.classList.toggle('help-limited', limited);
+      limit?.setAttribute('aria-pressed', String(limited));
+    };
+    apply();
+    limit?.addEventListener('click', () => {
+      limited = !limited;
+      apply();
+      try {
+        localStorage.setItem(LIMIT_KEY, limited ? '1' : '0');
+      } catch {
+        // no storage
+      }
+    });
     open.addEventListener('click', () => void this.show());
     close.addEventListener('click', () => this.dialog.close());
     const bar = dialog.querySelector<HTMLElement>('.browse-bar');

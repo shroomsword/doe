@@ -91,6 +91,32 @@ test.describe('in the page', () => {
     await expect(page.locator('#help-dialog')).toBeHidden();
   });
 
+  test('the line length is the width of the dialog, and a button limits it to 80 characters, and the choice is kept', async ({ page }) => {
+    await page.setViewportSize({ width: 1700, height: 900 });
+    const widthOfParagraph = (): Promise<number> => page.locator('#help-body .help-text > p').first().evaluate((el) => el.getBoundingClientRect().width);
+    await page.locator('#help').click();
+    const limit = page.locator('#help-measure');
+    await expect(limit).toHaveAttribute('aria-pressed', 'false');
+    await expect(limit).toHaveAttribute('aria-label', 'Limit the line length');
+    expect(await widthOfParagraph()).toBeGreaterThan(1000);
+    await limit.click();
+    await expect(limit).toHaveAttribute('aria-pressed', 'true');
+    expect(await widthOfParagraph()).toBeLessThan(900);
+    // the lists are limited too, and the tables are not
+    const list = (await page.locator('#help-body .help-text > ul').first().boundingBox())!;
+    expect(list.width).toBeLessThan(900);
+    // kept in the browser
+    await page.reload();
+    await page.waitForFunction(() => (window as unknown as { doe?: { ready: boolean } }).doe?.ready === true);
+    await page.setViewportSize({ width: 1700, height: 900 });
+    await page.locator('#help').click();
+    await expect(page.locator('#help-measure')).toHaveAttribute('aria-pressed', 'true');
+    expect(await widthOfParagraph()).toBeLessThan(900);
+    await page.locator('#help-measure').click();
+    await expect(page.locator('#help-measure')).toHaveAttribute('aria-pressed', 'false');
+    expect(await widthOfParagraph()).toBeGreaterThan(1000);
+  });
+
   test('the table of contents marks the section that is being read, and follows a jump to another', async ({ page }) => {
     await page.locator('#help').click();
     const current = page.locator('#help-body .help-toc a[aria-current="true"]');

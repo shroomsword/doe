@@ -1322,7 +1322,7 @@ text (`Enter` for the next match, `Shift+Enter` for the previous one); in
 **Bytes**, hexadecimal bytes (`de ad`), text, or an offset (`@1f4`, in
 hexadecimal; `@#500` in decimal), which is also what `g` asks for; in
 **Status**, the lines of the problems and of the detection report that have the
-text. In the help dialog `/` opens a search bar over its text: the matches are marked and counted, `Enter` and `Shift+Enter` go to the next and previous one, and `Esc` closes the bar (a second `Esc` closes the dialog).
+text. In the help dialog `/` opens a search bar over its text: the matches are marked and counted, `Enter` and `Shift+Enter` go to the next and previous one, and `Esc` closes the bar (a second `Esc` closes the dialog). The text of the help uses the whole width of the dialog; the button with two bars and short lines in its top bar, *Limit the line length*, keeps paragraphs, lists and quotes to a line of 80 characters, and the choice is kept in the browser.
 
 **The layout.** The four panes are in four places: three side by side and the fourth under them in a wide
 window, two columns with the third and fourth across in a medium one, one column in a narrow one. The **Status pane is
