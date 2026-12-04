@@ -540,3 +540,17 @@ body.pane-resizing-col iframe, body.pane-resizing-row iframe, body.pane-resizing
 
 /* the X at the right end of the top bar of a dialog, drawn as the X of a pane (see .pane-close) */
 .dialog-close { display: inline-flex; align-items: center; padding: 2px 5px; margin-left: auto; flex: 0 0 auto; order: 99; }
+
+/* the pop-up for an error or a warning */
+#alert-dialog { width: min(34rem, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 0; border: 1px solid var(--bad); border-radius: 6px; background: var(--bg); color: inherit; }
+#alert-dialog::backdrop { background: rgba(0, 0, 0, .45); }
+#alert-dialog[open] { display: flex; flex-direction: column; }
+#alert-body { padding: 8px 14px 14px; overflow: auto; }
+#alert-list { list-style: none; margin: 0 0 8px; padding: 0; }
+.alert-item { display: flex; gap: 8px; align-items: baseline; padding: 4px 0; border-bottom: 1px solid var(--line); }
+.alert-severity { font-weight: 600; color: var(--bad); flex: 0 0 auto; }
+.alert-item.warning .alert-severity { color: var(--warn); }
+.alert-where { font-family: var(--mono); color: var(--muted); flex: 0 0 auto; }
+.alert-message { white-space: pre-wrap; overflow-wrap: anywhere; }
+#alert-note { margin: 0 0 10px; color: var(--muted); font-size: .85em; }
+.problem.warning .kind { color: var(--warn); }

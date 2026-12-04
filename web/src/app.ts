@@ -13,6 +13,7 @@ import { type LibrariesEvent, type LocalApi, type LocalType, detectLocal } from 
 import { BuildMode } from './build.js';
 import { schemaHelp } from './editor-help.js';
 import { type Entry, type Ranking, SOURCE_NAMES, TypeBrowser, browserEntries, galleryEntries, libraryEntries, markShadows, openEntries } from './browse.js';
+import { Alerts } from './alerts.js';
 import { BrowserLibrary, type ImportPlan, type LibraryFile, applyImport, fileNameOf, planImport, schemaId, validName } from './library.js';
 import { ZIP_LIMITS, makeZip, readZip } from './zip.js';
 import { type Path, byteRange, checkSize, describeRange, findByte, findNode, nodeAt, pathName, pathOfProblem } from './model.js';
@@ -84,6 +85,10 @@ export class App {
   /** The file that the remembered work was last used with, to say which one to open again. */
   private lastInputName: string | null = null;
   private readonly files = new Map<string, string>();
+  /** The pop-up for an error or a warning that an action causes. */
+  private readonly alerts: Alerts;
+  /** Whether the run that is waiting for the pause is from typing in the editor (and not from an action), so that it does not pop up. */
+  private typed = false;
   /** The types that are kept in this browser; null until the page has opened them. */
   private browserLibrary: BrowserLibrary | null = null;
   /** The file of the library that the editor holds (it was edited from there, or saved there), so that saving it again is not a question. */
@@ -181,6 +186,7 @@ export class App {
       exportShown: (entries, as) => void this.exportLibrary(entries.flatMap((entry) => this.libraryFile(entry.path)), as),
       importTypes: () => this.openImport(),
     });
+    this.alerts = new Alerts(element<HTMLDialogElement>('alert-dialog'), { statusShown: () => this.isShown('status'), showStatus: () => this.setVisible('status', true) });
     this.help = new Help(element<HTMLDialogElement>('help-dialog'), element('help-body'), element('help'), element('help-close'));
     this.themes = new Themes((theme) => {
       this.editor.setTheme(theme);
@@ -658,7 +664,7 @@ export class App {
       // a type chosen for the file itself that holds another file (gzip_file on a .tar.gz) is shown as what it holds
       if (this.bytes && this.layerIndex === 0) await this.followPayload(work, work.path.split('/').pop()?.replace(/\.(yaml|ksy)$/, '') ?? work.path, null);
     } catch (error) {
-      this.problems.show([{ severity: 'error', kind: 'request', message: `could not fetch the format: ${String(error)}`, position: null }]);
+      this.raise([{ severity: 'error', kind: 'request', message: `could not fetch the format: ${String(error)}`, position: null }]);
       status.textContent = 'could not fetch the format';
     }
   }
@@ -884,7 +890,7 @@ export class App {
     if (!answer.ok || answer.output === null) {
       const problems = [...answer.diagnostics];
       if (answer.error) problems.push(answer.error);
-      this.problems.show(problems);
+      this.raise(problems);
       this.saveNote('there is nothing to save: the parse did not work', true);
       return null;
     }
@@ -1459,6 +1465,11 @@ export class App {
     element('panes-button').addEventListener('click', () => this.perform('panes'));
     element('dock-close').addEventListener('click', () => element<HTMLDialogElement>('dock-dialog').close());
     element('panes-close').addEventListener('click', () => element<HTMLDialogElement>('panes-dialog').close());
+    const alertsOn = element<HTMLInputElement>('alerts-on');
+    alertsOn.checked = this.alerts.enabled;
+    alertsOn.addEventListener('change', () => {
+      this.alerts.enabled = alertsOn.checked;
+    });
     // every pane has a button at the top right of its title bar that closes it
     for (const name of PANES) {
       const button = document.createElement('button');
@@ -2638,6 +2649,11 @@ export class App {
     this.libraryChanged();
     element<HTMLDialogElement>('library-dialog').close();
     this.refreshBrowser();
+    if (!library.persistent) {
+      this.alerts.report([
+        { severity: 'warning', kind: 'request', message: 'This browser is not keeping the library (a private window, or storage is blocked or full): it lasts until the page is closed or reloaded.', position: null },
+      ]);
+    }
     const count = imports.length > 0 ? ` with ${imports.length} import${imports.length === 1 ? '' : 's'}` : '';
     this.say(`Saved ${path}${count} to the browser library${library.persistent ? '' : ' (kept until the page is closed: this browser is not storing it)'}`);
     this.persist();
@@ -2935,11 +2951,14 @@ export class App {
   /** Check again once the schema has been left alone for a moment. */
   private later(): void {
     clearTimeout(this.timer);
+    // a run that the pause starts is from typing: its problems are in the editor and the Status pane, and do not pop up
+    this.typed = true;
     this.timer = setTimeout(() => this.refresh(), PAUSE_MS);
   }
 
   private refreshNow(): void {
     clearTimeout(this.timer);
+    this.typed = false;
     this.refresh();
   }
 
@@ -2953,6 +2972,9 @@ export class App {
   /** Run the schema on the input. Only the newest run shows its result. */
   private refresh(): void {
     const mine = ++this.generation;
+    // what started this run: an action (its problems pop up), or typing
+    const byAction = !this.typed;
+    this.typed = false;
     void this.build.read();
     if (this.noSchema()) {
       this.refreshEmpty();
@@ -2982,7 +3004,7 @@ export class App {
         if (mine !== this.generation) return;
         cancel.hidden = true;
         element<HTMLButtonElement>('save').disabled = !(response.ok && (this.bytes || this.serverInput));
-        this.show(response);
+        this.show(response, byAction);
         this.inspect(request, mine);
         this.runCompare(request, mine, response);
       },
@@ -2991,11 +3013,15 @@ export class App {
         if (mine !== this.generation) return;
         if (error instanceof Error && error.message.includes('already running')) {
           // The server is still on an earlier run of the same file.
-          setTimeout(() => mine === this.generation && this.refresh(), 500);
+          setTimeout(() => {
+            if (mine !== this.generation) return;
+            this.typed = !byAction;
+            this.refresh();
+          }, 500);
           return;
         }
         cancel.hidden = true;
-        this.ended(error);
+        this.ended(error, byAction);
       },
     );
   }
@@ -3015,15 +3041,24 @@ export class App {
     element('status').textContent = `${file} · type a schema, open one, or pick a type`;
   }
 
+  /** Errors that an action caused outside a parse: in the list of the Status pane, and popped up. */
+  private raise(items: Diagnostic[]): void {
+    this.problems.show(items);
+    this.alerts.report(items);
+  }
+
   /** A run that gave no answer: the page keeps what it showed, and says why. */
-  private ended(error: unknown): void {
+  private ended(error: unknown, byAction = true): void {
     const aborted = error instanceof DOMException && error.name === 'AbortError';
     const message = aborted ? 'the parse was cancelled' : error instanceof CallEnded ? (error.reason === 'timeout' ? `Stopped: ${error.message}.` : error.message) : `doe stopped: ${String(error)}`;
-    this.problems.show([{ severity: 'error', kind: 'input', message, position: null }]);
+    const stopped: Diagnostic[] = [{ severity: 'error', kind: 'input', message, position: null }];
+    this.problems.show(stopped);
+    // a run that a person cancelled is not an error to be told about
+    if (byAction && !aborted && !(error instanceof CallEnded && error.reason === 'cancelled')) this.alerts.report(stopped);
     element('status').textContent = aborted || (error instanceof CallEnded && error.reason === 'cancelled') ? 'cancelled' : 'stopped';
   }
 
-  private show(response: ParseResponse): void {
+  private show(response: ParseResponse, byAction = false): void {
     // a comparison is of the parse that was made: the marks come back when this one is compared
     if (this.comparison) {
       this.comparison = null;
@@ -3044,8 +3079,10 @@ export class App {
     this.diagnostics = response.diagnostics;
     this.lastId = response.id;
     this.problems.show(problems);
-    // a parse that failed must not go unseen because the Status pane is closed
-    if (!response.ok || response.error) this.reveal('status');
+    // what went wrong because of an action pops up, whatever the layout is, and the Status pane is left as it is; what
+    // typing made is in the editor and the list only. A problem that has gone can come back as news.
+    this.alerts.settle(problems);
+    if (byAction) this.alerts.report(problems);
     this.trace = response.trace;
     this.value = response.value;
     element<HTMLButtonElement>('copy-as-button').disabled = !response.trace;
@@ -3278,7 +3315,7 @@ export class App {
     if (!answer.ok || !answer.a || !answer.b || !answer.summary || !this.trace) {
       this.clearComparison();
       const why = answer.error ?? answer.diagnostics[0];
-      if (why) this.problems.show([why]);
+      if (why) this.raise([why]);
       return;
     }
     this.comparison = answer;

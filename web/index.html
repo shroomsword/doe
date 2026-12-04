@@ -223,6 +223,20 @@
         </div>
       </form>
     </dialog>
+    <dialog id="alert-dialog" role="alertdialog" aria-labelledby="alert-title" aria-describedby="alert-list">
+      <div class="browse-bar">
+        <h3 id="alert-title">Error</h3>
+        <button id="alert-close" type="button" class="dialog-close icon" aria-label="Close the alert dialog" title="Close (Esc)"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M5 5l14 14M19 5L5 19"/></svg></button>
+      </div>
+      <div id="alert-body">
+        <ul id="alert-list"></ul>
+        <p id="alert-note"></p>
+        <div class="columns-buttons">
+          <button type="button" id="alert-ok" autofocus>OK</button>
+          <button type="button" id="alert-show" hidden>Show the Status pane</button>
+        </div>
+      </div>
+    </dialog>
     <dialog id="new-dialog" aria-labelledby="new-title">
       <div class="browse-bar">
         <h3 id="new-title">Start a new schema?</h3>
@@ -243,6 +257,7 @@
       </div>
       <div id="panes-body">
         <ul id="panes-list"></ul>
+        <p><label><input type="checkbox" id="alerts-on" checked /> Pop up for errors and warnings</label></p>
         <p class="note">A closed pane keeps what it shows. The choice is kept in this browser with the places of the panes. Drag a pane by its title bar to a corner or a side of the panes area to dock it there, or press P to choose the place from a list.</p>
       </div>
     </dialog>
