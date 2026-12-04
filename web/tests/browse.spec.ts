@@ -227,6 +227,15 @@ test('a gallery format is listed with its path and signature, and the dialog fit
   await expect(item).toBeVisible();
   await expect(item).toContainText('signature');
   await expect(page.locator('#browse-count')).toContainText(' of ');
+  // it is 78 rem wide where the window has the room (50% wider than it was), and the window less 32 px where it does not
+  await page.setViewportSize({ width: 1700, height: 900 });
+  const wide = await page.locator('#browse-dialog').boundingBox();
+  expect(wide?.width ?? 0).toBeGreaterThan(1240);
+  expect(wide?.width ?? 9999).toBeLessThan(1256);
+  await page.setViewportSize({ width: 1000, height: 900 });
+  const medium = await page.locator('#browse-dialog').boundingBox();
+  expect(medium?.width ?? 0).toBeGreaterThan(960);
+  expect(medium?.width ?? 9999).toBeLessThanOrEqual(968);
   // it fits a phone
   await page.setViewportSize({ width: 380, height: 700 });
   const box = await page.locator('#browse-dialog').boundingBox();
