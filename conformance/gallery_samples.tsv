@@ -13,7 +13,7 @@ archive/mozilla_mar	real	archive/mozilla_mar	mar (pip), run by make_real_samples
 archive/phar_without_stub	crafted	archive/phar_without_stub	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
 archive/rar	real	archive/rar	RAR 6.24 (rar -ma4: RAR 7 cannot write RAR 4), run by make_real_samples_tools.py	MIT (this repository)	RAR 4 only: the definition reads a block of RAR 5 as nothing
 archive/respack	crafted	archive/respack	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
-archive/rpm	crafted	archive/rpm	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
+archive/rpm	real	archive/rpm	rpmbuild (rpm 4.20), run by make_real_samples_tools.py	MIT (this repository)	
 archive/xar	real	archive/xar	xar (run by make_real_samples_tools.py) (the other files come from the other scripts: make_gallery_samples.py, make_samples_by_hand.py, make_real_samples_libs.py)	MIT (this repository)	
 archive/zchunk	real	archive/zchunk	zck (zchunk) (run by make_real_samples_tools.py) (the other files come from the other scripts: make_gallery_samples.py, make_samples_by_hand.py, make_real_samples_libs.py)	MIT (this repository)	not compressed (compression type none): the chunks are raw
 archive/zip	real	archive/zip	zipfile module of Python, run by make_gallery_samples.py	MIT (this repository)	

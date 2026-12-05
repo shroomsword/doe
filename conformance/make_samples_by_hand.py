@@ -2731,68 +2731,6 @@ def more():
     put("archive/zchunk", "plain", zchunk(0))
     put("archive/zchunk", "streams_and_elements", zchunk(0b111))
 
-    # RPM 4: the lead, a signature header (sizes and digests), the header (the package's tags) and the payload, a gzip of
-    # a cpio archive in the new ASCII format
-    import gzip
-
-    def cpio_newc(files):
-        out = b""
-        for number, (name, mode, data) in enumerate(files + [("TRAILER!!!", 0, b"")], 1):
-            raw = name.encode() + b"\0"
-            fields = [number, mode, 0, 0, 1, 1700000000, len(data), 0, 0, 0, 0, len(raw), 0]
-            out += b"070701" + b"".join(b"%08X" % value for value in fields) + raw
-            out += bytes(-(110 + len(raw)) % 4) + data + bytes(-len(data) % 4)
-        return out
-
-    archive_data = cpio_newc([("./usr/share/doe/hello.txt", 0o100644, b"Hello from an RPM.\n"), ("./usr/share/doe/README", 0o100644, b"doe sample package\n")])
-    payload = gzip.compress(archive_data, mtime=0)
-
-    def rpm_header(entries, region_tag):
-        """A header structure: entries are (tag, type, count, data) in increasing tag order; the region tag (62 for the
-        signature, 63 for the header) is the last record of the storage section, as RPM writes it."""
-        index, storage = b"", b""
-        alignment = {3: 2, 4: 4, 5: 8}
-        for tag, kind, count, data in entries:
-            storage += bytes(-len(storage) % alignment.get(kind, 1))
-            index += struct.pack(">IIII", tag, kind, len(storage), count)
-            storage += data
-        trailer_at = len(storage)
-        storage += struct.pack(">IIiI", region_tag, 7, -(len(entries) + 1) * 16, 16)
-        records = struct.pack(">IIII", region_tag, 7, trailer_at, 16) + index
-        return b"\x8e\xad\xe8\x01" + bytes(4) + struct.pack(">II", len(entries) + 1, len(storage)) + records + storage
-
-    def string(text):
-        return text.encode() + b"\0"
-
-    header_entries = [
-        (100, 8, 1, string("C")),
-        (1000, 6, 1, string("doe-sample")),
-        (1001, 6, 1, string("1.0")),
-        (1002, 6, 1, string("1")),
-        (1004, 9, 1, string("A sample package for doe")),
-        (1005, 9, 1, string("A package made only to have a sample of the RPM format.")),
-        (1006, 4, 1, struct.pack(">I", 1700000000)),
-        (1007, 6, 1, string("doe-build")),
-        (1009, 4, 1, struct.pack(">I", 38)),
-        (1014, 6, 1, string("MIT")),
-        (1016, 9, 1, string("Development/Tools")),
-        (1021, 6, 1, string("linux")),
-        (1022, 6, 1, string("noarch")),
-        (1124, 6, 1, string("cpio")),
-        (1125, 6, 1, string("gzip")),
-    ]
-    header = rpm_header(header_entries, 63)
-    signature_entries = [
-        (269, 6, 1, string(hashlib.sha1(header).hexdigest())),
-        (1000, 4, 1, struct.pack(">I", len(header) + len(payload))),
-        (1004, 7, 16, hashlib.md5(header + payload).digest()),
-        (1007, 4, 1, struct.pack(">I", len(archive_data))),
-    ]
-    signature = rpm_header(signature_entries, 62)
-    lead = b"\xed\xab\xee\xdb" + bytes([3, 0]) + struct.pack(">HH", 0, 1) + b"doe-sample-1.0-1".ljust(66, b"\0") + struct.pack(">HH", 1, 5) + bytes(16)
-    package = lead + signature + bytes(-len(signature) % 8) + header + payload
-    put("archive/rpm", "noarch", package)
-
     # DICOM: the preamble and "DICM", the file meta group (explicit VR), and a data set in implicit VR or in explicit VR
     long_vrs = {"OB", "OD", "OF", "OL", "OW", "SQ", "UC", "UR", "UT", "UN"}
 
