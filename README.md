@@ -1389,7 +1389,7 @@ byte order, is listed as a `fix` that one click applies to the schema, as an edi
 errors and warnings* in the pop-up, and the same one in the *Panes* dialog (on at first, kept in the browser), turns the pop-up
 off, and the page still does not open the Status pane by itself.
 
-**The Status pane and its Log.** The Status pane has two tabs. **Status** shows only the current state of the parse or of the
+**The Status pane and its Log.** The Status pane has two tabs. **Current** shows only the current state of the parse or of the
 file that was loaded: the status line, the detection report and the Problems list, which each run replaces. **Log** lists what
 happened, newest first, with the time, whether it was an error, a warning or information, what caused it, the position when
 there is one, and the message: the errors and warnings that actions cause (also when the pop-up is off, and also after a later
