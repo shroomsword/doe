@@ -27,7 +27,7 @@ const entries = (page: Page) => page.locator('#log .log-entry');
 
 test('the Status pane has a Status tab and a Log tab, and Status is shown at first', async ({ page }) => {
   await ready(page);
-  await expect(page.getByRole('tab', { name: 'Status' })).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByRole('tab', { name: 'Current' })).toHaveAttribute('aria-selected', 'true');
   await expect(page.getByRole('tab', { name: 'Log' })).toHaveAttribute('aria-selected', 'false');
   await expect(page.locator('#status')).toBeVisible();
   await expect(page.locator('#log-panel')).toBeHidden();
@@ -59,7 +59,7 @@ test('an error that an action caused stays in the Log, the pop-up being off, and
   await expect(entries(page).first()).toBeVisible();
   // a schema that parses replaces the Problems list, and the Log keeps the error
   await typeSchema(page, EXAMPLE_SCHEMA);
-  await page.getByRole('tab', { name: 'Status' }).click();
+  await page.getByRole('tab', { name: 'Current' }).click();
   await expect(page.locator('#status')).toContainText('parsed as example', { timeout: 15_000 });
   await expect(page.locator('#problems .problem')).toHaveCount(0);
   await page.getByRole('tab', { name: 'Log' }).click();
