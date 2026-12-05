@@ -26,12 +26,12 @@
                 "minute": 45,
                 "paddedhour": "13",
                 "paddedminute": "45",
-                "paddedsecond": "30",
-                "second": 30,
-                "seconddiv2": 15
+                "paddedsecond": "14",
+                "second": 14,
+                "seconddiv2": 7
               }
             },
-            "headerchecksum": 102,
+            "headerchecksum": 109,
             "lhalevel": 0,
             "methodid": "-lh0-"
           }
@@ -65,12 +65,12 @@
                 "minute": 45,
                 "paddedhour": "13",
                 "paddedminute": "45",
-                "paddedsecond": "30",
-                "second": 30,
-                "seconddiv2": 15
+                "paddedsecond": "14",
+                "second": 14,
+                "seconddiv2": 7
               }
             },
-            "headerchecksum": 252,
+            "headerchecksum": 253,
             "lhalevel": 0,
             "methodid": "-lh0-"
           }
