@@ -556,9 +556,10 @@ body.pane-resizing-col iframe, body.pane-resizing-row iframe, body.pane-resizing
 .problem.warning .kind { color: var(--warn); }
 
 /* the two tabs of the Status pane, and the Log tab */
-#status-tabs { display: flex; gap: 2px; padding: 4px 10px 0; border-bottom: 1px solid var(--line); }
-#status-tabs [role="tab"] { border-bottom-color: transparent; border-radius: 4px 4px 0 0; margin-bottom: -1px; background: none; color: var(--muted); }
-#status-tabs [role="tab"][aria-selected="true"] { background: var(--bg); color: var(--fg); border-color: var(--line); border-bottom-color: var(--bg); }
+.pane-tabs { display: flex; gap: 6px; align-items: baseline; flex: 0 1 auto; min-width: 0; }
+.pane-tabs h2 { display: block; padding: 0; }
+.pane-tabs [role="tab"] { font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; padding: 2px 4px; color: var(--muted); cursor: pointer; }
+.pane-tabs [role="tab"][aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
 #status-panel, #log-panel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
 #status-panel[hidden], #log-panel[hidden] { display: none; }
 .log-bar { display: flex; justify-content: flex-end; padding: 4px 10px; font-size: 12px; }
