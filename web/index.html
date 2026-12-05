@@ -119,9 +119,19 @@
           <h2 id="h-status">Status</h2>
           <div class="pane-actions"><button type="button" id="cancel" hidden>Cancel parse</button></div>
         </div>
-        <p id="status" role="status">loading…</p>
-        <div id="detect-report" hidden></div>
-        <div id="problems"></div>
+        <div id="status-tabs" role="tablist" aria-label="Status and log">
+          <button type="button" role="tab" id="tab-status" aria-selected="true" aria-controls="status-panel">Status</button>
+          <button type="button" role="tab" id="tab-log" aria-selected="false" aria-controls="log-panel" tabindex="-1">Log</button>
+        </div>
+        <div id="status-panel" role="tabpanel" aria-labelledby="tab-status">
+          <p id="status" role="status">loading…</p>
+          <div id="detect-report" hidden></div>
+          <div id="problems"></div>
+        </div>
+        <div id="log-panel" role="tabpanel" aria-labelledby="tab-log" hidden>
+          <div class="log-bar"><button type="button" id="log-clear">Clear</button></div>
+          <div id="log" role="list" aria-label="log"></div>
+        </div>
       </section>
       <div id="splitters" aria-label="Resize the panes"></div>
     </main>
@@ -231,6 +241,7 @@
       <div id="alert-body">
         <ul id="alert-list"></ul>
         <p id="alert-note"></p>
+        <p id="alert-setting"><label><input type="checkbox" id="alert-on" checked /> Pop up for errors and warnings</label></p>
         <div class="columns-buttons">
           <button type="button" id="alert-ok" autofocus>OK</button>
           <button type="button" id="alert-show" hidden>Show the Status pane</button>

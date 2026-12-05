@@ -1380,14 +1380,24 @@ the Status pane: see the next paragraph.
 **Errors and warnings.** An error or a warning that an **action** causes (a file or a schema is opened, imports are added,
 a type is chosen or detected, a type of the browser library is used, imported or exported, a link or the saved work is
 loaded, a value is saved or compared) **pops up** in a dialog that has to be dismissed, with *OK*, the X or `Esc`, whether the Status
-pane is shown or not. The pop-up does not change the layout: the problems are in the Status pane as before when it is shown,
-and a Status pane that is closed stays closed when the pop-up is dismissed. When it is closed the pop-up has a *Show the
-Status pane* button, which shows it. The same problem is not popped up again until it has gone and come back, and what typing
-a schema causes (the check after a pause) never pops up: it is underlined in the editor and listed in the Status pane. A parse
-that fails has its problem name the byte and the field, the failed field is selected and its bytes shown, and a change that was
-tried and helps, such as the other byte order, is listed as a `fix` that one click applies to the schema, as an edit that can be
-undone. *Pop up for errors and warnings* in the *Panes* dialog (on at first, kept in the browser) turns the pop-up off: the
-problems are then only in the Status pane and the editor, and the page still does not open the pane by itself.
+pane is shown or not. The pop-up does not change the layout: a Status pane that is closed stays closed when the pop-up is
+dismissed, and when it is closed the pop-up has a *Show the Status pane* button, which shows it. The same problem is not
+popped up again until it has gone and come back, and what typing a schema causes (the check after a pause) never pops up: it
+is underlined in the editor and listed in the Problems list of the Status pane. A parse that fails has its problem name the
+byte and the field, the failed field is selected and its bytes shown, and a change that was tried and helps, such as the other
+byte order, is listed as a `fix` that one click applies to the schema, as an edit that can be undone. The check box *Pop up for
+errors and warnings* in the pop-up, and the same one in the *Panes* dialog (on at first, kept in the browser), turns the pop-up
+off, and the page still does not open the Status pane by itself.
+
+**The Status pane and its Log.** The Status pane has two tabs. **Status** shows only the current state of the parse or of the
+file that was loaded: the status line, the detection report and the Problems list, which each run replaces. **Log** lists what
+happened, newest first, with the time, whether it was an error, a warning or information, what caused it, the position when
+there is one, and the message: the errors and warnings that actions cause (also when the pop-up is off, and also after a later
+run has replaced the Problems list), the result of a detection, and the result of other actions such as opening, saving,
+copying or a change of the browser library. What typing a schema causes is not logged. Identical entries that follow one
+another are counted (`×3`), about 200 entries are kept, a click on an entry that has a position selects that place in the
+schema, and *Clear* empties the log. Opening a file starts a new log; *New schema* does not. The log is kept in the page only,
+and a new entry does not change the tab that is shown: the Log tab says how many entries are new.
 
 **Files of an archive.** A schema that says its files are file systems (the `filesystem:` key, see
 [Archives as files](#archives-as-files)) gets a **Files** view in the Parsed pane: the entries nested by path as

@@ -120,3 +120,24 @@ test('the setting in the Panes dialog turns the pop-up off, and is kept', async 
   await page.locator('#panes-button').click();
   await expect(page.locator('#alerts-on')).not.toBeChecked();
 });
+
+test('the pop-up has a checkbox that turns it off, the same setting as in the Panes dialog, and no sentence about the Status pane', async ({ page }) => {
+  await ready(page);
+  await typeSchema(page, BAD);
+  await openFile(page);
+  const dialog = page.locator('#alert-dialog');
+  await expect(dialog).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator('#alert-note')).not.toContainText('Status pane too');
+  await expect(dialog).not.toContainText('Panes dialog');
+  await expect(dialog.locator('#alert-on')).toBeChecked();
+  await dialog.locator('#alert-on').uncheck();
+  await page.locator('#alert-ok').click();
+  await page.locator('#panes-button').click();
+  await expect(page.locator('#alerts-on')).not.toBeChecked();
+  await page.locator('#alerts-on').check();
+  await page.locator('#panes-close').click();
+  // a change in the Panes dialog shows in the pop-up too
+  await openFile(page);
+  await expect(dialog).toBeVisible({ timeout: 15_000 });
+  await expect(dialog.locator('#alert-on')).toBeChecked();
+});
