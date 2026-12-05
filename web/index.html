@@ -116,12 +116,11 @@
       </section>
       <section id="pane-status" data-slot="4" tabindex="-1" aria-labelledby="h-status">
         <div class="pane-title">
-          <h2 id="h-status">Status</h2>
+          <div role="tablist" class="pane-tabs" aria-label="Status and log">
+            <h2 id="h-status" role="none"><button type="button" role="tab" id="tab-status" aria-selected="true" aria-controls="status-panel">Status</button></h2>
+            <button type="button" role="tab" id="tab-log" aria-selected="false" aria-controls="log-panel" tabindex="-1">Log</button>
+          </div>
           <div class="pane-actions"><button type="button" id="cancel" hidden>Cancel parse</button></div>
-        </div>
-        <div id="status-tabs" role="tablist" aria-label="Status and log">
-          <button type="button" role="tab" id="tab-status" aria-selected="true" aria-controls="status-panel">Status</button>
-          <button type="button" role="tab" id="tab-log" aria-selected="false" aria-controls="log-panel" tabindex="-1">Log</button>
         </div>
         <div id="status-panel" role="tabpanel" aria-labelledby="tab-status">
           <p id="status" role="status">loading…</p>

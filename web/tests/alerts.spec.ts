@@ -136,7 +136,11 @@ test('the pop-up has a checkbox that turns it off, the same setting as in the Pa
   await expect(page.locator('#alerts-on')).not.toBeChecked();
   await page.locator('#alerts-on').check();
   await page.locator('#panes-close').click();
-  // a change in the Panes dialog shows in the pop-up too
+  // a change in the Panes dialog shows in the pop-up too (the problem has to come back as news first)
+  await typeSchema(page, EXAMPLE_SCHEMA);
+  await expect(page.locator('#status')).toContainText('parsed as example', { timeout: 15_000 });
+  await typeSchema(page, BAD);
+  await expect(page.locator('#status')).toContainText('the schema has problems', { timeout: 15_000 });
   await openFile(page);
   await expect(dialog).toBeVisible({ timeout: 15_000 });
   await expect(dialog.locator('#alert-on')).toBeChecked();
