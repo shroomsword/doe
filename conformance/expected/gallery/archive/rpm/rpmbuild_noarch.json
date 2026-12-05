@@ -1,0 +1,1144 @@
+{
+  "hasheaderpayloadsizetag": false,
+  "haspayload": true,
+  "hassignaturelongsizetag": false,
+  "hassignaturesizetag": true,
+  "header": {
+    "headerrecord": {
+      "lenstoragesection": 805,
+      "magic": "8eade801",
+      "numindexrecords": 51,
+      "reserved": "00000000"
+    },
+    "indexrecords": [
+      {
+        "body": {
+          "values": [
+            "0000003f00000007fffffcd000000010"
+          ]
+        },
+        "count": 16,
+        "headertag": 63,
+        "lenvalue": 16,
+        "numvalues": null,
+        "ofsbody": 789,
+        "recordtype": 7,
+        "signaturetag": null,
+        "tagraw": 63
+      },
+      {
+        "body": {
+          "values": [
+            "C"
+          ]
+        },
+        "count": 1,
+        "headertag": 100,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 0,
+        "recordtype": 8,
+        "signaturetag": null,
+        "tagraw": 100
+      },
+      {
+        "body": {
+          "values": [
+            "doe-sample"
+          ]
+        },
+        "count": 1,
+        "headertag": 1000,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 2,
+        "recordtype": 6,
+        "signaturetag": null,
+        "tagraw": 1000
+      },
+      {
+        "body": {
+          "values": [
+            "1.0"
+          ]
+        },
+        "count": 1,
+        "headertag": 1001,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 13,
+        "recordtype": 6,
+        "signaturetag": null,
+        "tagraw": 1001
+      },
+      {
+        "body": {
+          "values": [
+            "1"
+          ]
+        },
+        "count": 1,
+        "headertag": 1002,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 17,
+        "recordtype": 6,
+        "signaturetag": null,
+        "tagraw": 1002
+      },
+      {
+        "body": {
+          "values": [
+            "A sample package for doe"
+          ]
+        },
+        "count": 1,
+        "headertag": 1004,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 19,
+        "recordtype": 9,
+        "signaturetag": null,
+        "tagraw": 1004
+      },
+      {
+        "body": {
+          "values": [
+            "A package made only to have a sample of the RPM format."
+          ]
+        },
+        "count": 1,
+        "headertag": 1005,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 44,
+        "recordtype": 9,
+        "signaturetag": null,
+        "tagraw": 1005
+      },
+      {
+        "body": {
+          "values": [
+            1700000000
+          ]
+        },
+        "count": 1,
+        "headertag": 1006,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 100,
+        "recordtype": 4,
+        "signaturetag": null,
+        "tagraw": 1006
+      },
+      {
+        "body": {
+          "values": [
+            "doe-build"
+          ]
+        },
+        "count": 1,
+        "headertag": 1007,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 104,
+        "recordtype": 6,
+        "signaturetag": null,
+        "tagraw": 1007
+      },
+      {
+        "body": {
+          "values": [
+            38
+          ]
+        },
+        "count": 1,
+        "headertag": 1009,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 116,
+        "recordtype": 4,
+        "signaturetag": null,
+        "tagraw": 1009
+      },
+      {
+        "body": {
+          "values": [
+            "MIT"
+          ]
+        },
+        "count": 1,
+        "headertag": 1014,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 120,
+        "recordtype": 6,
+        "signaturetag": null,
+        "tagraw": 1014
+      },
+      {
+        "body": {
+          "values": [
+            "Unspecified"
+          ]
+        },
+        "count": 1,
+        "headertag": 1016,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 124,
+        "recordtype": 9,
+        "signaturetag": null,
+        "tagraw": 1016
+      },
+      {
+        "body": {
+          "values": [
+            "linux"
+          ]
+        },
+        "count": 1,
+        "headertag": 1021,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 136,
+        "recordtype": 6,
+        "signaturetag": null,
+        "tagraw": 1021
+      },
+      {
+        "body": {
+          "values": [
+            "noarch"
+          ]
+        },
+        "count": 1,
+        "headertag": 1022,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 142,
+        "recordtype": 6,
+        "signaturetag": null,
+        "tagraw": 1022
+      },
+      {
+        "body": {
+          "values": [
+            19,
+            19
+          ]
+        },
+        "count": 2,
+        "headertag": 1028,
+        "lenvalue": null,
+        "numvalues": 2,
+        "ofsbody": 152,
+        "recordtype": 4,
+        "signaturetag": null,
+        "tagraw": 1028
+      },
+      {
+        "body": {
+          "values": [
+            33188,
+            33188
+          ]
+        },
+        "count": 2,
+        "headertag": 1030,
+        "lenvalue": null,
+        "numvalues": 2,
+        "ofsbody": 160,
+        "recordtype": 3,
+        "signaturetag": null,
+        "tagraw": 1030
+      },
+      {
+        "body": {
+          "values": [
+            0,
+            0
+          ]
+        },
+        "count": 2,
+        "headertag": 1033,
+        "lenvalue": null,
+        "numvalues": 2,
+        "ofsbody": 164,
+        "recordtype": 3,
+        "signaturetag": null,
+        "tagraw": 1033
+      },
+      {
+        "body": {
+          "values": [
+            1700000000,
+            1700000000
+          ]
+        },
+        "count": 2,
+        "headertag": 1034,
+        "lenvalue": null,
+        "numvalues": 2,
+        "ofsbody": 168,
+        "recordtype": 4,
+        "signaturetag": null,
+        "tagraw": 1034
+      },
+      {
+        "body": {
+          "values": [
+            "13c96d36236576b4ca7e29fa16c8abfd9b7aa92139fafab3a4fc64895c51c312",
+            "455c33eeb90516857d23763721c00431cf494a97f145d15ed577776867949a5e"
+          ]
+        },
+        "count": 2,
+        "headertag": 1035,
+        "lenvalue": null,
+        "numvalues": 2,
+        "ofsbody": 176,
+        "recordtype": 8,
+        "signaturetag": null,
+        "tagraw": 1035
+      },
+      {
+        "body": {
+          "values": [
+            "",
+            ""
+          ]
+        },
+        "count": 2,
+        "headertag": 1036,
+        "lenvalue": null,
+        "numvalues": 2,
+        "ofsbody": 306,
+        "recordtype": 8,
+        "signaturetag": null,
+        "tagraw": 1036
+      },
+      {
+        "body": {
+          "values": [
+            0,
+            0
+          ]
+        },
+        "count": 2,
+        "headertag": 1037,
+        "lenvalue": null,
+        "numvalues": 2,
+        "ofsbody": 308,
+        "recordtype": 4,
+        "signaturetag": null,
+        "tagraw": 1037
+      },
+      {
+        "body": {
+          "values": [
+            "root",
+            "root"
+          ]
+        },
+        "count": 2,
+        "headertag": 1039,
+        "lenvalue": null,
+        "numvalues": 2,
+        "ofsbody": 316,
+        "recordtype": 8,
+        "signaturetag": null,
+        "tagraw": 1039
+      },
+      {
+        "body": {
+          "values": [
+            "root",
+            "root"
+          ]
+        },
+        "count": 2,
+        "headertag": 1040,
+        "lenvalue": null,
+        "numvalues": 2,
+        "ofsbody": 326,
+        "recordtype": 8,
+        "signaturetag": null,
+        "tagraw": 1040
+      },
+      {
+        "body": {
+          "values": [
+            "doe-sample-1.0-1.src.rpm"
+          ]
+        },
+        "count": 1,
+        "headertag": 1044,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 336,
+        "recordtype": 6,
+        "signaturetag": null,
+        "tagraw": 1044
+      },
+      {
+        "body": {
+          "values": [
+            4294967295,
+            4294967295
+          ]
+        },
+        "count": 2,
+        "headertag": 1045,
+        "lenvalue": null,
+        "numvalues": 2,
+        "ofsbody": 364,
+        "recordtype": 4,
+        "signaturetag": null,
+        "tagraw": 1045
+      },
+      {
+        "body": {
+          "values": [
+            "doe-sample"
+          ]
+        },
+        "count": 1,
+        "headertag": 1047,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 372,
+        "recordtype": 8,
+        "signaturetag": null,
+        "tagraw": 1047
+      },
+      {
+        "body": {
+          "values": [
+            16777226,
+            16777226,
+            16777226
+          ]
+        },
+        "count": 3,
+        "headertag": 1048,
+        "lenvalue": null,
+        "numvalues": 3,
+        "ofsbody": 384,
+        "recordtype": 4,
+        "signaturetag": null,
+        "tagraw": 1048
+      },
+      {
+        "body": {
+          "values": [
+            "rpmlib(CompressedFileNames)",
+            "rpmlib(FileDigests)",
+            "rpmlib(PayloadFilesHavePrefix)"
+          ]
+        },
+        "count": 3,
+        "headertag": 1049,
+        "lenvalue": null,
+        "numvalues": 3,
+        "ofsbody": 396,
+        "recordtype": 8,
+        "signaturetag": null,
+        "tagraw": 1049
+      },
+      {
+        "body": {
+          "values": [
+            "3.0.4-1",
+            "4.6.0-1",
+            "4.0-1"
+          ]
+        },
+        "count": 3,
+        "headertag": 1050,
+        "lenvalue": null,
+        "numvalues": 3,
+        "ofsbody": 475,
+        "recordtype": 8,
+        "signaturetag": null,
+        "tagraw": 1050
+      },
+      {
+        "body": {
+          "values": [
+            "4.20.1"
+          ]
+        },
+        "count": 1,
+        "headertag": 1064,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 497,
+        "recordtype": 6,
+        "signaturetag": null,
+        "tagraw": 1064
+      },
+      {
+        "body": {
+          "values": [
+            1,
+            1
+          ]
+        },
+        "count": 2,
+        "headertag": 1095,
+        "lenvalue": null,
+        "numvalues": 2,
+        "ofsbody": 504,
+        "recordtype": 4,
+        "signaturetag": null,
+        "tagraw": 1095
+      },
+      {
+        "body": {
+          "values": [
+            1,
+            2
+          ]
+        },
+        "count": 2,
+        "headertag": 1096,
+        "lenvalue": null,
+        "numvalues": 2,
+        "ofsbody": 512,
+        "recordtype": 4,
+        "signaturetag": null,
+        "tagraw": 1096
+      },
+      {
+        "body": {
+          "values": [
+            "",
+            ""
+          ]
+        },
+        "count": 2,
+        "headertag": 1097,
+        "lenvalue": null,
+        "numvalues": 2,
+        "ofsbody": 520,
+        "recordtype": 8,
+        "signaturetag": null,
+        "tagraw": 1097
+      },
+      {
+        "body": {
+          "values": [
+            8
+          ]
+        },
+        "count": 1,
+        "headertag": 1112,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 524,
+        "recordtype": 4,
+        "signaturetag": null,
+        "tagraw": 1112
+      },
+      {
+        "body": {
+          "values": [
+            "1.0-1"
+          ]
+        },
+        "count": 1,
+        "headertag": 1113,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 528,
+        "recordtype": 8,
+        "signaturetag": null,
+        "tagraw": 1113
+      },
+      {
+        "body": {
+          "values": [
+            0,
+            0
+          ]
+        },
+        "count": 2,
+        "headertag": 1116,
+        "lenvalue": null,
+        "numvalues": 2,
+        "ofsbody": 536,
+        "recordtype": 4,
+        "signaturetag": null,
+        "tagraw": 1116
+      },
+      {
+        "body": {
+          "values": [
+            "README",
+            "hello.txt"
+          ]
+        },
+        "count": 2,
+        "headertag": 1117,
+        "lenvalue": null,
+        "numvalues": 2,
+        "ofsbody": 544,
+        "recordtype": 8,
+        "signaturetag": null,
+        "tagraw": 1117
+      },
+      {
+        "body": {
+          "values": [
+            "/usr/share/doe/"
+          ]
+        },
+        "count": 1,
+        "headertag": 1118,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 561,
+        "recordtype": 8,
+        "signaturetag": null,
+        "tagraw": 1118
+      },
+      {
+        "body": {
+          "values": [
+            "-O2 -g"
+          ]
+        },
+        "count": 1,
+        "headertag": 1122,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 577,
+        "recordtype": 6,
+        "signaturetag": null,
+        "tagraw": 1122
+      },
+      {
+        "body": {
+          "values": [
+            "cpio"
+          ]
+        },
+        "count": 1,
+        "headertag": 1124,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 584,
+        "recordtype": 6,
+        "signaturetag": null,
+        "tagraw": 1124
+      },
+      {
+        "body": {
+          "values": [
+            "gzip"
+          ]
+        },
+        "count": 1,
+        "headertag": 1125,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 589,
+        "recordtype": 6,
+        "signaturetag": null,
+        "tagraw": 1125
+      },
+      {
+        "body": {
+          "values": [
+            "9"
+          ]
+        },
+        "count": 1,
+        "headertag": 1126,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 594,
+        "recordtype": 6,
+        "signaturetag": null,
+        "tagraw": 1126
+      },
+      {
+        "body": {
+          "values": [
+            "noarch-vendor-linux"
+          ]
+        },
+        "count": 1,
+        "headertag": 1132,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 596,
+        "recordtype": 6,
+        "signaturetag": null,
+        "tagraw": 1132
+      },
+      {
+        "body": {
+          "values": [
+            0,
+            0
+          ]
+        },
+        "count": 2,
+        "headertag": 1140,
+        "lenvalue": null,
+        "numvalues": 2,
+        "ofsbody": 616,
+        "recordtype": 4,
+        "signaturetag": null,
+        "tagraw": 1140
+      },
+      {
+        "body": {
+          "values": [
+            0,
+            0
+          ]
+        },
+        "count": 2,
+        "headertag": 1141,
+        "lenvalue": null,
+        "numvalues": 2,
+        "ofsbody": 624,
+        "recordtype": 4,
+        "signaturetag": null,
+        "tagraw": 1141
+      },
+      {
+        "body": {
+          "values": [
+            "ASCII text"
+          ]
+        },
+        "count": 1,
+        "headertag": 1142,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 632,
+        "recordtype": 8,
+        "signaturetag": null,
+        "tagraw": 1142
+      },
+      {
+        "body": {
+          "values": [
+            8
+          ]
+        },
+        "count": 1,
+        "headertag": 5011,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 644,
+        "recordtype": 4,
+        "signaturetag": null,
+        "tagraw": 5011
+      },
+      {
+        "body": {
+          "values": [
+            "utf-8"
+          ]
+        },
+        "count": 1,
+        "headertag": 5062,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 648,
+        "recordtype": 6,
+        "signaturetag": null,
+        "tagraw": 5062
+      },
+      {
+        "body": {
+          "values": [
+            "8094233f944739d0bcc35f7d7dc0bf1af7a23d7e4c76465c4df206e9713466b9"
+          ]
+        },
+        "count": 1,
+        "headertag": 5092,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 654,
+        "recordtype": 8,
+        "signaturetag": null,
+        "tagraw": 5092
+      },
+      {
+        "body": {
+          "values": [
+            8
+          ]
+        },
+        "count": 1,
+        "headertag": 5093,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 720,
+        "recordtype": 4,
+        "signaturetag": null,
+        "tagraw": 5093
+      },
+      {
+        "body": {
+          "values": [
+            "78dee3786a7aff6a735680b04accec81c18f6bd5c9a2574e5e0deb09e0b422d9"
+          ]
+        },
+        "count": 1,
+        "headertag": 5097,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 724,
+        "recordtype": 8,
+        "signaturetag": null,
+        "tagraw": 5097
+      }
+    ],
+    "isheader": true,
+    "storagesection": {}
+  },
+  "headerpayloadsizetag": null,
+  "headertagssteps": [
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    },
+    {
+      "payloadsizetagidx": -1
+    }
+  ],
+  "lead": {
+    "architecture": 255,
+    "magic": "edabeedb",
+    "os": 1,
+    "packagename": "doe-sample-1.0-1",
+    "reserved": "00000000000000000000000000000000",
+    "signaturetype": 5,
+    "type": 0,
+    "version": {
+      "major": 3,
+      "minor": 0
+    }
+  },
+  "lenheader": 1637,
+  "lenpayload": 155,
+  "ofsheader": 4504,
+  "ofspayload": 6141,
+  "payload": "1f8b0800000000000203333037303730348000306d61986862801d189a999a1aa719c2b9c60644014373184b4fbfb4b848bf3823b128553f253f553fc8d5d1c5d7950108803c85e2c4dc829c548582c4e4ecc4f4542e060364b719d1c86d89b8dc96919a9393af575251c2e0016229a415e5e72a24e6290405f8eaa1b98da02506e48124182324c8d1d3c735485151111456009c898b82b4010000",
+  "signature": {
+    "headerrecord": {
+      "lenstoragesection": 4276,
+      "magic": "8eade801",
+      "numindexrecords": 7,
+      "reserved": "00000000"
+    },
+    "indexrecords": [
+      {
+        "body": {
+          "values": [
+            "0000003e00000007ffffff9000000010"
+          ]
+        },
+        "count": 16,
+        "headertag": null,
+        "lenvalue": 16,
+        "numvalues": null,
+        "ofsbody": 4260,
+        "recordtype": 7,
+        "signaturetag": 62,
+        "tagraw": 62
+      },
+      {
+        "body": {
+          "values": [
+            "7ca202720d7cb37d08b4f79bde62320e7b6ef13d"
+          ]
+        },
+        "count": 1,
+        "headertag": null,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 0,
+        "recordtype": 6,
+        "signaturetag": 269,
+        "tagraw": 269
+      },
+      {
+        "body": {
+          "values": [
+            "f1989905bf17959062417d8dca4250f1fdbb2d5ad9470c8fa2691e32b0deb171"
+          ]
+        },
+        "count": 1,
+        "headertag": null,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 41,
+        "recordtype": 6,
+        "signaturetag": 273,
+        "tagraw": 273
+      },
+      {
+        "body": {
+          "values": [
+            1792
+          ]
+        },
+        "count": 1,
+        "headertag": null,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 108,
+        "recordtype": 4,
+        "signaturetag": 1000,
+        "tagraw": 1000
+      },
+      {
+        "body": {
+          "values": [
+            "59d9094a17eb2aedf24d3168291a89ad"
+          ]
+        },
+        "count": 16,
+        "headertag": null,
+        "lenvalue": 16,
+        "numvalues": null,
+        "ofsbody": 112,
+        "recordtype": 7,
+        "signaturetag": 1004,
+        "tagraw": 1004
+      },
+      {
+        "body": {
+          "values": [
+            436
+          ]
+        },
+        "count": 1,
+        "headertag": null,
+        "lenvalue": null,
+        "numvalues": 1,
+        "ofsbody": 128,
+        "recordtype": 4,
+        "signaturetag": 1007,
+        "tagraw": 1007
+      },
+      {
+        "body": {
+          "values": [
+            "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          ]
+        },
+        "count": 4128,
+        "headertag": null,
+        "lenvalue": 4128,
+        "numvalues": null,
+        "ofsbody": 132,
+        "recordtype": 7,
+        "signaturetag": 1008,
+        "tagraw": 1008
+      }
+    ],
+    "isheader": false,
+    "storagesection": {}
+  },
+  "signaturelongsizetag": null,
+  "signaturepadding": "00000000",
+  "signaturesizetag": {
+    "body": {
+      "values": [
+        1792
+      ]
+    },
+    "count": 1,
+    "headertag": null,
+    "lenvalue": null,
+    "numvalues": 1,
+    "ofsbody": 108,
+    "recordtype": 4,
+    "signaturetag": 1000,
+    "tagraw": 1000
+  },
+  "signaturetagssteps": [
+    {
+      "longsizetagidx": -1,
+      "sizetagidx": -1
+    },
+    {
+      "longsizetagidx": -1,
+      "sizetagidx": -1
+    },
+    {
+      "longsizetagidx": -1,
+      "sizetagidx": -1
+    },
+    {
+      "longsizetagidx": -1,
+      "sizetagidx": 3
+    },
+    {
+      "longsizetagidx": -1,
+      "sizetagidx": 3
+    },
+    {
+      "longsizetagidx": -1,
+      "sizetagidx": 3
+    },
+    {
+      "longsizetagidx": -1,
+      "sizetagidx": 3
+    }
+  ]
+}
