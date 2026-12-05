@@ -65,14 +65,13 @@ export class LogView {
   private readonly log = new ActivityLog();
   private readonly statusTab: HTMLButtonElement;
   private readonly logTab: HTMLButtonElement;
-  private readonly statusPanel: HTMLElement;
   private readonly logPanel: HTMLElement;
   private readonly list: HTMLElement;
   /** How many entries came since the Log tab was last shown. */
   private unseen = 0;
 
   constructor(
-    root: HTMLElement,
+    private readonly root: HTMLElement,
     private readonly onPick: (position: NonNullable<Diagnostic['position']>) => void,
   ) {
     const find = <T extends HTMLElement>(selector: string): T => {
@@ -82,7 +81,6 @@ export class LogView {
     };
     this.statusTab = find('#tab-status');
     this.logTab = find('#tab-log');
-    this.statusPanel = find('#status-panel');
     this.logPanel = find('#log-panel');
     this.list = find('#log');
     this.statusTab.addEventListener('click', () => this.select('status'));
@@ -117,7 +115,7 @@ export class LogView {
 
   select(tab: 'status' | 'log'): void {
     const logShown = tab === 'log';
-    this.statusPanel.hidden = logShown;
+    this.root.dataset.tab = tab;
     this.logPanel.hidden = !logShown;
     this.statusTab.setAttribute('aria-selected', String(!logShown));
     this.logTab.setAttribute('aria-selected', String(logShown));

@@ -29,11 +29,11 @@ test('the Status pane has a Status tab and a Log tab, and Status is shown at fir
   await ready(page);
   await expect(page.getByRole('tab', { name: 'Status' })).toHaveAttribute('aria-selected', 'true');
   await expect(page.getByRole('tab', { name: 'Log' })).toHaveAttribute('aria-selected', 'false');
-  await expect(page.locator('#status-panel')).toBeVisible();
+  await expect(page.locator('#status')).toBeVisible();
   await expect(page.locator('#log-panel')).toBeHidden();
   await page.getByRole('tab', { name: 'Log' }).click();
   await expect(page.locator('#log-panel')).toBeVisible();
-  await expect(page.locator('#status-panel')).toBeHidden();
+  await expect(page.locator('#status')).toBeHidden();
 });
 
 test('typing a schema with a mistake is not logged', async ({ page }) => {
