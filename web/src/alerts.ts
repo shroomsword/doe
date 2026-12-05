@@ -1,7 +1,7 @@
 // The pop-up for an error or a warning: a modal dialog that has to be dismissed. It opens when an *action* of the person
 // goes wrong (a file is opened, a schema is loaded, a type is chosen...), not while a schema is being typed, whose problems
-// are underlined in the editor and listed in the Status pane. What it shows is also in the Status pane, as the layout says:
-// the pop-up never opens that pane, and dismissing it does not either (a button of its own can).
+// are underlined in the editor and listed in the Status pane. What it shows is also in the Log tab of the Status pane (even
+// when the pop-up is off): the pop-up never opens that pane, and dismissing it does not either (a button of its own can).
 
 import type { Diagnostic } from './doe.js';
 
@@ -13,6 +13,10 @@ export interface AlertHost {
   statusShown(): boolean;
   /** Show the Status pane (the button of the pop-up). */
   showStatus(): void;
+  /** The problems that are new: the page logs them, whether the pop-up is on or not. */
+  logged(items: Diagnostic[]): void;
+  /** The setting was changed in the pop-up. */
+  settingChanged(): void;
 }
 
 /** The text that says which problem it is: the same for the same problem, so that it is not shown twice. */
@@ -36,12 +40,15 @@ function make<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, clas
 export class Alerts {
   /** The problems that were popped up and have not gone since, so that the same one does not ask twice. */
   private readonly seen = new Set<string>();
+  /** The problems that were logged and have not gone since (the log has its own, since it is cleared when a file is opened). */
+  private readonly logSeen = new Set<string>();
   /** The problems that the dialog that is open lists. */
   private shown: Diagnostic[] = [];
   private readonly list: HTMLElement;
   private readonly title: HTMLElement;
   private readonly note: HTMLElement;
   private readonly showButton: HTMLButtonElement;
+  private readonly setting: HTMLInputElement;
 
   constructor(
     private readonly dialog: HTMLDialogElement,
@@ -56,6 +63,11 @@ export class Alerts {
     this.title = find('#alert-title');
     this.note = find('#alert-note');
     this.showButton = find('#alert-show');
+    this.setting = find('#alert-on');
+    this.setting.addEventListener('change', () => {
+      this.enabled = this.setting.checked;
+      this.host.settingChanged();
+    });
     find('#alert-ok').addEventListener('click', () => this.dialog.close());
     find('#alert-close').addEventListener('click', () => this.dialog.close());
     this.showButton.addEventListener('click', () => {
@@ -82,6 +94,7 @@ export class Alerts {
     } catch {
       // no storage: the choice is not kept
     }
+    this.setting.checked = on;
   }
 
   get isOpen(): boolean {
@@ -95,10 +108,20 @@ export class Alerts {
   settle(items: readonly Diagnostic[]): void {
     const now = new Set(items.map(alertKey));
     for (const key of this.seen) if (!now.has(key)) this.seen.delete(key);
+    for (const key of this.logSeen) if (!now.has(key)) this.logSeen.delete(key);
+  }
+
+  /** The log was cleared: the problems that are still there are logged again by the next action. */
+  forgetLogged(): void {
+    this.logSeen.clear();
   }
 
   /** Pop up the problems of `items` that were not popped up before; one that is shown is not shown again. */
   report(items: readonly Diagnostic[]): void {
+    // the log has them whether the pop-up is on or not
+    const news = alertable(items).filter((item) => !this.logSeen.has(alertKey(item)));
+    for (const item of news) this.logSeen.add(alertKey(item));
+    if (news.length > 0) this.host.logged(news);
     const fresh = alertable(items).filter((item) => !this.seen.has(alertKey(item)));
     if (fresh.length === 0) return;
     for (const item of fresh) this.seen.add(alertKey(item));
@@ -124,8 +147,7 @@ export class Alerts {
     );
     const hidden = !this.host.statusShown();
     this.showButton.hidden = !hidden;
-    this.note.textContent = hidden
-      ? 'The Status pane is hidden: it lists these when it is shown. This pop-up can be turned off in the Panes dialog.'
-      : 'These are in the Status pane too. This pop-up can be turned off in the Panes dialog.';
+    this.note.textContent = hidden ? 'The Status pane is hidden: it lists these when it is shown.' : '';
+    this.setting.checked = this.enabled;
   }
 }

@@ -17,6 +17,7 @@ import { Alerts } from './alerts.js';
 import { BrowserLibrary, type ImportPlan, type LibraryFile, applyImport, fileNameOf, planImport, schemaId, validName } from './library.js';
 import { ZIP_LIMITS, makeZip, readZip } from './zip.js';
 import { type Path, byteRange, checkSize, describeRange, findByte, findNode, nodeAt, pathName, pathOfProblem } from './model.js';
+import { LogView } from './messages.js';
 import { ProblemsView } from './problems.js';
 import { type Origin, SchemaList, editable, isKnownType, listing, parsedAs } from './schemas.js';
 import { type Work, codeOfHash, decodeWork, recall, remember } from './share.js';
@@ -129,6 +130,10 @@ export class App {
   private readonly archive: FilesView;
   private readonly hex: HexView;
   private readonly problems: ProblemsView;
+  /** The Log tab of the Status pane. */
+  private readonly logView: LogView;
+  /** What the problems that come next are the result of, for the log: set by an action that has a name, then back to `Action`. */
+  private actionName = 'Action';
   private readonly themes: Themes;
   private readonly radixes: Radixes;
   private readonly schemas: SchemaList;
@@ -186,7 +191,17 @@ export class App {
       exportShown: (entries, as) => void this.exportLibrary(entries.flatMap((entry) => this.libraryFile(entry.path)), as),
       importTypes: () => this.openImport(),
     });
-    this.alerts = new Alerts(element<HTMLDialogElement>('alert-dialog'), { statusShown: () => this.isShown('status'), showStatus: () => this.setVisible('status', true) });
+    this.alerts = new Alerts(element<HTMLDialogElement>('alert-dialog'), {
+      statusShown: () => this.isShown('status'),
+      showStatus: () => this.setVisible('status', true),
+      logged: (items) => {
+        this.logView.addProblems(items, this.actionName);
+        this.actionName = 'Action';
+      },
+      settingChanged: () => {
+        element<HTMLInputElement>('alerts-on').checked = this.alerts.enabled;
+      },
+    });
     this.help = new Help(element<HTMLDialogElement>('help-dialog'), element('help-body'), element('help'), element('help-close'));
     this.themes = new Themes((theme) => {
       this.editor.setTheme(theme);
@@ -213,6 +228,7 @@ export class App {
       download: (name, text) => this.downloadText(name, text),
       say: (text) => {
         element('status').textContent = text;
+        this.logView.add('info', text, 'Files');
       },
     });
     this.showRadix();
@@ -236,6 +252,7 @@ export class App {
       showBytes: (range) => this.hex.setSelection(range ? { first: range.first, end: range.end, startBit: range.first * 8, endBit: range.end * 8 } : null),
     });
     this.problems = new ProblemsView(element('problems'), (item) => this.pickProblem(item));
+    this.logView = new LogView(element('pane-status'), (position) => this.pickProblem({ severity: 'error', kind: 'log', message: '', position }));
     this.wire();
     this.keys();
     this.showThemes();
@@ -283,6 +300,7 @@ export class App {
   private themeSaid(text: string): void {
     element('status').textContent = text;
     element('theme-note').textContent = text;
+    this.logView.add('info', text, 'Theme');
   }
 
   /** Load the module, and bring back the saved work or the work of a link; a first visit has nothing in the editor. */
@@ -450,9 +468,15 @@ export class App {
       return;
     }
     this.detectIfItFails = false;
+    this.actionName = 'Detect';
     const run = { cancelled: false };
     this.detection = run;
     const status = element('status');
+    // the result of a detection is in the status line and in the log (not "looking for the schema…")
+    const done = (text: string, severity: 'info' | 'error' = 'info'): void => {
+      status.textContent = text;
+      this.logView.add(severity, text, 'Detect');
+    };
     status.textContent = 'looking for the schema…';
     const cancel = element('cancel');
     cancel.hidden = false;
@@ -462,10 +486,10 @@ export class App {
         const lines = found.attempts.map((a) => ({ text: `${a.name} (${a.why}): ${a.fits ? 'parsed' : a.outcome}`, fit: a.fits }));
         if (found.chosen) {
           await this.openType(this.local, found.chosen.path);
-          status.textContent = `detected ${found.chosen.name} (${found.attempts.length} tried)`;
+          done(`detected ${found.chosen.name} (${found.attempts.length} tried)`);
           this.showDetectReport(`${found.chosen.name} parses the file`, lines, false);
         } else {
-          status.textContent = 'no schema of this machine parses the file';
+          done('no schema of this machine parses the file');
           lines.push({ text: `${found.known} types known, ${found.excluded} left out because the file does not start with their signature`, fit: false });
           this.showDetectReport('no schema fits', lines, !all);
         }
@@ -473,7 +497,7 @@ export class App {
       }
       await this.browserFormatsReady;
       if (!this.gallery && this.browserFormats.length === 0) {
-        status.textContent = 'there is no gallery to look in';
+        done('there is no gallery to look in');
         return;
       }
       const found = await detectGallery(this.galleryDeps(run), this.inputName, all);
@@ -488,19 +512,19 @@ export class App {
         this.refreshNow();
         const hides = isBrowserPath(format.path) ? this.builtInWith(format.id) : [];
         const hiding = hides.length > 0 ? ` (${format.path} hides ${hides.join(', ')})` : '';
-        status.textContent = `detected ${format.id} (${found.attempts.length} tried)${hiding}`;
+        done(`detected ${format.id} (${found.attempts.length} tried)${hiding}`);
         this.showDetectReport(`${format.id} parses the file${hiding}`, lines, false);
         // a file that holds another file (a .tar.gz) is shown as that file
         await this.followPayload(work, format.id, run);
       } else if (run.cancelled) {
-        status.textContent = 'detection cancelled';
+        done('detection cancelled');
       } else {
-        status.textContent = 'no gallery format parses the file';
+        done('no gallery format parses the file');
         lines.push({ text: `${found.known} formats known, ${found.excluded} left out because the file does not start with their signature`, fit: false });
         this.showDetectReport('no format fits', lines, !all);
       }
     } catch (error) {
-      status.textContent = `detection stopped: ${error instanceof Error ? error.message : String(error)}`;
+      done(`detection stopped: ${error instanceof Error ? error.message : String(error)}`, 'error');
     } finally {
       cancel.hidden = this.detection !== run;
       if (this.detection === run) this.detection = null;
@@ -693,9 +717,10 @@ export class App {
   }
 
   /** Say something in the status line and to screen readers. */
-  private say(text: string): void {
+  private say(text: string, action = 'Action'): void {
     element('status').textContent = text;
     element('layout-live').textContent = text;
+    this.logView.add('info', text, action);
   }
 
   /** Where the person is: the byte the selected field starts at, and the field. */
@@ -794,6 +819,7 @@ export class App {
     element<HTMLDialogElement>('copy-dialog').close();
     element('status').textContent = message;
     element('layout-live').textContent = message;
+    this.logView.add('info', message, 'Copy');
   }
 
   /** The clipboard is not allowed: show the text in the dialog, selected, so that it can be copied by hand. */
@@ -922,6 +948,7 @@ export class App {
     }
     element<HTMLDialogElement>('save-dialog').close();
     element('status').textContent = `saved ${this.saveHandle?.name ?? name}`;
+    this.logView.add('info', `saved ${this.saveHandle?.name ?? name}`, 'Save');
   }
 
   /** The page is served by `doe --ide`: offer its types and the file named on the command line. */
@@ -2655,7 +2682,7 @@ export class App {
       ]);
     }
     const count = imports.length > 0 ? ` with ${imports.length} import${imports.length === 1 ? '' : 's'}` : '';
-    this.say(`Saved ${path}${count} to the browser library${library.persistent ? '' : ' (kept until the page is closed: this browser is not storing it)'}`);
+    this.say(`Saved ${path}${count} to the browser library${library.persistent ? '' : ' (kept until the page is closed: this browser is not storing it)'}`, 'Library');
     this.persist();
   }
 
@@ -2695,7 +2722,12 @@ export class App {
     }
     this.notice = null;
     this.selection = null;
+    // a new file starts a new log
+    this.logView.clear();
+    this.alerts.forgetLogged();
+    this.actionName = 'Open';
     this.setInput(new Uint8Array(await file.arrayBuffer()), file.name);
+    this.logView.add('info', `opened ${file.name}, ${file.size} bytes`, 'Open');
     if (this.autoDetect() && this.noSchema()) {
       // nothing is in the editor: no use trying it
       void this.detect(false);
@@ -3083,6 +3115,7 @@ export class App {
     // typing made is in the editor and the list only. A problem that has gone can come back as news.
     this.alerts.settle(problems);
     if (byAction) this.alerts.report(problems);
+    this.actionName = 'Action';
     this.trace = response.trace;
     this.value = response.value;
     element<HTMLButtonElement>('copy-as-button').disabled = !response.trace;
