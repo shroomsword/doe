@@ -16,7 +16,7 @@
       "blocksize": 41,
       "blocktype": 116,
       "body": {
-        "attr": 32,
+        "attr": 33204,
         "filecrc32": 4267636355,
         "filename": "68656c6c6f2e747874",
         "filetime": {
@@ -39,15 +39,15 @@
             "seconddiv2": 7
           }
         },
-        "hostos": 2,
+        "hostos": 3,
         "lowunpsize": 12,
         "method": 48,
         "namesize": 9,
-        "rarversion": 29
+        "rarversion": 20
       },
       "bodysize": 30,
-      "crc16": 22552,
-      "flags": 32768,
+      "crc16": 20509,
+      "flags": 32800,
       "hasadd": true,
       "headersize": 11
     },
@@ -57,7 +57,7 @@
       "blocksize": 40,
       "blocktype": 116,
       "body": {
-        "attr": 32,
+        "attr": 33204,
         "filecrc32": 269405836,
         "filename": "646174612e62696e",
         "filetime": {
@@ -80,15 +80,15 @@
             "seconddiv2": 7
           }
         },
-        "hostos": 2,
+        "hostos": 3,
         "lowunpsize": 64,
         "method": 48,
         "namesize": 8,
-        "rarversion": 29
+        "rarversion": 20
       },
       "bodysize": 29,
-      "crc16": 43485,
-      "flags": 32768,
+      "crc16": 56651,
+      "flags": 32800,
       "hasadd": true,
       "headersize": 11
     },
