@@ -317,6 +317,25 @@ def make_lzh():
         put("archive/lzh", "lha_two_files", (folder / "x.lzh").read_bytes())
 
 
+def make_rar():
+    # RAR 4 (the only version that the gallery's definition reads) is written by RAR 6.x with -ma4; RAR 7 writes RAR 5 only.
+    # The program is `rar` on the PATH, or the one that the environment variable RAR names.
+    rar = os.environ.get("RAR", "rar")
+    if shutil.which(rar) is None:
+        raise Missing(rar)
+    if b"RAR 7" in subprocess.run([rar], capture_output=True).stdout:
+        raise Missing("a RAR older than 7 (RAR 7 cannot write RAR 4): set RAR to its path")
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        (folder / "hello.txt").write_text("Hello, RAR.\n")
+        (folder / "data.bin").write_bytes(bytes(range(64)))
+        for name in ("hello.txt", "data.bin"):
+            os.utime(folder / name, (1_715_953_515, 1_715_953_515))  # the time goes in the archive: the same one every time
+        # stored (-m0), no paths (-ep), no extended times (-ts-: the definition does not read them)
+        run([rar, "a", "-ma4", "-m0", "-ep", "-ts-", "-idq", "x.rar", "hello.txt", "data.bin"], cwd=tmp, env={**os.environ, "TZ": "UTC"})
+        put("archive/rar", "rar_two_files", (folder / "x.rar").read_bytes())
+
+
 def make_luks():
     need("cryptsetup")
     with tempfile.TemporaryDirectory() as tmp:
@@ -798,7 +817,7 @@ def make_tls():
 
 ALL = [
     make_gettext, make_dtb, make_uimage, make_cc65, make_tap, make_xar, make_zchunk, make_zisofs, make_android,
-    make_partition_tables, make_lzh, make_gpg, make_msi, make_windres, make_php,
+    make_partition_tables, make_lzh, make_rar, make_gpg, make_msi, make_windres, make_php,
     make_dbf_shapefile, make_ffmpeg, make_websocket, make_tls, make_mar, make_efi, make_cpio, make_lzma_alone, make_lzip, make_zlib_stream, make_snappy, make_compress_z, make_lzop, make_brotli, make_decoders, make_woff2, make_xz, make_zstd, make_lz4, make_gzip, make_bzip2,
 ]
 

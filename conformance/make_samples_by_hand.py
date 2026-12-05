@@ -2281,22 +2281,6 @@ def more():
     volume = boot + fat + fat + root.ljust(512, b"\0") + text + docs.ljust(512, b"\0")
     put("filesystem/vfat", "fat12_floppy", volume.ljust(80 * 512, b"\0"))
 
-    # RAR 4: the marker, the archive header, two stored files (header and data) and the end of the archive
-    def rar_block(kind, flags, body, packed=None):
-        size = 7 + len(body) + (4 if packed is not None else 0)
-        rest = struct.pack("<BHH", kind, flags, size) + (struct.pack("<I", len(packed)) if packed is not None else b"") + body
-        return struct.pack("<H", zlib.crc32(rest) & 0xFFFF) + rest + (packed or b"")
-
-    def rar_file(name, data):
-        date = ((2024 - 1980) << 9) | (5 << 5) | 17
-        clock = (13 << 11) | (45 << 5) | 7
-        body = struct.pack("<IBI", len(data), 2, zlib.crc32(data)) + struct.pack("<HH", clock, date)
-        body += struct.pack("<BBHI", 29, 0x30, len(name), 0x20) + name.encode()
-        return rar_block(0x74, 0x8000, body, data)
-
-    rar = b"Rar!\x1a\x07\x00" + rar_block(0x73, 0, bytes(6)) + rar_file("hello.txt", b"Hello, RAR.\n") + rar_file("data.bin", bytes(range(64)))
-    put("archive/rar", "stored", rar + rar_block(0x7B, 0x4000, b""))
-
     # Android super partition: 4 KiB before the geometry, the geometry twice, and the metadata of one slot twice
     import hashlib
 
