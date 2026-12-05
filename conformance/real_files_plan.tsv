@@ -1,5 +1,4 @@
 format	now	tool	how	where	effort	note
-archive/lzh	crafted	lha	lha a x.lzh files	apt: lha	easy
 archive/rar	crafted	rar	rar a x.rar files	apt: rar (non-free tool; the file it writes is ours)	easy
 archive/rpm	crafted	rpmbuild	rpmbuild -bb on a spec with a few files, no dependencies	apt: rpm	easy
 archive/phar_without_stub	crafted	php	php -d phar.readonly=0 with the Phar class, then the part after the stub	apt: php-cli	easy	a phar always has a stub: the definition reads what follows it

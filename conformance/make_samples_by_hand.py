@@ -2159,25 +2159,6 @@ def more():
     glb_body = struct.pack("<II", len(text), 0x4E4F534A) + text + struct.pack("<II", len(positions), 0x004E4942) + positions
     put("3d/gltf_binary", "triangle", b"glTF" + struct.pack("<II", 2, 12 + len(glb_body)) + glb_body)
 
-    # LHA archive, level 0, stored (-lh0-): a header with the name, the CRC-16 of the data, and the data; a zero byte ends it
-    def crc16(data):
-        value = 0
-        for byte in data:
-            value ^= byte
-            for _ in range(8):
-                value = (value >> 1) ^ (0xA001 if value & 1 else 0)
-        return value
-
-    def lha_entry(name, data):
-        date = ((2024 - 1980) << 9) | (5 << 5) | 17
-        clock = (13 << 11) | (45 << 5) | 15
-        body = b"-lh0-" + struct.pack("<II", len(data), len(data)) + struct.pack("<HH", clock, date) + bytes([0x20, 0])
-        body += bytes([len(name)]) + name.encode()
-        header = bytes([sum(body) & 0xFF]) + body
-        return bytes([len(header) + 1]) + header + struct.pack("<H", crc16(data)) + data
-
-    put("archive/lzh", "two_files", lha_entry("hello.txt", b"Hello, LHA.\n") + lha_entry("data.bin", bytes(range(40))) + b"\0")
-
     # xar: the header of 28 bytes and the table of contents (XML, compressed with zlib)
     toc = (
         '<?xml version="1.0" encoding="UTF-8"?>\n<xar><toc><checksum style="sha1"><offset>0</offset><size>20</size></checksum>'

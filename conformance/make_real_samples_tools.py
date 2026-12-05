@@ -305,6 +305,18 @@ def make_vfat():
         put("filesystem/vfat", "mkfs_fat12", image.read_bytes())
 
 
+def make_lzh():
+    need("lha")
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        (folder / "hello.txt").write_text("Hello, LHA.\n")
+        (folder / "data.bin").write_bytes(bytes(range(40)))
+        for name in ("hello.txt", "data.bin"):
+            os.utime(folder / name, (1_715_953_515, 1_715_953_515))  # the time goes in the archive: the same one every time
+        run(["lha", "a0", "x.lzh", "hello.txt", "data.bin"], cwd=tmp, env={**os.environ, "TZ": "UTC"})
+        put("archive/lzh", "lha_two_files", (folder / "x.lzh").read_bytes())
+
+
 def make_luks():
     need("cryptsetup")
     with tempfile.TemporaryDirectory() as tmp:
@@ -786,7 +798,7 @@ def make_tls():
 
 ALL = [
     make_gettext, make_dtb, make_uimage, make_cc65, make_tap, make_xar, make_zchunk, make_zisofs, make_android,
-    make_partition_tables, make_gpg, make_msi, make_windres, make_php,
+    make_partition_tables, make_lzh, make_gpg, make_msi, make_windres, make_php,
     make_dbf_shapefile, make_ffmpeg, make_websocket, make_tls, make_mar, make_efi, make_cpio, make_lzma_alone, make_lzip, make_zlib_stream, make_snappy, make_compress_z, make_lzop, make_brotli, make_decoders, make_woff2, make_xz, make_zstd, make_lz4, make_gzip, make_bzip2,
 ]
 
