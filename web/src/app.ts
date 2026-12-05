@@ -252,7 +252,7 @@ export class App {
       showBytes: (range) => this.hex.setSelection(range ? { first: range.first, end: range.end, startBit: range.first * 8, endBit: range.end * 8 } : null),
     });
     this.problems = new ProblemsView(element('problems'), (item) => this.pickProblem(item));
-    this.logView = new LogView(element('pane-status'), (position) => this.pickProblem({ severity: 'error', kind: 'log', message: '', position }));
+    this.logView = new LogView(element('pane-status'), (position) => this.pickProblem({ severity: 'error', kind: 'request', message: '', position }));
     this.wire();
     this.keys();
     this.showThemes();
