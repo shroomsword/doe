@@ -431,7 +431,8 @@ gallery!(
     gallery_macos_mac_os_resource_snd = "gallery/macos/mac_os_resource_snd",
     gallery_macos_resource_compression_dcmp_0 = "gallery/macos/resource_compression/dcmp_0",
     gallery_macos_resource_compression_dcmp_1 = "gallery/macos/resource_compression/dcmp_1",
-    gallery_macos_resource_compression_dcmp_variable_length_integer = "gallery/macos/resource_compression/dcmp_variable_length_integer",
+    gallery_macos_resource_compression_dcmp_variable_length_integer =
+        "gallery/macos/resource_compression/dcmp_variable_length_integer",
     gallery_macos_resource_fork = "gallery/macos/resource_fork",
     gallery_media_android_opengl_shaders_cache = "gallery/media/android_opengl_shaders_cache",
     gallery_media_au = "gallery/media/au",
@@ -447,7 +448,8 @@ gallery!(
     gallery_media_quicktime_mov = "gallery/media/quicktime_mov",
     gallery_media_standard_midi_file = "gallery/media/standard_midi_file",
     gallery_media_stl = "gallery/media/stl",
-    gallery_media_tracker_modules_fasttracker_xm_module = "gallery/media/tracker_modules/fasttracker_xm_module",
+    gallery_media_tracker_modules_fasttracker_xm_module =
+        "gallery/media/tracker_modules/fasttracker_xm_module",
     gallery_media_tracker_modules_s3m = "gallery/media/tracker_modules/s3m",
     gallery_media_vp8_duck_ivf = "gallery/media/vp8_duck_ivf",
     gallery_media_wav = "gallery/media/wav",
