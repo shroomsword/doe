@@ -24,6 +24,7 @@ licence: the contents are the words in this script.
 import gzip
 import hashlib
 import os
+import re
 import shutil
 import ssl
 import struct
@@ -735,6 +736,37 @@ def make_php():
     put("serialization/php_serialized_value", "php_object", run([exe, "-r", code]))
 
 
+PHAR_CODE = r"""
+$dir = $argv[1];
+@mkdir("$dir/src/lib", 0777, true);
+file_put_contents("$dir/src/index.php", "<?php echo 'doe';\n");
+file_put_contents("$dir/src/lib/util.php", "<?php function f() {}\n");
+foreach (["src/index.php", "src/lib/util.php", "src/lib", "src"] as $path) { chmod("$dir/$path", is_dir("$dir/$path") ? 0755 : 0644); touch("$dir/$path", 1700000000); }
+$phar = new Phar("$dir/x.phar");
+$phar->startBuffering();
+$phar->buildFromDirectory("$dir/src");
+$phar->setStub("<?php __HALT_COMPILER();");
+$phar->setAlias("doe.phar");
+$phar->setMetadata(new stdClass());
+$phar["lib/util.php"]->setMetadata(["foo" => 1]);
+$phar->setSignatureAlgorithm(Phar::SHA1);
+$phar->stopBuffering();
+"""
+
+
+def make_phar():
+    exe = shutil.which("php") or shutil.which("php8.4") or shutil.which("php8.3")
+    if not exe:
+        raise Missing("php")
+    with tempfile.TemporaryDirectory() as tmp:
+        run([exe, "-d", "phar.readonly=0", "-r", PHAR_CODE, "--", tmp])
+        data = (Path(tmp) / "x.phar").read_bytes()
+    # the definition reads what comes after the stub, which ends with __HALT_COMPILER(); and the ` ?>` and line end that PHP puts after it
+    halt = data.index(b"__HALT_COMPILER();") + len(b"__HALT_COMPILER();")
+    end = re.compile(rb" ?(\?>)?(\r?\n)?").match(data, halt).end()
+    put("archive/phar_without_stub", "php_two_files", data[end:])
+
+
 def make_dbf_shapefile():
     import dbf
     import shapefile
@@ -853,7 +885,7 @@ def make_tls():
 
 ALL = [
     make_gettext, make_dtb, make_uimage, make_cc65, make_tap, make_xar, make_zchunk, make_zisofs, make_android,
-    make_partition_tables, make_lzh, make_rar, make_rpm, make_gpg, make_msi, make_windres, make_php,
+    make_partition_tables, make_lzh, make_rar, make_rpm, make_gpg, make_msi, make_windres, make_php, make_phar,
     make_dbf_shapefile, make_ffmpeg, make_websocket, make_tls, make_mar, make_efi, make_cpio, make_lzma_alone, make_lzip, make_zlib_stream, make_snappy, make_compress_z, make_lzop, make_brotli, make_decoders, make_woff2, make_xz, make_zstd, make_lz4, make_gzip, make_bzip2,
 ]
 

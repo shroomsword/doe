@@ -7,7 +7,7 @@
     "alias": "646f652e70686172",
     "apiversion": {
       "major": 1,
-      "minor": 1,
+      "minor": 0,
       "release": 1,
       "unused": 0
     },
@@ -25,7 +25,7 @@
         "lendatauncompressed": 18,
         "lenfilename": 9,
         "lenmetadata": 0,
-        "timestamp": 1700000000
+        "timestamp": 0
       },
       {
         "crc32": 297726534,
@@ -82,7 +82,7 @@
           },
           "raw": "613a313a7b733a333a22666f6f223b693a313b7d"
         },
-        "timestamp": 1700000000
+        "timestamp": 0
       }
     ],
     "flags": {
@@ -121,7 +121,7 @@
     "numfiles": 2
   },
   "signature": {
-    "data": "1fbedc69a964f70884fa1015d9e5adc994def156",
+    "data": "8429cf1bff904c37c6b681c253e6e1b548d1f969",
     "magic": "47424d42",
     "type": 2
   }
