@@ -373,6 +373,15 @@ def make_rpm():
         put("archive/rpm", "rpmbuild_noarch", next((top / "RPMS" / "noarch").glob("*.rpm")).read_bytes())
 
 
+def make_iconv():
+    need("iconv")
+    # the same words as the files built by hand had: with iconv, the BOM is the one of the machine (little-endian on the machines
+    # that run this), so the big-endian file of common/utf16_with_bom stays built by hand
+    put("common/utf16_with_bom", "iconv_little_endian", run(["iconv", "-f", "UTF-8", "-t", "UTF-16"], input="Doe: caf\u00e9 \u20ac \U0001F600".encode()))
+    # one, two, three and four bytes per code point
+    put("common/utf8_string", "iconv_all_lengths", run(["iconv", "-f", "UTF-8", "-t", "UTF-8"], input="Aa\u00e9\u20ac\U0001F600 z".encode()))
+
+
 def make_luks():
     need("cryptsetup")
     with tempfile.TemporaryDirectory() as tmp:
@@ -885,7 +894,7 @@ def make_tls():
 
 ALL = [
     make_gettext, make_dtb, make_uimage, make_cc65, make_tap, make_xar, make_zchunk, make_zisofs, make_android,
-    make_partition_tables, make_lzh, make_rar, make_rpm, make_gpg, make_msi, make_windres, make_php, make_phar,
+    make_partition_tables, make_lzh, make_rar, make_rpm, make_iconv, make_gpg, make_msi, make_windres, make_php, make_phar,
     make_dbf_shapefile, make_ffmpeg, make_websocket, make_tls, make_mar, make_efi, make_cpio, make_lzma_alone, make_lzip, make_zlib_stream, make_snappy, make_compress_z, make_lzop, make_brotli, make_decoders, make_woff2, make_xz, make_zstd, make_lz4, make_gzip, make_bzip2,
 ]
 

@@ -6,8 +6,6 @@ archive/android_bootldr_qcom	crafted	vendor firmware	extract bootloader-*.img fr
 archive/respack	crafted	game data	no packer is known; take a file from the game that uses it (see doc-ref of the definition)	the game	hard
 cad/monomakh_sapr_chg	crafted	Monomakh-SAPR	save a file from the program (Windows, proprietary)	the program, or a user's file	hard	nothing else writes it
 common/bcd	none	none	no definition of the gallery uses it; a real value would come from a format that does	none	blocked	stays none until a format uses it
-common/utf16_with_bom	crafted	iconv	printf text | iconv -f UTF-8 -t UTF-16 (writes the BOM)	libc	easy
-common/utf8_string	crafted	iconv	printf text | iconv -f UTF-8 -t UTF-8	libc	easy
 database/tsm	crafted	influxd	run InfluxDB 1.x, write a few points, take a .tsm file of its data directory after a snapshot (influx_tsm or influxd inspect)	docker: influxdb:1.8	medium
 executable/android_nanoapp_header	crafted	CHRE SDK	build a nanoapp with the CHRE SDK and its nanoapp_postprocess step	AOSP CHRE	hard
 executable/dex	crafted	d8	javac Hello.java; d8 Hello.class --output out	Android SDK build-tools (or apt: d8)	easy

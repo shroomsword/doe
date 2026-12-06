@@ -23,8 +23,8 @@ common/bcd	none	-	-	-	made to be imported by other definitions; none of the gall
 common/bytes_with_io	part-of	-	-	-	imported by font/pcf_font, macos/compressed_resource, macos/resource_compression/dcmp_2, macos/resource_fork
 common/dos_datetime	part-of	-	-	-	imported by archive/lzh, archive/rar, archive/zip, filesystem/vfat
 common/riff	part-of	-	-	-	imported by media/wav
-common/utf16_with_bom	crafted	common/utf16_with_bom	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
-common/utf8_string	crafted	common/utf8_string	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
+common/utf16_with_bom	real	common/utf16_with_bom	iconv (glibc), run by make_real_samples_tools.py (the big-endian file is built by hand: iconv writes a BOM only in the order of the machine)	MIT (this repository)	
+common/utf8_string	real	common/utf8_string	iconv (glibc), run by make_real_samples_tools.py	MIT (this repository)	
 common/vlq_base128_be	part-of	-	-	-	imported by database/sqlite3, media/standard_midi_file
 common/vlq_base128_le	part-of	-	-	-	imported by executable/dex, serialization/google_protobuf
 database/dbf	real	database/dbf	dbf library for Python (run by make_real_samples_tools.py) (the other files come from the other scripts: make_gallery_samples.py, make_samples_by_hand.py, make_real_samples_libs.py)	MIT (this repository)	
