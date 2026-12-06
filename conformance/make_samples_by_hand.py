@@ -1927,23 +1927,6 @@ def more():
         cache += struct.pack("<II", len(key), len(value)) + aligned(key) + aligned(value)
     put("media/android_opengl_shaders_cache", "two_entries", b"EGL$" + struct.pack("<I", zlib.crc32(cache)) + cache)
 
-    # PHP archive without its stub: the manifest, the files, and a SHA-1 signature of all that comes before it
-    import hashlib
-
-    def phar_entry(name, content, mode=0o644, metadata=b""):
-        return (
-            struct.pack("<I", len(name)) + name
-            + struct.pack("<IIIII", len(content), 1700000000, len(content), zlib.crc32(content), mode)
-            + struct.pack("<I", len(metadata)) + metadata
-        )
-
-    files = [(b"index.php", b"<?php echo 'doe';\n", b""), (b"lib/util.php", b"<?php function f() {}\n", b'a:1:{s:3:"foo";i:1;}')]
-    alias, phar_metadata = b"doe.phar", b'O:8:"stdClass":0:{}'
-    manifest = struct.pack("<I", len(files)) + bytes([0x11, 0x10]) + struct.pack("<I", 0x10000)
-    manifest += struct.pack("<I", len(alias)) + alias + struct.pack("<I", len(phar_metadata)) + phar_metadata
-    manifest += b"".join(phar_entry(name, content, metadata=metadata) for name, content, metadata in files)
-    body = struct.pack("<I", len(manifest)) + manifest + b"".join(content for _, content, _ in files)
-    put("archive/phar_without_stub", "two_files", body + hashlib.sha1(body).digest() + struct.pack("<I", 2) + b"GBMB")
     # Allegro data file (not compressed): objects with properties (name, origin) and a type of four characters
     def allegro_object(kind, body, **properties):
         out = b""

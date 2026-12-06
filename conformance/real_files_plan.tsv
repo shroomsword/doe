@@ -1,5 +1,4 @@
 format	now	tool	how	where	effort	note
-archive/phar_without_stub	crafted	php	php -d phar.readonly=0 with the Phar class, then the part after the stub	apt: php-cli	easy	a phar always has a stub: the definition reads what follows it
 archive/android_dto	crafted	mkdtboimg	dtc to make the .dtbo files, then mkdtboimg.py create	AOSP libufdt (python script); apt: device-tree-compiler	medium
 archive/android_bootldr_asus	crafted	vendor firmware	extract bootloader.img from an ASUS Fugu (Nexus Player) factory image	factory image from the vendor	hard	no public packer; the file is fetched by hash and not committed
 archive/android_bootldr_huawei	crafted	vendor firmware	extract the packed bootloader from a Huawei firmware update	firmware update from the vendor	hard	no public packer; fetched by hash, not committed
