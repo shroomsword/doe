@@ -1,0 +1,466 @@
+{
+  "accessflags": 33,
+  "attributes": [
+    {
+      "attributelength": 2,
+      "info": {
+        "sourcefileasstr": "Hello.java",
+        "sourcefileindex": 30
+      },
+      "nameasstr": "SourceFile",
+      "nameindex": 29
+    }
+  ],
+  "attributescount": 1,
+  "constantpool": [
+    {
+      "cpinfo": {
+        "classasinfo": {
+          "nameasinfo": {
+            "strlen": 16,
+            "value": "java/lang/Object"
+          },
+          "nameasstr": "java/lang/Object",
+          "nameindex": 4
+        },
+        "classindex": 2,
+        "nameandtypeasinfo": {
+          "descriptorasinfo": {
+            "strlen": 3,
+            "value": "()V"
+          },
+          "descriptorasstr": "()V",
+          "descriptorindex": 6,
+          "nameasinfo": {
+            "strlen": 6,
+            "value": "<init>"
+          },
+          "nameasstr": "<init>",
+          "nameindex": 5
+        },
+        "nameandtypeindex": 3
+      },
+      "istwoentries": false,
+      "tag": 10
+    },
+    {
+      "cpinfo": {
+        "nameasinfo": {
+          "strlen": 16,
+          "value": "java/lang/Object"
+        },
+        "nameasstr": "java/lang/Object",
+        "nameindex": 4
+      },
+      "istwoentries": false,
+      "tag": 7
+    },
+    {
+      "cpinfo": {
+        "descriptorasinfo": {
+          "strlen": 3,
+          "value": "()V"
+        },
+        "descriptorasstr": "()V",
+        "descriptorindex": 6,
+        "nameasinfo": {
+          "strlen": 6,
+          "value": "<init>"
+        },
+        "nameasstr": "<init>",
+        "nameindex": 5
+      },
+      "istwoentries": false,
+      "tag": 12
+    },
+    {
+      "cpinfo": {
+        "strlen": 16,
+        "value": "java/lang/Object"
+      },
+      "istwoentries": false,
+      "tag": 1
+    },
+    {
+      "cpinfo": {
+        "strlen": 6,
+        "value": "<init>"
+      },
+      "istwoentries": false,
+      "tag": 1
+    },
+    {
+      "cpinfo": {
+        "strlen": 3,
+        "value": "()V"
+      },
+      "istwoentries": false,
+      "tag": 1
+    },
+    {
+      "cpinfo": {
+        "classasinfo": {
+          "nameasinfo": {
+            "strlen": 5,
+            "value": "Hello"
+          },
+          "nameasstr": "Hello",
+          "nameindex": 10
+        },
+        "classindex": 8,
+        "nameandtypeasinfo": {
+          "descriptorasinfo": {
+            "strlen": 1,
+            "value": "I"
+          },
+          "descriptorasstr": "I",
+          "descriptorindex": 12,
+          "nameasinfo": {
+            "strlen": 1,
+            "value": "x"
+          },
+          "nameasstr": "x",
+          "nameindex": 11
+        },
+        "nameandtypeindex": 9
+      },
+      "istwoentries": false,
+      "tag": 9
+    },
+    {
+      "cpinfo": {
+        "nameasinfo": {
+          "strlen": 5,
+          "value": "Hello"
+        },
+        "nameasstr": "Hello",
+        "nameindex": 10
+      },
+      "istwoentries": false,
+      "tag": 7
+    },
+    {
+      "cpinfo": {
+        "descriptorasinfo": {
+          "strlen": 1,
+          "value": "I"
+        },
+        "descriptorasstr": "I",
+        "descriptorindex": 12,
+        "nameasinfo": {
+          "strlen": 1,
+          "value": "x"
+        },
+        "nameasstr": "x",
+        "nameindex": 11
+      },
+      "istwoentries": false,
+      "tag": 12
+    },
+    {
+      "cpinfo": {
+        "strlen": 5,
+        "value": "Hello"
+      },
+      "istwoentries": false,
+      "tag": 1
+    },
+    {
+      "cpinfo": {
+        "strlen": 1,
+        "value": "x"
+      },
+      "istwoentries": false,
+      "tag": 1
+    },
+    {
+      "cpinfo": {
+        "strlen": 1,
+        "value": "I"
+      },
+      "istwoentries": false,
+      "tag": 1
+    },
+    {
+      "cpinfo": {
+        "strlen": 3,
+        "value": "BIG"
+      },
+      "istwoentries": false,
+      "tag": 1
+    },
+    {
+      "cpinfo": {
+        "strlen": 1,
+        "value": "J"
+      },
+      "istwoentries": false,
+      "tag": 1
+    },
+    {
+      "cpinfo": {
+        "strlen": 13,
+        "value": "ConstantValue"
+      },
+      "istwoentries": false,
+      "tag": 1
+    },
+    {
+      "cpinfo": {
+        "value": 5
+      },
+      "istwoentries": true,
+      "tag": 5
+    },
+    {
+      "istwoentries": false
+    },
+    {
+      "cpinfo": {
+        "strlen": 4,
+        "value": "HALF"
+      },
+      "istwoentries": false,
+      "tag": 1
+    },
+    {
+      "cpinfo": {
+        "strlen": 1,
+        "value": "F"
+      },
+      "istwoentries": false,
+      "tag": 1
+    },
+    {
+      "cpinfo": {
+        "value": 1.5
+      },
+      "istwoentries": false,
+      "tag": 4
+    },
+    {
+      "cpinfo": {
+        "strlen": 4,
+        "value": "WORD"
+      },
+      "istwoentries": false,
+      "tag": 1
+    },
+    {
+      "cpinfo": {
+        "strlen": 18,
+        "value": "Ljava/lang/String;"
+      },
+      "istwoentries": false,
+      "tag": 1
+    },
+    {
+      "cpinfo": {
+        "stringindex": 24
+      },
+      "istwoentries": false,
+      "tag": 8
+    },
+    {
+      "cpinfo": {
+        "strlen": 5,
+        "value": "hello"
+      },
+      "istwoentries": false,
+      "tag": 1
+    },
+    {
+      "cpinfo": {
+        "strlen": 4,
+        "value": "Code"
+      },
+      "istwoentries": false,
+      "tag": 1
+    },
+    {
+      "cpinfo": {
+        "strlen": 15,
+        "value": "LineNumberTable"
+      },
+      "istwoentries": false,
+      "tag": 1
+    },
+    {
+      "cpinfo": {
+        "strlen": 3,
+        "value": "get"
+      },
+      "istwoentries": false,
+      "tag": 1
+    },
+    {
+      "cpinfo": {
+        "strlen": 3,
+        "value": "()I"
+      },
+      "istwoentries": false,
+      "tag": 1
+    },
+    {
+      "cpinfo": {
+        "strlen": 10,
+        "value": "SourceFile"
+      },
+      "istwoentries": false,
+      "tag": 1
+    },
+    {
+      "cpinfo": {
+        "strlen": 10,
+        "value": "Hello.java"
+      },
+      "istwoentries": false,
+      "tag": 1
+    }
+  ],
+  "constantpoolcount": 31,
+  "fields": [
+    {
+      "accessflags": 0,
+      "attributes": [],
+      "attributescount": 0,
+      "descriptorindex": 12,
+      "nameasstr": "x",
+      "nameindex": 11
+    },
+    {
+      "accessflags": 24,
+      "attributes": [
+        {
+          "attributelength": 2,
+          "info": "0010",
+          "nameasstr": "ConstantValue",
+          "nameindex": 15
+        }
+      ],
+      "attributescount": 1,
+      "descriptorindex": 14,
+      "nameasstr": "BIG",
+      "nameindex": 13
+    },
+    {
+      "accessflags": 24,
+      "attributes": [
+        {
+          "attributelength": 2,
+          "info": "0014",
+          "nameasstr": "ConstantValue",
+          "nameindex": 15
+        }
+      ],
+      "attributescount": 1,
+      "descriptorindex": 19,
+      "nameasstr": "HALF",
+      "nameindex": 18
+    },
+    {
+      "accessflags": 24,
+      "attributes": [
+        {
+          "attributelength": 2,
+          "info": "0017",
+          "nameasstr": "ConstantValue",
+          "nameindex": 15
+        }
+      ],
+      "attributescount": 1,
+      "descriptorindex": 22,
+      "nameasstr": "WORD",
+      "nameindex": 21
+    }
+  ],
+  "fieldscount": 4,
+  "interfaces": [],
+  "interfacescount": 0,
+  "magic": "cafebabe",
+  "methods": [
+    {
+      "accessflags": 1,
+      "attributes": [
+        {
+          "attributelength": 29,
+          "info": {
+            "attributes": [
+              {
+                "attributelength": 6,
+                "info": {
+                  "linenumbertable": [
+                    {
+                      "linenumber": 1,
+                      "startpc": 0
+                    }
+                  ],
+                  "linenumbertablelength": 1
+                },
+                "nameasstr": "LineNumberTable",
+                "nameindex": 26
+              }
+            ],
+            "attributescount": 1,
+            "code": "2ab70001b1",
+            "codelength": 5,
+            "exceptiontable": [],
+            "exceptiontablelength": 0,
+            "maxlocals": 1,
+            "maxstack": 1
+          },
+          "nameasstr": "Code",
+          "nameindex": 25
+        }
+      ],
+      "attributescount": 1,
+      "descriptorindex": 6,
+      "nameasstr": "<init>",
+      "nameindex": 5
+    },
+    {
+      "accessflags": 1,
+      "attributes": [
+        {
+          "attributelength": 29,
+          "info": {
+            "attributes": [
+              {
+                "attributelength": 6,
+                "info": {
+                  "linenumbertable": [
+                    {
+                      "linenumber": 8,
+                      "startpc": 0
+                    }
+                  ],
+                  "linenumbertablelength": 1
+                },
+                "nameasstr": "LineNumberTable",
+                "nameindex": 26
+              }
+            ],
+            "attributescount": 1,
+            "code": "2ab40007ac",
+            "codelength": 5,
+            "exceptiontable": [],
+            "exceptiontablelength": 0,
+            "maxlocals": 1,
+            "maxstack": 1
+          },
+          "nameasstr": "Code",
+          "nameindex": 25
+        }
+      ],
+      "attributescount": 1,
+      "descriptorindex": 28,
+      "nameasstr": "get",
+      "nameindex": 27
+    }
+  ],
+  "methodscount": 2,
+  "superclass": 2,
+  "thisclass": 8,
+  "versionmajor": 52,
+  "versionminor": 0
+}
