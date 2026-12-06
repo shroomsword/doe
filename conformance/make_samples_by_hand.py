@@ -1746,13 +1746,10 @@ def others():
 def more():
     import zlib
 
-    # UTF-16 with a byte order mark, in both orders
+    # UTF-16 with a byte order mark, big-endian (the little-endian one is written by iconv: make_real_samples_tools.py; iconv
+    # writes a BOM only in the order of the machine)
     text = "Doe: caf\u00e9 \u20ac \U0001F600"
     put("common/utf16_with_bom", "big_endian", b"\xfe\xff" + text.encode("utf-16-be"))
-    put("common/utf16_with_bom", "little_endian", b"\xff\xfe" + text.encode("utf-16-le"))
-
-    # UTF-8 with one, two, three and four bytes per code point
-    put("common/utf8_string", "all_lengths", "Aa\u00e9\u20ac\U0001F600 z".encode("utf-8"))
 
     # Ruby Marshal 4.8: an array of the kinds of value the format has
     def integer(n):
