@@ -382,6 +382,28 @@ def make_iconv():
     put("common/utf8_string", "iconv_all_lengths", run(["iconv", "-f", "UTF-8", "-t", "UTF-8"], input="Aa\u00e9\u20ac\U0001F600 z".encode()))
 
 
+JAVA_SOURCE = """public class Hello {
+    int x;
+    static final long BIG = 5L;
+    static final float HALF = 1.5f;
+    static final String WORD = "hello";
+
+    public int get() {
+        return x;
+    }
+}
+"""
+
+
+def make_java_class():
+    need("javac")
+    with tempfile.TemporaryDirectory() as tmp:
+        (Path(tmp) / "Hello.java").write_text(JAVA_SOURCE)
+        # class file version 52 (Java 8): newer versions use constants and attributes that the gallery's definition does not have
+        run(["javac", "--release", "8", "-Xlint:-options", "Hello.java"], cwd=tmp)
+        put("executable/java_class", "javac_hello", (Path(tmp) / "Hello.class").read_bytes())
+
+
 def make_luks():
     need("cryptsetup")
     with tempfile.TemporaryDirectory() as tmp:
@@ -894,7 +916,7 @@ def make_tls():
 
 ALL = [
     make_gettext, make_dtb, make_uimage, make_cc65, make_tap, make_xar, make_zchunk, make_zisofs, make_android,
-    make_partition_tables, make_lzh, make_rar, make_rpm, make_iconv, make_gpg, make_msi, make_windres, make_php, make_phar,
+    make_partition_tables, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_gpg, make_msi, make_windres, make_php, make_phar,
     make_dbf_shapefile, make_ffmpeg, make_websocket, make_tls, make_mar, make_efi, make_cpio, make_lzma_alone, make_lzip, make_zlib_stream, make_snappy, make_compress_z, make_lzop, make_brotli, make_decoders, make_woff2, make_xz, make_zstd, make_lz4, make_gzip, make_bzip2,
 ]
 

@@ -10,7 +10,6 @@ database/tsm	crafted	influxd	run InfluxDB 1.x, write a few points, take a .tsm f
 executable/android_nanoapp_header	crafted	CHRE SDK	build a nanoapp with the CHRE SDK and its nanoapp_postprocess step	AOSP CHRE	hard
 executable/dex	crafted	d8	javac Hello.java; d8 Hello.class --output out	Android SDK build-tools (or apt: d8)	easy
 executable/dos_mz	crafted	nasm	nasm -f bin hello.asm -o hello.com is not MZ: use OpenWatcom wcl -bt=dos, or nasm -f obj and a linker (alink)	apt: nasm, alink (or OpenWatcom)	medium
-executable/java_class	crafted	javac	javac Hello.java	apt: default-jdk-headless	easy
 executable/mach_o_fat	crafted	clang and lipo	clang -arch x86_64 -arch arm64 hello.c (on a macOS runner), or lipo -create of two thin files	macOS CI runner	easy	extends the Mach-O sample that clang already makes
 executable/microsoft_pe	crafted	mingw-w64	x86_64-w64-mingw32-gcc hello.c -o hello.exe (and i686 for PE32)	apt: mingw-w64	easy
 executable/python_pyc_27	crafted	python2.7	python2.7 -m py_compile hello.py	docker: python:2.7	easy

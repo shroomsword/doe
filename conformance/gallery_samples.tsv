@@ -35,7 +35,7 @@ executable/android_nanoapp_header	crafted	executable/android_nanoapp_header	buil
 executable/dex	crafted	executable/dex	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
 executable/dos_mz	crafted	executable/dos_mz	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
 executable/elf	real	executable/elf	the C compiler (cc), run by make_gallery_samples.py	MIT (this repository)	
-executable/java_class	crafted	executable/java_class	built by make_gallery_samples.py	MIT (this repository)	
+executable/java_class	real	executable/java_class	javac 21 (--release 8), run by make_real_samples_tools.py	MIT (this repository)	class file version 52: newer ones use constants that the definition does not have
 executable/mach_o	real	executable/mach_o	clang for the macOS targets, run by make_gallery_samples.py	MIT (this repository)	
 executable/mach_o_fat	crafted	executable/mach_o_fat	built by make_samples_by_hand.py: the two Mach-O objects that clang wrote for the mach_o samples, in the fat container that lipo writes	MIT (this repository)	
 executable/microsoft_pe	crafted	executable/microsoft_pe	built by make_gallery_samples.py	MIT (this repository)	

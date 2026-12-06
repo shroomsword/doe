@@ -249,61 +249,6 @@ with tempfile.TemporaryDirectory() as work:
                         "-o", obj, source], check=True)
         write("executable/mach_o", f"object_{arch}", Path(obj).read_bytes())
 
-# ── java_class ───────────────────────────────────────────────────────────────
-
-def utf8(text):
-    data = text.encode()
-    return b"\x01" + struct.pack(">H", len(data)) + data
-
-
-def java_attribute(name_index, body):
-    return struct.pack(">HI", name_index, len(body)) + body
-
-
-# class Hello { int x; static final long BIG = 5L; public int get() { return x; } }
-pool = [
-    utf8("Hello"),                                    # 1
-    b"\x07" + struct.pack(">H", 1),                   # 2 Class Hello
-    utf8("java/lang/Object"),                         # 3
-    b"\x07" + struct.pack(">H", 3),                   # 4 Class Object
-    utf8("x"),                                        # 5
-    utf8("I"),                                        # 6
-    utf8("get"),                                      # 7
-    utf8("()I"),                                      # 8
-    utf8("Code"),                                     # 9
-    utf8("LineNumberTable"),                          # 10
-    utf8("BIG"),                                      # 11
-    utf8("J"),                                        # 12
-    b"\x05" + struct.pack(">q", 5),                   # 13 Long (takes two entries: 13, 14)
-    utf8("ConstantValue"),                            # 15
-    b"\x0c" + struct.pack(">HH", 5, 6),               # 16 NameAndType x:I
-    b"\x09" + struct.pack(">HH", 2, 16),              # 17 Fieldref Hello.x
-    utf8("SourceFile"),                               # 18
-    utf8("Hello.java"),                               # 19
-    utf8("hello"),                                    # 20
-    b"\x08" + struct.pack(">H", 20),                  # 21 String
-    b"\x04" + struct.pack(">f", 1.5),                 # 22 Float
-]
-code = bytes([0x2A, 0xB4, 0x00, 0x11, 0xAC])          # aload_0, getfield #17, ireturn
-code_attribute = java_attribute(9, b"".join([
-    struct.pack(">HHI", 1, 1, len(code)), code,
-    struct.pack(">H", 0),                              # no exception table
-    struct.pack(">H", 1),
-    java_attribute(10, struct.pack(">HHH", 1, 0, 3)),
-]))
-write("executable/java_class", "hello", b"".join([
-    b"\xca\xfe\xba\xbe", struct.pack(">HHH", 0, 52, len(pool) + 2),   # the long takes two entries
-    *pool,
-    struct.pack(">HHHH", 0x0021, 2, 4, 0),             # public super; this, super, no interfaces
-    struct.pack(">H", 2),
-    struct.pack(">HHHH", 0x0000, 5, 6, 0),
-    struct.pack(">HHHH", 0x0018, 11, 12, 1) + java_attribute(15, struct.pack(">H", 13)),
-    struct.pack(">H", 1),
-    struct.pack(">HHHH", 0x0001, 7, 8, 1) + code_attribute,
-    struct.pack(">H", 1),
-    java_attribute(18, struct.pack(">H", 19)),
-]))
-
 # ── microsoft_pe ─────────────────────────────────────────────────────────────
 
 def pe(plus):
