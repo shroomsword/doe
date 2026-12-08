@@ -32,7 +32,7 @@ database/gettext_mo	real	database/gettext_mo	msgfmt (gettext) (run by make_real_
 database/sqlite3	real	database/sqlite3	sqlite3 module of Python (SQLite)	MIT (this repository)	
 database/tsm	crafted	database/tsm	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
 executable/android_nanoapp_header	crafted	executable/android_nanoapp_header	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
-executable/dex	crafted	executable/dex	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
+executable/dex	real	executable/dex	D8 8.5 (r8.jar) on a class of javac, run by make_real_samples_tools.py	MIT (this repository)	DEX 035 (--min-api 21)
 executable/dos_mz	crafted	executable/dos_mz	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
 executable/elf	real	executable/elf	the C compiler (cc), run by make_gallery_samples.py	MIT (this repository)	
 executable/java_class	real	executable/java_class	javac 21 (--release 8), run by make_real_samples_tools.py	MIT (this repository)	class file version 52: newer ones use constants that the definition does not have

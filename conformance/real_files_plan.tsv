@@ -8,7 +8,6 @@ cad/monomakh_sapr_chg	crafted	Monomakh-SAPR	save a file from the program (Window
 common/bcd	none	none	no definition of the gallery uses it; a real value would come from a format that does	none	blocked	stays none until a format uses it
 database/tsm	crafted	influxd	run InfluxDB 1.x, write a few points, take a .tsm file of its data directory after a snapshot (influx_tsm or influxd inspect)	docker: influxdb:1.8	medium
 executable/android_nanoapp_header	crafted	CHRE SDK	build a nanoapp with the CHRE SDK and its nanoapp_postprocess step	AOSP CHRE	hard
-executable/dex	crafted	d8	javac Hello.java; d8 Hello.class --output out	Android SDK build-tools (or apt: d8)	easy
 executable/dos_mz	crafted	nasm	nasm -f bin hello.asm -o hello.com is not MZ: use OpenWatcom wcl -bt=dos, or nasm -f obj and a linker (alink)	apt: nasm, alink (or OpenWatcom)	medium
 executable/mach_o_fat	crafted	clang and lipo	clang -arch x86_64 -arch arm64 hello.c (on a macOS runner), or lipo -create of two thin files	macOS CI runner	easy	extends the Mach-O sample that clang already makes
 executable/microsoft_pe	crafted	mingw-w64	x86_64-w64-mingw32-gcc hello.c -o hello.exe (and i686 for PE32)	apt: mingw-w64	easy

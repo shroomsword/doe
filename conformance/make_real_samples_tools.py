@@ -404,6 +404,23 @@ def make_java_class():
         put("executable/java_class", "javac_hello", (Path(tmp) / "Hello.class").read_bytes())
 
 
+def make_dex():
+    # D8 from r8.jar (Google's Maven repository: com.android.tools:r8), named by the environment variable R8_JAR, run with the
+    # java of the JDK that compiles the class
+    need("javac")
+    need("java")
+    r8 = os.environ.get("R8_JAR")
+    if not r8 or not Path(r8).is_file():
+        raise Missing("r8.jar (set R8_JAR to its path)")
+    with tempfile.TemporaryDirectory() as tmp:
+        (Path(tmp) / "Hello.java").write_text(JAVA_SOURCE)
+        run(["javac", "--release", "8", "-Xlint:-options", "Hello.java"], cwd=tmp)
+        (Path(tmp) / "out").mkdir()
+        # min-api 21: DEX version 035, which the gallery's definition reads
+        run(["java", "-cp", r8, "com.android.tools.r8.D8", "--release", "--min-api", "21", "--output", "out", "Hello.class"], cwd=tmp)
+        put("executable/dex", "d8_hello", (Path(tmp) / "out" / "classes.dex").read_bytes())
+
+
 def make_luks():
     need("cryptsetup")
     with tempfile.TemporaryDirectory() as tmp:
@@ -916,7 +933,7 @@ def make_tls():
 
 ALL = [
     make_gettext, make_dtb, make_uimage, make_cc65, make_tap, make_xar, make_zchunk, make_zisofs, make_android,
-    make_partition_tables, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_gpg, make_msi, make_windres, make_php, make_phar,
+    make_partition_tables, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_dex, make_gpg, make_msi, make_windres, make_php, make_phar,
     make_dbf_shapefile, make_ffmpeg, make_websocket, make_tls, make_mar, make_efi, make_cpio, make_lzma_alone, make_lzip, make_zlib_stream, make_snappy, make_compress_z, make_lzop, make_brotli, make_decoders, make_woff2, make_xz, make_zstd, make_lz4, make_gzip, make_bzip2,
 ]
 
