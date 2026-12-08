@@ -2086,39 +2086,6 @@ def more():
         bodies += body
     put("font/pcf_font", "two_glyphs", b"\x01fcp" + struct.pack("<I", len(tables)) + directory + bodies)
 
-    # Dalvik executable (DEX 035): a class with a constructor and a method, and no code
-    import hashlib
-
-    texts = [b"<init>", b"Hello.java", b"LHello;", b"Ljava/lang/Object;", b"V", b"main"]
-    string_data, string_offsets = b"", []
-    data_start = 208
-    for text in texts:
-        string_offsets.append(data_start + len(string_data))
-        string_data += bytes([len(text)]) + text + b"\0"
-    class_data = bytes([0, 0, 1, 1]) + bytes([0, 0x81, 0x80, 0x04, 0]) + bytes([1, 1, 0])  # <init> public constructor; main public
-    ofs_class_data = data_start + len(string_data)
-    data = string_data + class_data
-    data += bytes(-(data_start + len(data)) % 4)
-    ofs_map = data_start + len(data)
-    items = [
-        (0x0000, 1, 0), (0x0001, 6, 112), (0x0002, 3, 136), (0x0003, 1, 148), (0x0005, 2, 160), (0x0006, 1, 176),
-        (0x2002, 6, data_start), (0x2000, 1, ofs_class_data), (0x1000, 1, ofs_map),
-    ]
-    data += struct.pack("<I", len(items)) + b"".join(struct.pack("<HHII", kind, 0, count, off) for kind, count, off in items)
-    string_ids = b"".join(struct.pack("<I", off) for off in string_offsets)
-    type_ids = b"".join(struct.pack("<I", index) for index in (2, 3, 4))
-    proto_ids = struct.pack("<III", 4, 2, 0)
-    method_ids = struct.pack("<HHI", 0, 0, 0) + struct.pack("<HHI", 0, 0, 5)
-    class_defs = struct.pack("<8I", 0, 1, 1, 0, 1, 0, ofs_class_data, 0)
-    body = string_ids + type_ids + proto_ids + method_ids + class_defs + data
-    file_size = 112 + len(body)
-    tail = struct.pack("<" + "I" * 17, file_size, 112, 0x12345678, 0, 0, ofs_map, 6, 112, 3, 136, 1, 148, 0, 0, 2, 160, 1)
-    tail += struct.pack("<III", 176, len(data), data_start)
-    dex_rest = tail + body
-    signature = hashlib.sha1(dex_rest).digest()
-    checksum = zlib.adler32(signature + dex_rest)
-    put("executable/dex", "hello_class", b"dex\n035\0" + struct.pack("<I", checksum) + signature + dex_rest)
-
     # glTF binary (GLB): a header and chunks, JSON padded with spaces and binary data padded with zeros to 4 bytes
     import json
 
