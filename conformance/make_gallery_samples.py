@@ -248,27 +248,3 @@ with tempfile.TemporaryDirectory() as work:
         subprocess.run(["clang", "-target", target, "-c", "-O0", "-fno-asynchronous-unwind-tables",
                         "-o", obj, source], check=True)
         write("executable/mach_o", f"object_{arch}", Path(obj).read_bytes())
-
-# ── microsoft_pe ─────────────────────────────────────────────────────────────
-
-def pe(plus):
-    code = bytes([0x31, 0xC0, 0xC3]) + bytes(13)       # xor eax, eax; ret
-    headers_size = 0x200
-    optional = struct.pack("<HBBIIIII", 0x20B if plus else 0x10B, 14, 0, 0x200, 0, 0, 0x1000, 0x1000)
-    if not plus:
-        optional += struct.pack("<I", 0x2000)           # base_of_data
-    optional += struct.pack("<Q" if plus else "<I", 0x140000000 if plus else 0x400000)
-    optional += struct.pack("<IIHHHHHHIIIIHH", 0x1000, 0x200, 6, 0, 0, 0, 6, 0, 0, 0x2000, headers_size, 0, 3, 0x8160)
-    optional += struct.pack("<QQQQ" if plus else "<IIII", 0x100000, 0x1000, 0x100000, 0x1000)
-    optional += struct.pack("<II", 0, 16) + bytes(16 * 8)
-    coff = struct.pack("<HHIIIHH", 0x8664 if plus else 0x14C, 1, 1589723130, 0, 0, len(optional),
-                       0x0022 if plus else 0x0102)
-    section = b".text".ljust(8, b"\x00") + struct.pack("<IIIIIIHHI", len(code), 0x1000, 0x200, headers_size,
-                                                        0, 0, 0, 0, 0x60000020)
-    mz = b"MZ" + bytes(0x3A) + struct.pack("<I", 0x40)
-    header = mz + b"PE\x00\x00" + coff + optional + section
-    return header.ljust(headers_size, b"\x00") + code.ljust(0x200, b"\x00")
-
-
-write("executable/microsoft_pe", "pe32_plus", pe(True))
-write("executable/microsoft_pe", "pe32", pe(False))
