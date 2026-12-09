@@ -25,7 +25,7 @@ filesystem/lvm2	none	pvcreate	pvcreate on a loop device, vgcreate, lvcreate	apt:
 filesystem/tr_dos_image	crafted	trdtool	trdtool new x.trd, then add files (or save a disk from the Fuse emulator)	zx tools; apt: fuse-emulator-utils	medium
 filesystem/ubifs	none	mkfs.ubifs	mkfs.ubifs -r dir -m 512 -e 15360 -c 40 -o x.ubifs	apt: mtd-utils	blocked	the smallest image (13 LEBs of 15360 bytes) is larger than a committed sample may be, and a prefix does not parse; the library test real_ubifs_and_ubi_images_made_by_mtd_utils makes the images and reads them (it is skipped without mtd-utils)
 filesystem/vfat	crafted	mkfs.vfat	truncate -s 4M x.img; mkfs.vfat x.img; mcopy -i x.img files ::	apt: dosfstools, mtools	easy
-filesystem/vmware_vmdk	crafted	qemu-img	qemu-img create -f vmdk x.vmdk 1M (and subformats monolithicSparse, streamOptimized)	apt: qemu-utils	easy
+filesystem/vmware_vmdk	crafted	qemu-img	qemu-img create -f vmdk x.vmdk 1M (and subformats monolithicSparse, streamOptimized)	apt: qemu-utils	blocked	qemu-img always writes grains of 128 sectors, and the definition reads a grain at each grain directory, so a file ends at 78848 bytes, past the limit of a sample; see make_vmdk
 firmware/andes_firmware	crafted	linux-firmware	mediatek/mt7601u.bin from the linux-firmware package (redistributable)	apt: linux-firmware	easy
 firmware/broadcom_trx	crafted	trx	trx -o x.trx kernel rootfs (OpenWrt firmware-utils)	OpenWrt firmware-utils	medium
 firmware/uf2	crafted	uf2conv	uf2conv.py -c -b 0x2000 -o x.uf2 in.bin	Microsoft uf2 repository	easy

@@ -294,6 +294,18 @@ def make_partition_tables():
             skipped.append("parted")
 
 
+def make_vmdk():
+    # a sparse disk of 1 MiB with nothing written; qemu-img puts a random content ID in the descriptor, which is fixed
+    # here so that the same bytes come out each time
+    need("qemu-img")
+    with tempfile.TemporaryDirectory() as tmp:
+        run(["qemu-img", "create", "-q", "-f", "vmdk", "-o", "subformat=monolithicSparse", "doe.vmdk", "1M"], cwd=tmp)
+        data = (Path(tmp) / "doe.vmdk").read_bytes()
+        start, size = (512 * n for n in struct.unpack_from("<qq", data, 28))  # the sectors of the descriptor
+        descriptor = re.sub(rb"\nCID=[0-9a-f]{1,8}\n", b"\nCID=d0e0d0e0\n", data[start : start + size], count=1)
+        data = data[:start] + descriptor[:size].ljust(size, b"\0") + data[start + size :]
+        put("filesystem/vmware_vmdk", "qemu_img_monolithic_sparse", data)
+
 def make_vfat():
     need("mkfs.vfat")
     need("mcopy")
@@ -953,7 +965,8 @@ ALL = [
 # AVI of ffmpeg (see make_avi): the chunks of odd size have a padding byte that the definition does not skip; make_luks:
 # a LUKS1 header has 8 key slots of 256000 bytes each, past the limit of a sample; the Apple map of make_partition_tables
 # (run with DOE_APM=1): the map of parted lists the free space up to the end of the disk, and the definition reads each partition, so a sample is as large
-# as the disk. The MAR of `mar` and the EFI list of efitools are written to samples_without_reference/ and are read by
+# as the disk; make_vmdk: qemu-img writes grains of 128 sectors, and the definition reads a grain at each grain
+# directory, so the primary one (sector 26) ends at 78848 bytes, past the limit of a sample. The MAR of `mar` and the EFI list of efitools are written to samples_without_reference/ and are read by
 # the library types `mar_archive` and `efi_signature_list`.
 
 if __name__ == "__main__":
