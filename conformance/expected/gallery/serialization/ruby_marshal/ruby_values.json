@@ -145,6 +145,39 @@
         },
         {
           "body": {
+            "code": 252,
+            "encoded": 3221225472,
+            "isimmediate": false,
+            "value": 3221225472
+          },
+          "code": 105
+        },
+        {
+          "body": {
+            "body": "000000000001",
+            "lendiv2": {
+              "code": 8,
+              "isimmediate": true,
+              "value": 3
+            },
+            "sign": 43
+          },
+          "code": 108
+        },
+        {
+          "body": {
+            "body": "00000000000000004000",
+            "lendiv2": {
+              "code": 10,
+              "isimmediate": true,
+              "value": 5
+            },
+            "sign": 45
+          },
+          "code": 108
+        },
+        {
+          "body": {
             "numvars": {
               "code": 6,
               "isimmediate": true,
@@ -195,9 +228,9 @@
         },
         {
           "body": {
-            "code": 0,
-            "isimmediate": false,
-            "value": 0
+            "code": 6,
+            "isimmediate": true,
+            "value": 1
           },
           "code": 59
         },
@@ -233,14 +266,6 @@
               {
                 "key": {
                   "body": {
-                    "code": 7,
-                    "isimmediate": true,
-                    "value": 2
-                  },
-                  "code": 59
-                },
-                "value": {
-                  "body": {
                     "numvars": {
                       "code": 6,
                       "isimmediate": true,
@@ -261,14 +286,11 @@
                       {
                         "key": {
                           "body": {
-                            "len": {
-                              "code": 6,
-                              "isimmediate": true,
-                              "value": 1
-                            },
-                            "name": "E"
+                            "code": 0,
+                            "isimmediate": false,
+                            "value": 0
                           },
-                          "code": 58
+                          "code": 59
                         },
                         "value": {
                           "code": 84
@@ -277,6 +299,34 @@
                     ]
                   },
                   "code": 73
+                },
+                "value": {
+                  "body": {
+                    "elements": [
+                      {
+                        "body": {
+                          "code": 7,
+                          "isimmediate": true,
+                          "value": 2
+                        },
+                        "code": 105
+                      },
+                      {
+                        "body": {
+                          "code": 8,
+                          "isimmediate": true,
+                          "value": 3
+                        },
+                        "code": 105
+                      }
+                    ],
+                    "numelements": {
+                      "code": 7,
+                      "isimmediate": true,
+                      "value": 2
+                    }
+                  },
+                  "code": 91
                 }
               }
             ]
@@ -350,30 +400,6 @@
         },
         {
           "body": {
-            "body": "000000000001",
-            "lendiv2": {
-              "code": 8,
-              "isimmediate": true,
-              "value": 3
-            },
-            "sign": 43
-          },
-          "code": 108
-        },
-        {
-          "body": {
-            "body": "70110100",
-            "lendiv2": {
-              "code": 7,
-              "isimmediate": true,
-              "value": 2
-            },
-            "sign": 45
-          },
-          "code": 108
-        },
-        {
-          "body": {
             "elements": [],
             "numelements": {
               "code": 0,
@@ -385,9 +411,9 @@
         }
       ],
       "numelements": {
-        "code": 31,
+        "code": 32,
         "isimmediate": true,
-        "value": 26
+        "value": 27
       }
     },
     "code": 91

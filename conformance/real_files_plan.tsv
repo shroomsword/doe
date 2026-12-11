@@ -91,7 +91,6 @@ scientific/nt_mdt/nt_mdt_pal	crafted	NT-MDT software	palette files that the soft
 scientific/spectroscopy/avantes_roh60	crafted	AvaSoft	save a spectrum in the ROH format with AvaSoft (Windows)	the software	hard
 scientific/spectroscopy/specpr	crafted	specpr	the USGS specpr program (Fortran, open source) writes a file	USGS specpr	medium
 serialization/chrome_pak	crafted	pak_util	grit or pak_util.py create of Chromium's tools	Chromium tools/grit	medium
-serialization/ruby_marshal	crafted	ruby	ruby -e 'File.binwrite("x", Marshal.dump(...))'	apt: ruby	easy
 windows/regf	none	hivex	hivexregedit --merge --prefix x x.hive in.reg, on a hive made by hivexsh	apt: libhivex-bin	blocked	the definition lays the nk record out differently from a real hive
 windows/windows_minidump	crafted	minidump-writer	core2md of google-breakpad on a core file, or the minidump-writer crate of Rust	google-breakpad	medium
 windows/windows_shell_items	crafted	pylnk3	the item id list of a .lnk of pylnk3, or a shellbags key of a registry hive	pip: pylnk3	medium

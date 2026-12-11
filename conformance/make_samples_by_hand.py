@@ -1751,39 +1751,6 @@ def more():
     text = "Doe: caf\u00e9 \u20ac \U0001F600"
     put("common/utf16_with_bom", "big_endian", b"\xfe\xff" + text.encode("utf-16-be"))
 
-    # Ruby Marshal 4.8: an array of the kinds of value the format has
-    def integer(n):
-        if n == 0:
-            return b"\x00"
-        if 0 < n < 123:
-            return bytes([n + 5])
-        if -124 < n < 0:
-            return bytes([(n - 5) & 0xFF])
-        for size in range(1, 5):
-            limit = 1 << (8 * size)
-            if n > 0 and n < limit:
-                return bytes([size]) + n.to_bytes(size, "little")
-            if n < 0 and n >= -limit:
-                return bytes([256 - size]) + (n + limit).to_bytes(size, "little")
-        raise ValueError(n)
-
-    def symbol(name):
-        return b":" + integer(len(name)) + name
-
-    def string(text):
-        data = text.encode()
-        return b"I\"" + integer(len(data)) + data + integer(1) + symbol(b"E") + b"T"
-
-    numbers = [0, 1, 122, 123, 255, 256, 70000, 1 << 24, (1 << 30) - 1, -1, -123, -124, -256, -257, -70000]
-    items = [b"0", b"T", b"F"] + [b"i" + integer(n) for n in numbers]
-    items += [string("hello"), symbol(b"abc"), b";" + integer(0)]
-    items += [b"{" + integer(2) + symbol(b"key") + b"i" + integer(1) + b";" + integer(2) + string("v")]
-    items += [b"S" + symbol(b"Point") + integer(2) + symbol(b"x") + b"i" + integer(3) + symbol(b"y") + b"i" + integer(4)]
-    big = (1 << 40).to_bytes(6, "little")
-    items += [b"l+" + integer(3) + big, b"l-" + integer(2) + (70000).to_bytes(4, "little")]
-    items += [b"[" + integer(0)]
-    put("serialization/ruby_marshal", "values", b"\x04\x08[" + integer(len(items)) + b"".join(items))
-
     # Duck IVF (VP8): the header of 32 bytes and two frames, each with a header of 12
     frames = [bytes(range(10)), bytes(range(20, 45))]
     ivf = b"DKIF" + struct.pack("<HH4sHHIIII", 0, 32, b"VP80", 176, 144, 30, 1, len(frames), 0)

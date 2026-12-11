@@ -806,6 +806,28 @@ def make_php():
     put("serialization/php_serialized_value", "php_object", run([exe, "-r", code]))
 
 
+RUBY_CODE = r"""
+Point = Struct.new(:x, :y)
+shared = "shared"
+values = [nil, true, false, 0, 1, 122, 123, 255, 256, 70000, 1 << 24, (1 << 30) - 1, -1, -123, -124, -256, -257, -70000, -(1 << 30),
+          1 << 40, -(1 << 70), "hello", :abc, :abc, { key: 1, "v" => [2, 3] }, Point.new(3, 4), []]
+File.binwrite(ARGV[0], Marshal.dump(values))
+record = { name: "doe", tags: [:a, :b, :a], binary: "\xff\x00".b, point: Point.new(shared, shared), again: shared, nested: { list: [[], [[]]] } }
+File.binwrite(ARGV[1], Marshal.dump(record))
+"""
+
+
+def make_ruby():
+    # Marshal.dump of Ruby itself, with symbols and strings that come twice (links), a struct, and the big numbers
+    exe = shutil.which("ruby")
+    if not exe:
+        raise Missing("ruby")
+    with tempfile.TemporaryDirectory() as tmp:
+        run([exe, "-e", RUBY_CODE, str(Path(tmp) / "a"), str(Path(tmp) / "b")])
+        put("serialization/ruby_marshal", "ruby_values", (Path(tmp) / "a").read_bytes())
+        put("serialization/ruby_marshal", "ruby_record_with_links", (Path(tmp) / "b").read_bytes())
+
+
 PHAR_CODE = r"""
 $dir = $argv[1];
 @mkdir("$dir/src/lib", 0777, true);
@@ -955,7 +977,7 @@ def make_tls():
 
 ALL = [
     make_gettext, make_dtb, make_uimage, make_cc65, make_tap, make_xar, make_zchunk, make_zisofs, make_android,
-    make_partition_tables, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_dex, make_gpg, make_msi, make_pe, make_windres, make_php, make_phar,
+    make_partition_tables, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_dex, make_gpg, make_msi, make_pe, make_windres, make_php, make_ruby, make_phar,
     make_dbf_shapefile, make_ffmpeg, make_websocket, make_tls, make_mar, make_efi, make_cpio, make_lzma_alone, make_lzip, make_zlib_stream, make_snappy, make_compress_z, make_lzop, make_brotli, make_decoders, make_woff2, make_xz, make_zstd, make_lz4, make_gzip, make_bzip2,
 ]
 
