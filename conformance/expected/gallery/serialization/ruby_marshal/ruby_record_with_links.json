@@ -1,0 +1,357 @@
+{
+  "records": {
+    "body": {
+      "numpairs": {
+        "code": 11,
+        "isimmediate": true,
+        "value": 6
+      },
+      "pairs": [
+        {
+          "key": {
+            "body": {
+              "len": {
+                "code": 9,
+                "isimmediate": true,
+                "value": 4
+              },
+              "name": "name"
+            },
+            "code": 58
+          },
+          "value": {
+            "body": {
+              "numvars": {
+                "code": 6,
+                "isimmediate": true,
+                "value": 1
+              },
+              "obj": {
+                "body": {
+                  "body": "646f65",
+                  "len": {
+                    "code": 8,
+                    "isimmediate": true,
+                    "value": 3
+                  }
+                },
+                "code": 34
+              },
+              "vars": [
+                {
+                  "key": {
+                    "body": {
+                      "len": {
+                        "code": 6,
+                        "isimmediate": true,
+                        "value": 1
+                      },
+                      "name": "E"
+                    },
+                    "code": 58
+                  },
+                  "value": {
+                    "code": 84
+                  }
+                }
+              ]
+            },
+            "code": 73
+          }
+        },
+        {
+          "key": {
+            "body": {
+              "len": {
+                "code": 9,
+                "isimmediate": true,
+                "value": 4
+              },
+              "name": "tags"
+            },
+            "code": 58
+          },
+          "value": {
+            "body": {
+              "elements": [
+                {
+                  "body": {
+                    "len": {
+                      "code": 6,
+                      "isimmediate": true,
+                      "value": 1
+                    },
+                    "name": "a"
+                  },
+                  "code": 58
+                },
+                {
+                  "body": {
+                    "len": {
+                      "code": 6,
+                      "isimmediate": true,
+                      "value": 1
+                    },
+                    "name": "b"
+                  },
+                  "code": 58
+                },
+                {
+                  "body": {
+                    "code": 8,
+                    "isimmediate": true,
+                    "value": 3
+                  },
+                  "code": 59
+                }
+              ],
+              "numelements": {
+                "code": 8,
+                "isimmediate": true,
+                "value": 3
+              }
+            },
+            "code": 91
+          }
+        },
+        {
+          "key": {
+            "body": {
+              "len": {
+                "code": 11,
+                "isimmediate": true,
+                "value": 6
+              },
+              "name": "binary"
+            },
+            "code": 58
+          },
+          "value": {
+            "body": {
+              "body": "ff00",
+              "len": {
+                "code": 7,
+                "isimmediate": true,
+                "value": 2
+              }
+            },
+            "code": 34
+          }
+        },
+        {
+          "key": {
+            "body": {
+              "len": {
+                "code": 10,
+                "isimmediate": true,
+                "value": 5
+              },
+              "name": "point"
+            },
+            "code": 58
+          },
+          "value": {
+            "body": {
+              "members": [
+                {
+                  "key": {
+                    "body": {
+                      "len": {
+                        "code": 6,
+                        "isimmediate": true,
+                        "value": 1
+                      },
+                      "name": "x"
+                    },
+                    "code": 58
+                  },
+                  "value": {
+                    "body": {
+                      "numvars": {
+                        "code": 6,
+                        "isimmediate": true,
+                        "value": 1
+                      },
+                      "obj": {
+                        "body": {
+                          "body": "736861726564",
+                          "len": {
+                            "code": 11,
+                            "isimmediate": true,
+                            "value": 6
+                          }
+                        },
+                        "code": 34
+                      },
+                      "vars": [
+                        {
+                          "key": {
+                            "body": {
+                              "code": 6,
+                              "isimmediate": true,
+                              "value": 1
+                            },
+                            "code": 59
+                          },
+                          "value": {
+                            "code": 84
+                          }
+                        }
+                      ]
+                    },
+                    "code": 73
+                  }
+                },
+                {
+                  "key": {
+                    "body": {
+                      "len": {
+                        "code": 6,
+                        "isimmediate": true,
+                        "value": 1
+                      },
+                      "name": "y"
+                    },
+                    "code": 58
+                  },
+                  "value": {
+                    "body": {
+                      "code": 10,
+                      "isimmediate": true,
+                      "value": 5
+                    },
+                    "code": 64
+                  }
+                }
+              ],
+              "name": {
+                "body": {
+                  "len": {
+                    "code": 10,
+                    "isimmediate": true,
+                    "value": 5
+                  },
+                  "name": "Point"
+                },
+                "code": 58
+              },
+              "nummembers": {
+                "code": 7,
+                "isimmediate": true,
+                "value": 2
+              }
+            },
+            "code": 83
+          }
+        },
+        {
+          "key": {
+            "body": {
+              "len": {
+                "code": 10,
+                "isimmediate": true,
+                "value": 5
+              },
+              "name": "again"
+            },
+            "code": 58
+          },
+          "value": {
+            "body": {
+              "code": 10,
+              "isimmediate": true,
+              "value": 5
+            },
+            "code": 64
+          }
+        },
+        {
+          "key": {
+            "body": {
+              "len": {
+                "code": 11,
+                "isimmediate": true,
+                "value": 6
+              },
+              "name": "nested"
+            },
+            "code": 58
+          },
+          "value": {
+            "body": {
+              "numpairs": {
+                "code": 6,
+                "isimmediate": true,
+                "value": 1
+              },
+              "pairs": [
+                {
+                  "key": {
+                    "body": {
+                      "len": {
+                        "code": 9,
+                        "isimmediate": true,
+                        "value": 4
+                      },
+                      "name": "list"
+                    },
+                    "code": 58
+                  },
+                  "value": {
+                    "body": {
+                      "elements": [
+                        {
+                          "body": {
+                            "elements": [],
+                            "numelements": {
+                              "code": 0,
+                              "isimmediate": false,
+                              "value": 0
+                            }
+                          },
+                          "code": 91
+                        },
+                        {
+                          "body": {
+                            "elements": [
+                              {
+                                "body": {
+                                  "elements": [],
+                                  "numelements": {
+                                    "code": 0,
+                                    "isimmediate": false,
+                                    "value": 0
+                                  }
+                                },
+                                "code": 91
+                              }
+                            ],
+                            "numelements": {
+                              "code": 6,
+                              "isimmediate": true,
+                              "value": 1
+                            }
+                          },
+                          "code": 91
+                        }
+                      ],
+                      "numelements": {
+                        "code": 7,
+                        "isimmediate": true,
+                        "value": 2
+                      }
+                    },
+                    "code": 91
+                  }
+                }
+              ]
+            },
+            "code": 123
+          }
+        }
+      ]
+    },
+    "code": 123
+  },
+  "version": "0408"
+}
