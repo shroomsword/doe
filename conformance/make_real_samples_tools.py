@@ -828,6 +828,19 @@ def make_ruby():
         put("serialization/ruby_marshal", "ruby_record_with_links", (Path(tmp) / "b").read_bytes())
 
 
+def make_dcx():
+    # a DCX of ImageMagick: a PCX of true colour, then one of 8 colours; the definition looks for the palette of 256
+    # colours at the end of the whole file, so the page with a palette is the last
+    exe = shutil.which("convert") or shutil.which("magick")
+    if not exe:
+        raise Missing("convert")
+    with tempfile.TemporaryDirectory() as tmp:
+        run([exe, "-size", "16x8", "xc:white", "-fill", "red", "-draw", "circle 8,4 8,1", "-type", "truecolor", "a.pcx"], cwd=tmp)
+        run([exe, "-size", "16x8", "gradient:red-blue", "-colors", "8", "b.pcx"], cwd=tmp)
+        run([exe, "a.pcx", "b.pcx", "x.dcx"], cwd=tmp)
+        put("image/pcx_dcx", "imagemagick_two_pages", (Path(tmp) / "x.dcx").read_bytes())
+
+
 PHAR_CODE = r"""
 $dir = $argv[1];
 @mkdir("$dir/src/lib", 0777, true);
@@ -977,7 +990,7 @@ def make_tls():
 
 ALL = [
     make_gettext, make_dtb, make_uimage, make_cc65, make_tap, make_xar, make_zchunk, make_zisofs, make_android,
-    make_partition_tables, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_dex, make_gpg, make_msi, make_pe, make_windres, make_php, make_ruby, make_phar,
+    make_partition_tables, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_dex, make_gpg, make_msi, make_pe, make_windres, make_dcx, make_php, make_ruby, make_phar,
     make_dbf_shapefile, make_ffmpeg, make_websocket, make_tls, make_mar, make_efi, make_cpio, make_lzma_alone, make_lzip, make_zlib_stream, make_snappy, make_compress_z, make_lzop, make_brotli, make_decoders, make_woff2, make_xz, make_zstd, make_lz4, make_gzip, make_bzip2,
 ]
 
