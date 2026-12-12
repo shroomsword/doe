@@ -151,7 +151,7 @@ network/hccapx	crafted	network/hccapx	built by make_samples_by_hand.py from the 
 network/icmp_packet	real	network/icmp_packet	Scapy (packet library; built, not captured), run by make_real_samples_libs.py (the other files are built by hand: make_gallery_samples.py or make_samples_by_hand.py)	MIT (this repository)	
 network/ipv4_packet	real	network/ipv4_packet	Scapy (packet library; built, not captured), run by make_real_samples_libs.py (the other files are built by hand: make_gallery_samples.py or make_samples_by_hand.py)	MIT (this repository)	
 network/ipv6_packet	real	network/ipv6_packet	Scapy (packet library; built, not captured), run by make_real_samples_libs.py (the other files are built by hand: make_gallery_samples.py or make_samples_by_hand.py)	MIT (this repository)	
-network/microsoft_network_monitor_v2	crafted	network/microsoft_network_monitor_v2	built by make_samples_by_hand.py from the format's documentation (the frames are the ethernet_frame samples)	MIT (this repository)	
+network/microsoft_network_monitor_v2	real	network/microsoft_network_monitor_v2	editcap -F netmon2 (Wireshark, run by make_real_samples_tools.py)	MIT (this repository)	two Ethernet frames (the gallery's TCP and UDP ones)
 network/packet_ppi	crafted	network/packet_ppi	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
 network/pcap	real	network/pcap	Scapy (packet library; built, not captured), run by make_real_samples_libs.py (the other files are built by hand: make_gallery_samples.py or make_samples_by_hand.py)	MIT (this repository)	
 network/protocol_body	part-of	-	-	-	imported by network/ipv4_packet and network/ipv6_packet, which pass it the protocol number; it is read in every sample of both

@@ -60,7 +60,7 @@
           "origlen": 72,
           "tsdelta": 0
         },
-        "ofs": 72
+        "ofs": 128
       },
       {
         "body": {
@@ -100,14 +100,14 @@
           },
           "inclen": 47,
           "origlen": 47,
-          "tsdelta": 1500
+          "tsdelta": 1250000
         },
-        "ofs": 160
+        "ofs": 216
       }
     ]
   },
   "frametablelen": 8,
-  "frametableofs": 223,
+  "frametableofs": 279,
   "mactype": 1,
   "networkinfolen": 0,
   "networkinfoofs": 0,
@@ -115,14 +115,14 @@
   "statisticslen": 0,
   "statisticsofs": 0,
   "timecapturestart": {
-    "day": 6,
-    "dow": 1,
-    "hour": 12,
-    "min": 30,
-    "month": 5,
+    "day": 14,
+    "dow": 2,
+    "hour": 22,
+    "min": 13,
+    "month": 11,
     "msec": 250,
-    "sec": 15,
-    "year": 2024
+    "sec": 20,
+    "year": 2023
   },
   "userdatalen": 0,
   "userdataofs": 0,

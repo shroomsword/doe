@@ -78,7 +78,6 @@ network/bitcoin_transaction	crafted	bitcoin-cli	bitcoin-cli -regtest createrawtr
 network/dime_message	crafted	gSOAP	soapcpp2 with DIME attachments; the format is obsolete	apt: gsoap	hard
 network/hccap	crafted	cap2hccap	a WPA handshake capture of aircrack-ng's test data converted with hcxpcapngtool	apt: hcxtools	easy
 network/hccapx	crafted	cap2hccapx	cap2hccapx of the wpa.cap of aircrack-ng's test data (GPL)	apt: hashcat-utils or hcxtools	easy
-network/microsoft_network_monitor_v2	crafted	editcap	editcap -F netmon2 in.pcap x.cap	apt: wireshark-common	easy
 network/packet_ppi	crafted	Wireshark samples	a PPI capture of the Wireshark sample captures (public), or scapy's PPI layer	wiki.wireshark.org/SampleCaptures	medium
 network/rtcp_payload	crafted	ffmpeg	ffmpeg -re -f lavfi -i sine -f rtp rtp://127.0.0.1:5004 with a capture; RTCP is on port 5005	apt: ffmpeg, tcpdump	medium
 network/rtpdump	crafted	rtpdump	rtpdump -F dump -o x.rtpdump from the rtptools, or rtpplay and rtpdump	apt: rtptools	medium

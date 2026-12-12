@@ -291,24 +291,6 @@ def network():
     )
     put("network/bitcoin_transaction", "signed", struct.pack("<IB", 1, 1) + vin + bytes([2]) + vouts + struct.pack("<I", 0))
 
-    # Microsoft Network Monitor 2 capture (.cap): a header with the start time, the frames, and the table of the frames
-    frames_in = [
-        (ROOT / "network/ethernet_frame/tcp.bin").read_bytes(),
-        (ROOT / "network/ethernet_frame/udp.bin").read_bytes(),
-    ]
-    frames_blob = b""
-    table = b""
-    position = 72
-    for index, frame in enumerate(frames_in):
-        table += struct.pack("<I", position + len(frames_blob))
-        frames_blob += struct.pack("<QII", index * 1500, len(frame), len(frame)) + frame
-    table_offset = position + len(frames_blob)
-    nm_header = b"GMBU" + bytes([0, 2]) + struct.pack("<H", 1)  # version 2.0, Ethernet
-    nm_header += struct.pack("<8H", 2024, 5, 1, 6, 12, 30, 15, 250)  # SYSTEMTIME: year, month, day of week, day, hour, minute, second, ms
-    nm_header += struct.pack("<II", table_offset, len(table)) + bytes(40)
-    assert len(nm_header) == 72, len(nm_header)
-    put("network/microsoft_network_monitor_v2", "two_frames", nm_header + frames_blob + table)
-
     # SOME/IP (AUTOSAR, Specification of SOME/IP Message Format): a header of 16 bytes, then the payload
     def some_ip(service, method, client, session, kind, payload, protocol=1, interface=1, code=0):
         return struct.pack(">HHIHHBBBB", service, method, len(payload) + 8, client, session, protocol, interface, kind, code) + payload
