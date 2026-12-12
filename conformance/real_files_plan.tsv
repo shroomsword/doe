@@ -51,7 +51,6 @@ hardware/mifare/mifare_classic	crafted	libnfc	nfc-mfclassic dump of a tag, or a 
 image/gimp_brush	crafted	GIMP	gimp -i -b with file-gbr-save	apt: gimp	medium
 image/icc_4	crafted	lcms2	a short C program with cmsCreateRGBProfile and cmsSetProfileVersion(4.3), or sRGB_v4_ICC_preference.icc of the ICC (redistributable)	apt: liblcms2-dev	medium
 image/nitf	crafted	gdal_translate	gdal_translate -of NITF in.png x.ntf	apt: gdal-bin	easy
-image/pcx_dcx	crafted	convert	convert a.pcx b.pcx x.dcx	apt: imagemagick	easy
 image/pif	crafted	none known	no writer is known; look for files from the software that defined it	unknown	hard
 image/psx_tim	crafted	img2tim	img2tim (PSXSDK) or bmp2tim of the PSn00bSDK tools	PSn00bSDK	medium
 image/wmf	crafted	inkscape	inkscape in.svg --export-type=wmf	apt: inkscape	easy

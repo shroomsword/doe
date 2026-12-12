@@ -634,17 +634,6 @@ def image():
     planes = b"".join(rle(r) for r in (reds, greens, blues))
     put("image/pcx", "truecolor_planes", pcx_header(8, 1, 3, 8) + planes)
 
-    # DCX: the magic, a list of offsets ended by 0, and a PCX file at each
-    # (the definition looks for the palette of 256 colours at the end of the whole file, so that page is the last)
-    first = pcx_header(8, 1, 3, 8) + planes
-    second = pcx_header(8, 2, 1, 8) + b"".join(rle(r) for r in indexes) + palette256
-    start = 4 + 4 * 3
-    put(
-        "image/pcx_dcx",
-        "two_pages",
-        b"\xb1\x68\xde\x3a" + struct.pack("<III", start, start + len(first), 0) + first + second,
-    )
-
     # GIMP brush (.gbr, version 2): the size of the header, the header, then the pixels
     name = b"doe brush\0"
     header_size = 28 + len(name)
