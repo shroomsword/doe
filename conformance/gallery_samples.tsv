@@ -98,7 +98,7 @@ image/gimp_brush	crafted	image/gimp_brush	built by make_samples_by_hand.py from 
 image/icc_4	crafted	image/icc_4	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
 image/ico	real	image/ico	Pillow (the image library), run by make_real_samples_libs.py (the other files are built by hand: make_gallery_samples.py or make_samples_by_hand.py)	MIT (this repository)	
 image/jpeg	real	image/jpeg	Pillow (the image library), run by make_real_samples_libs.py (the other files are built by hand: make_gallery_samples.py or make_samples_by_hand.py)	MIT (this repository)	
-image/nitf	crafted	image/nitf	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	the image and graphics data are placeholders, which nothing reads; no text segments (the definition reads their sub-header as 1 byte)
+image/nitf	real	image/nitf	gdal_translate -of NITF (GDAL, run by make_real_samples_tools.py) (graphic_and_extension comes from make_samples_by_hand.py: GDAL does not write graphic or data extension segments)	MIT (this repository)	JPEG compressed (IC=C3): the definition reads COMRAT, which a file of IC=NC has not; RGB, and gray with a text segment (the definition reads its sub-header as 1 byte)
 image/pcx	real	image/pcx	Pillow (the image library), run by make_real_samples_libs.py (the other files are built by hand: make_gallery_samples.py or make_samples_by_hand.py)	MIT (this repository)	
 image/pcx_dcx	real	image/pcx_dcx	ImageMagick convert (run by make_real_samples_tools.py)	MIT (this repository)	a true colour page and, last, a page of 8 colours with a palette of 256
 image/pif	crafted	image/pif	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
