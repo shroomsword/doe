@@ -635,24 +635,6 @@ def image():
         b"\x10\0\0\0" + struct.pack("<I", 0b1000) + tim_block(0, 480, 16, 1, clut) + tim_block(640, 256, 2, 2, bytes([0x10, 0x32, 0x54, 0x76, 0x98, 0xBA, 0xDC, 0xFE])),
     )
 
-    # X Window Dump: a header, the colour map, then the pixels (as xwd writes a ZPixmap)
-    def xwd(width, height, depth, bits, visual, masks, colors, creator, pixels):
-        fields = (
-            7, 2, depth, width, height, 0, 1, 32, 1, 32, bits, (width * bits + 31) // 32 * 4, visual,
-            *masks, 8, len(colors), len(colors), width, height, 0, 0, 0,
-        )
-        head = struct.pack(">24I", *fields) + creator.encode() + b"\0"
-        table = b"".join(struct.pack(">IHHHBB", n, r, g, b, 7, 0) for n, (r, g, b) in enumerate(colors))
-        return struct.pack(">I", 4 + len(head)) + head + table + pixels
-
-    pixel_data = b"".join(bytes((0, r, g, b)) for r, g, b in [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 255)])
-    put("image/xwd", "truecolor", xwd(2, 2, 24, 32, 4, (0xFF0000, 0xFF00, 0xFF), [], "doe", pixel_data))
-    put(
-        "image/xwd",
-        "pseudocolor",
-        xwd(4, 2, 8, 8, 3, (0, 0, 0), [(0, 0, 0), (65535, 0, 0), (0, 65535, 0), (0, 0, 65535)], "doe", bytes([0, 1, 2, 3, 3, 2, 1, 0])),
-    )
-
 
 # ── serialization ────────────────────────────────────────────────────────────
 

@@ -107,7 +107,7 @@ image/psx_tim	crafted	image/psx_tim	built by make_samples_by_hand.py from the fo
 image/tga	real	image/tga	Pillow, run by make_real_samples_libs.py (the other files are built by hand)	MIT (this repository)	the files that Pillow writes have no extension area, and the definition reads one at offset 0 (the text is shown with replacement characters and doe says so): use the library's tga_image (#275)
 image/webp	real	image/webp	Pillow (the image library), run by make_real_samples_libs.py (the other files are built by hand: make_gallery_samples.py or make_samples_by_hand.py)	MIT (this repository)	
 image/wmf	crafted	image/wmf	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
-image/xwd	crafted	image/xwd	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
+image/xwd	real	image/xwd	xwd -root of Xvfb with xlogo (run by make_real_samples_tools.py)	MIT (this repository)	32x24 screens: true colour (depth 24) and pseudo colour (depth 8, colour map of 256)
 log/aix_utmp	crafted	log/aix_utmp	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
 log/glibc_utmp	real	log/glibc_utmp	glibc (pututxline), run by make_real_samples.py	MIT (this repository)	
 log/hashcat_restore	crafted	log/hashcat_restore	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	

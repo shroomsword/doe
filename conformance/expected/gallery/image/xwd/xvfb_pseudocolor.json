@@ -1,0 +1,2080 @@
+{
+  "colormap": [
+    {
+      "blue": 0,
+      "entrynumber": 0,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 65535,
+      "entrynumber": 1,
+      "flags": 7,
+      "green": 65535,
+      "padding": 0,
+      "red": 65535
+    },
+    {
+      "blue": 21845,
+      "entrynumber": 2,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 43690,
+      "entrynumber": 3,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 65535,
+      "entrynumber": 4,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 5,
+      "flags": 7,
+      "green": 21845,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 21845,
+      "entrynumber": 6,
+      "flags": 7,
+      "green": 21845,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 43690,
+      "entrynumber": 7,
+      "flags": 7,
+      "green": 21845,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 65535,
+      "entrynumber": 8,
+      "flags": 7,
+      "green": 21845,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 9,
+      "flags": 7,
+      "green": 43690,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 21845,
+      "entrynumber": 10,
+      "flags": 7,
+      "green": 43690,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 43690,
+      "entrynumber": 11,
+      "flags": 7,
+      "green": 43690,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 65535,
+      "entrynumber": 12,
+      "flags": 7,
+      "green": 43690,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 13,
+      "flags": 7,
+      "green": 65535,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 21845,
+      "entrynumber": 14,
+      "flags": 7,
+      "green": 65535,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 43690,
+      "entrynumber": 15,
+      "flags": 7,
+      "green": 65535,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 65535,
+      "entrynumber": 16,
+      "flags": 7,
+      "green": 65535,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 17,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 21845
+    },
+    {
+      "blue": 21845,
+      "entrynumber": 18,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 21845
+    },
+    {
+      "blue": 43690,
+      "entrynumber": 19,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 21845
+    },
+    {
+      "blue": 65535,
+      "entrynumber": 20,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 21845
+    },
+    {
+      "blue": 0,
+      "entrynumber": 21,
+      "flags": 7,
+      "green": 21845,
+      "padding": 0,
+      "red": 21845
+    },
+    {
+      "blue": 21845,
+      "entrynumber": 22,
+      "flags": 7,
+      "green": 21845,
+      "padding": 0,
+      "red": 21845
+    },
+    {
+      "blue": 43690,
+      "entrynumber": 23,
+      "flags": 7,
+      "green": 21845,
+      "padding": 0,
+      "red": 21845
+    },
+    {
+      "blue": 65535,
+      "entrynumber": 24,
+      "flags": 7,
+      "green": 21845,
+      "padding": 0,
+      "red": 21845
+    },
+    {
+      "blue": 0,
+      "entrynumber": 25,
+      "flags": 7,
+      "green": 43690,
+      "padding": 0,
+      "red": 21845
+    },
+    {
+      "blue": 21845,
+      "entrynumber": 26,
+      "flags": 7,
+      "green": 43690,
+      "padding": 0,
+      "red": 21845
+    },
+    {
+      "blue": 43690,
+      "entrynumber": 27,
+      "flags": 7,
+      "green": 43690,
+      "padding": 0,
+      "red": 21845
+    },
+    {
+      "blue": 65535,
+      "entrynumber": 28,
+      "flags": 7,
+      "green": 43690,
+      "padding": 0,
+      "red": 21845
+    },
+    {
+      "blue": 0,
+      "entrynumber": 29,
+      "flags": 7,
+      "green": 65535,
+      "padding": 0,
+      "red": 21845
+    },
+    {
+      "blue": 21845,
+      "entrynumber": 30,
+      "flags": 7,
+      "green": 65535,
+      "padding": 0,
+      "red": 21845
+    },
+    {
+      "blue": 43690,
+      "entrynumber": 31,
+      "flags": 7,
+      "green": 65535,
+      "padding": 0,
+      "red": 21845
+    },
+    {
+      "blue": 65535,
+      "entrynumber": 32,
+      "flags": 7,
+      "green": 65535,
+      "padding": 0,
+      "red": 21845
+    },
+    {
+      "blue": 0,
+      "entrynumber": 33,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 43690
+    },
+    {
+      "blue": 21845,
+      "entrynumber": 34,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 43690
+    },
+    {
+      "blue": 43690,
+      "entrynumber": 35,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 43690
+    },
+    {
+      "blue": 65535,
+      "entrynumber": 36,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 43690
+    },
+    {
+      "blue": 0,
+      "entrynumber": 37,
+      "flags": 7,
+      "green": 21845,
+      "padding": 0,
+      "red": 43690
+    },
+    {
+      "blue": 21845,
+      "entrynumber": 38,
+      "flags": 7,
+      "green": 21845,
+      "padding": 0,
+      "red": 43690
+    },
+    {
+      "blue": 43690,
+      "entrynumber": 39,
+      "flags": 7,
+      "green": 21845,
+      "padding": 0,
+      "red": 43690
+    },
+    {
+      "blue": 65535,
+      "entrynumber": 40,
+      "flags": 7,
+      "green": 21845,
+      "padding": 0,
+      "red": 43690
+    },
+    {
+      "blue": 0,
+      "entrynumber": 41,
+      "flags": 7,
+      "green": 43690,
+      "padding": 0,
+      "red": 43690
+    },
+    {
+      "blue": 21845,
+      "entrynumber": 42,
+      "flags": 7,
+      "green": 43690,
+      "padding": 0,
+      "red": 43690
+    },
+    {
+      "blue": 43690,
+      "entrynumber": 43,
+      "flags": 7,
+      "green": 43690,
+      "padding": 0,
+      "red": 43690
+    },
+    {
+      "blue": 65535,
+      "entrynumber": 44,
+      "flags": 7,
+      "green": 43690,
+      "padding": 0,
+      "red": 43690
+    },
+    {
+      "blue": 0,
+      "entrynumber": 45,
+      "flags": 7,
+      "green": 65535,
+      "padding": 0,
+      "red": 43690
+    },
+    {
+      "blue": 21845,
+      "entrynumber": 46,
+      "flags": 7,
+      "green": 65535,
+      "padding": 0,
+      "red": 43690
+    },
+    {
+      "blue": 43690,
+      "entrynumber": 47,
+      "flags": 7,
+      "green": 65535,
+      "padding": 0,
+      "red": 43690
+    },
+    {
+      "blue": 65535,
+      "entrynumber": 48,
+      "flags": 7,
+      "green": 65535,
+      "padding": 0,
+      "red": 43690
+    },
+    {
+      "blue": 0,
+      "entrynumber": 49,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 65535
+    },
+    {
+      "blue": 21845,
+      "entrynumber": 50,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 65535
+    },
+    {
+      "blue": 43690,
+      "entrynumber": 51,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 65535
+    },
+    {
+      "blue": 65535,
+      "entrynumber": 52,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 65535
+    },
+    {
+      "blue": 0,
+      "entrynumber": 53,
+      "flags": 7,
+      "green": 21845,
+      "padding": 0,
+      "red": 65535
+    },
+    {
+      "blue": 21845,
+      "entrynumber": 54,
+      "flags": 7,
+      "green": 21845,
+      "padding": 0,
+      "red": 65535
+    },
+    {
+      "blue": 43690,
+      "entrynumber": 55,
+      "flags": 7,
+      "green": 21845,
+      "padding": 0,
+      "red": 65535
+    },
+    {
+      "blue": 65535,
+      "entrynumber": 56,
+      "flags": 7,
+      "green": 21845,
+      "padding": 0,
+      "red": 65535
+    },
+    {
+      "blue": 0,
+      "entrynumber": 57,
+      "flags": 7,
+      "green": 43690,
+      "padding": 0,
+      "red": 65535
+    },
+    {
+      "blue": 21845,
+      "entrynumber": 58,
+      "flags": 7,
+      "green": 43690,
+      "padding": 0,
+      "red": 65535
+    },
+    {
+      "blue": 43690,
+      "entrynumber": 59,
+      "flags": 7,
+      "green": 43690,
+      "padding": 0,
+      "red": 65535
+    },
+    {
+      "blue": 65535,
+      "entrynumber": 60,
+      "flags": 7,
+      "green": 43690,
+      "padding": 0,
+      "red": 65535
+    },
+    {
+      "blue": 0,
+      "entrynumber": 61,
+      "flags": 7,
+      "green": 65535,
+      "padding": 0,
+      "red": 65535
+    },
+    {
+      "blue": 21845,
+      "entrynumber": 62,
+      "flags": 7,
+      "green": 65535,
+      "padding": 0,
+      "red": 65535
+    },
+    {
+      "blue": 43690,
+      "entrynumber": 63,
+      "flags": 7,
+      "green": 65535,
+      "padding": 0,
+      "red": 65535
+    },
+    {
+      "blue": 5397,
+      "entrynumber": 64,
+      "flags": 7,
+      "green": 5397,
+      "padding": 0,
+      "red": 5397
+    },
+    {
+      "blue": 10794,
+      "entrynumber": 65,
+      "flags": 7,
+      "green": 10794,
+      "padding": 0,
+      "red": 10794
+    },
+    {
+      "blue": 16448,
+      "entrynumber": 66,
+      "flags": 7,
+      "green": 16448,
+      "padding": 0,
+      "red": 16448
+    },
+    {
+      "blue": 27242,
+      "entrynumber": 67,
+      "flags": 7,
+      "green": 27242,
+      "padding": 0,
+      "red": 27242
+    },
+    {
+      "blue": 32896,
+      "entrynumber": 68,
+      "flags": 7,
+      "green": 32896,
+      "padding": 0,
+      "red": 32896
+    },
+    {
+      "blue": 38293,
+      "entrynumber": 69,
+      "flags": 7,
+      "green": 38293,
+      "padding": 0,
+      "red": 38293
+    },
+    {
+      "blue": 49087,
+      "entrynumber": 70,
+      "flags": 7,
+      "green": 49087,
+      "padding": 0,
+      "red": 49087
+    },
+    {
+      "blue": 54741,
+      "entrynumber": 71,
+      "flags": 7,
+      "green": 54741,
+      "padding": 0,
+      "red": 54741
+    },
+    {
+      "blue": 60138,
+      "entrynumber": 72,
+      "flags": 7,
+      "green": 60138,
+      "padding": 0,
+      "red": 60138
+    },
+    {
+      "blue": 43690,
+      "entrynumber": 73,
+      "flags": 7,
+      "green": 21845,
+      "padding": 0,
+      "red": 8738
+    },
+    {
+      "blue": 0,
+      "entrynumber": 74,
+      "flags": 7,
+      "green": 13107,
+      "padding": 0,
+      "red": 52428
+    },
+    {
+      "blue": 0,
+      "entrynumber": 75,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 76,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 77,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 78,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 79,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 80,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 81,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 82,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 83,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 84,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 85,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 86,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 87,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 88,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 89,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 90,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 91,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 92,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 93,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 94,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 95,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 96,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 97,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 98,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 99,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 100,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 101,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 102,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 103,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 104,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 105,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 106,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 107,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 108,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 109,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 110,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 111,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 112,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 113,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 114,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 115,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 116,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 117,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 118,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 119,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 120,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 121,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 122,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 123,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 124,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 125,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 126,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 127,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 128,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 129,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 130,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 131,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 132,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 133,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 134,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 135,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 136,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 137,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 138,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 139,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 140,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 141,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 142,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 143,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 144,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 145,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 146,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 147,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 148,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 149,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 150,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 151,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 152,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 153,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 154,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 155,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 156,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 157,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 158,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 159,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 160,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 161,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 162,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 163,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 164,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 165,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 166,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 167,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 168,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 169,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 170,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 171,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 172,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 173,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 174,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 175,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 176,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 177,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 178,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 179,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 180,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 181,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 182,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 183,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 184,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 185,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 186,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 187,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 188,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 189,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 190,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 191,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 192,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 193,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 194,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 195,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 196,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 197,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 198,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 199,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 200,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 201,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 202,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 203,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 204,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 205,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 206,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 207,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 208,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 209,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 210,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 211,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 212,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 213,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 214,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 215,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 216,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 217,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 218,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 219,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 220,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 221,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 222,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 223,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 224,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 225,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 226,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 227,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 228,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 229,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 230,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 231,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 232,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 233,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 234,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 235,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 236,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 237,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 238,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 239,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 240,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 241,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 242,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 243,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 244,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 245,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 246,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 247,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 248,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 249,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 250,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 251,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 252,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 253,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 254,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 0,
+      "entrynumber": 255,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    }
+  ],
+  "hdr": {
+    "bitmapbitorder": 0,
+    "bitmappad": 32,
+    "bitmapunit": 32,
+    "bitsperpixel": 8,
+    "bitsperrgb": 8,
+    "bluemask": 0,
+    "byteorder": 0,
+    "bytesperline": 32,
+    "colormapentries": 256,
+    "creator": "xwdump",
+    "fileversion": 7,
+    "greenmask": 0,
+    "numberofcolors": 256,
+    "pixmapdepth": 8,
+    "pixmapformat": 2,
+    "pixmapheight": 24,
+    "pixmapwidth": 32,
+    "redmask": 0,
+    "visualclass": 3,
+    "windowborderwidth": 0,
+    "windowheight": 24,
+    "windowwidth": 32,
+    "windowx": 0,
+    "windowy": 0,
+    "xoffset": 0
+  },
+  "lenheader": 107
+}
