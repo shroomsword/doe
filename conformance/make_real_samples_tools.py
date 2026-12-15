@@ -1028,7 +1028,9 @@ ALL = [
 # a LUKS1 header has 8 key slots of 256000 bytes each, past the limit of a sample; the Apple map of make_partition_tables
 # (run with DOE_APM=1): the map of parted lists the free space up to the end of the disk, and the definition reads each partition, so a sample is as large
 # as the disk; make_vmdk: qemu-img writes grains of 128 sectors, and the definition reads a grain at each grain
-# directory, so the primary one (sector 26) ends at 78848 bytes, past the limit of a sample. The MAR of `mar` and the EFI list of efitools are written to samples_without_reference/ and are read by
+# directory, so the primary one (sector 26) ends at 78848 bytes, past the limit of a sample.
+# log/systemd_journal has no function: systemd-journal-remote writes a sparse file of 6.3 MB with random IDs, and a data hash table of
+# 176128 bytes that the definition reads whole. The MAR of `mar` and the EFI list of efitools are written to samples_without_reference/ and are read by
 # the library types `mar_archive` and `efi_signature_list`.
 
 if __name__ == "__main__":
