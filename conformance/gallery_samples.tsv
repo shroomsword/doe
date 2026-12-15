@@ -69,7 +69,7 @@ font/grub2_font	real	font/grub2_font	grub-mkfont, run by make_real_samples.py (t
 font/pcf_font	crafted	font/pcf_font	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	the tables of the X11 fonts are big-endian, and the definition reads them as little-endian, ignoring the format of the table (#278)
 font/ttf	real	font/ttf	fontTools, run by make_real_samples_libs.py (the other file is built by hand)	MIT (this repository)	
 game/allegro_dat	crafted	game/allegro_dat	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
-game/doom_wad	crafted	game/doom_wad	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
+game/doom_wad	real	game/doom_wad	lumps of freedoom1.wad (Freedoom 0.13), in WADs that make_real_samples_tools.py writes (a whole WAD is 28 MB)	BSD-3-clause, Copyright 2001-2024 Contributors to the Freedoom project	map E2M8 (some lumps), and PNAMES and TEXTURE2 in the IWAD
 game/dune_2_pak	crafted	game/dune_2_pak	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
 game/fallout2_dat	crafted	game/fallout2_dat	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
 game/fallout_dat	crafted	game/fallout_dat	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
@@ -129,7 +129,7 @@ media/au	real	media/au	ffmpeg (run by make_real_samples_tools.py) (the other fil
 media/avi	crafted	media/avi	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	a chunk of odd size is followed by a padding byte (RIFF), which the definition does not skip: the Lavf text that ffmpeg writes (#278)
 media/blender_blend	crafted	media/blender_blend	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
 media/creative_voice_file	real	media/creative_voice_file	ffmpeg (run by make_real_samples_tools.py) (the other files come from the other scripts: make_gallery_samples.py, make_samples_by_hand.py, make_real_samples_libs.py)	MIT (this repository)	
-media/genmidi_op2	crafted	media/genmidi_op2	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
+media/genmidi_op2	real	media/genmidi_op2	the GENMIDI lump of freedoom1.wad (Freedoom 0.13), run by make_real_samples_tools.py	BSD-3-clause, Copyright 2001-2024 Contributors to the Freedoom project	
 media/id3v1_1	real	media/id3v1_1	mutagen (ID3 tags), run by make_real_samples_libs.py (the other files are built by hand: make_gallery_samples.py or make_samples_by_hand.py)	MIT (this repository)	
 media/id3v2_3	real	media/id3v2_3	mutagen (ID3 tags), run by make_real_samples_libs.py (the other files are built by hand: make_gallery_samples.py or make_samples_by_hand.py)	MIT (this repository)	
 media/id3v2_4	real	media/id3v2_4	mutagen, run by make_real_samples_libs.py: tested by the fields in conformance.rs (samples_without_reference/), not by the reference compiler (the other files are built by hand)	MIT (this repository)	

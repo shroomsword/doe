@@ -1,0 +1,8757 @@
+{
+  "instrumentnames": [
+    "Acoustic Grand Piano",
+    "Bright Acoustic Piano",
+    "Electric Grand Piano",
+    "Honky-tonk Piano",
+    "Electric Piano (Rhodes)",
+    "Electric Piano (DX-7)",
+    "Harpsichord",
+    "Clavichord",
+    "Celesta",
+    "Glockenspiel",
+    "Music Box",
+    "Vibraphone",
+    "Marimba",
+    "Xylophone",
+    "Tubular Bells",
+    "Dulcimer",
+    "Drawbar Organ",
+    "Percussive Organ",
+    "Rock Organ",
+    "Church Organ",
+    "Reed Organ",
+    "Accordion",
+    "Harmonica (DMX FIXED)",
+    "Tango Accordion",
+    "Acoustic Guitar (nylon)",
+    "Acoustic Guitar (steel)",
+    "Electric Guitar (jazz)",
+    "Electric Guitar (clean)",
+    "Electric Guitar (muted)",
+    "Overdriven Guitar",
+    "Distortion Guitar",
+    "Guitar Harmonics",
+    "Acoustic Bass",
+    "Electric Bass (finger)",
+    "Electric Bass (pick)",
+    "Fretless Bass (DMX BUG FIX)",
+    "Slap Bass 1",
+    "Slap Bass 2",
+    "Synth Bass 1",
+    "Synth Bass 2",
+    "Violin",
+    "Viola",
+    "Cello",
+    "Contrabass",
+    "Tremolo Strings (DMX)",
+    "Pizzicato String",
+    "Orchestral Harp",
+    "Timpani (DMX)",
+    "String Ensemble 1 (DMX)",
+    "String Ensemble 2 (DMX)",
+    "SynthStrings 1",
+    "SynthStrings 2",
+    "Choir Aahs",
+    "Voice Oohs",
+    "Synth Voice",
+    "Orchestra Hit",
+    "Trumpet (DMX FIXED)",
+    "Trombone",
+    "Tuba",
+    "Muted Trumpet",
+    "French Horn",
+    "Brass Section",
+    "Synth Brass 1",
+    "Synth Brass 2",
+    "Soprano Sax",
+    "Alto Sax",
+    "Tenor Sax",
+    "Baritone Sax",
+    "Oboe",
+    "English Horn",
+    "Bassoon",
+    "Clarinet (DMX FIXED)",
+    "Piccolo",
+    "Flute",
+    "Recorder",
+    "Pan Flute (DMX)",
+    "Blown Bottle",
+    "Shakuhachi",
+    "Whistle",
+    "Ocarina",
+    "Lead 1 (square)",
+    "Lead 2 (sawtooth)",
+    "Lead 3 (calliope)",
+    "Lead 4 (chiffer)",
+    "Lead 5 (charang)",
+    "Lead 6 (Voice)",
+    "Lead 7 (5th sawtooth)",
+    "Lead 8 (Lead+Bass)",
+    "Pad 1 (new age)",
+    "Pad 2 (warm)",
+    "Pad 3 (polysynth)",
+    "Pad 4 (choir)",
+    "Pad 5 (bowed glass)",
+    "Pad 6 (metal)",
+    "Pad 7 (halo)",
+    "Pad 8 (sweep)",
+    "FX 1 (rain)",
+    "FX 2 (soundtrack)",
+    "FX 3 (crystal)",
+    "FX 4 (atmosphere)",
+    "FX 5 (brightness)",
+    "FX 6 (goblin)",
+    "FX 7 (echo drops)",
+    "* FX 8 (star-theme)",
+    "Sitar",
+    "Banjo",
+    "Shamisen",
+    "Koto",
+    "Kalimba",
+    "Bag Pipe",
+    "Fiddle",
+    "Shanai",
+    "Tinkle Bell",
+    "Agogo",
+    "Steel Drums",
+    "Woodblock",
+    "Taiko Drum (new)",
+    "Melodic Tom",
+    "Synth Drum",
+    "Reverse Cymbal",
+    "Guitar Fret Noise (DMX)",
+    "Breath Noise",
+    "Seashore",
+    "Bird Tweet",
+    "Telephone Ring",
+    "Helicopter",
+    "Applause",
+    "Gun Shot",
+    "Acoustic Bass Drum",
+    "Bass Drum 1",
+    "Slide Stick",
+    "Acoustic Snare",
+    "Hand Clap",
+    "Electric Snare",
+    "Low Floor Tom",
+    "Closed High-Hat",
+    "High Floor Tom",
+    "Pedal High Hat",
+    "Low Tom",
+    "Open High Hat",
+    "Low-Mid Tom",
+    "Hi-Mid Tom",
+    "Crash Cymbal 1",
+    "High Tom",
+    "Ride Cymbal 1",
+    "Chinses Cymbal",
+    "Ride Bell",
+    "Tambourine",
+    "Splash Cymbal",
+    "Cowbell",
+    "Crash Cymbal 2",
+    "Vibraslap",
+    "Ride Cymbal 2",
+    "High Bongo (New)",
+    "Low Bongo (New)",
+    "Mute high conga (New)",
+    "Open High Conga (New)",
+    "Low Conga (New)",
+    "High Timbale",
+    "Low Timbale",
+    "High Agogo",
+    "Low Agogo",
+    "Null Instrument",
+    "Maracas",
+    "Short Whistle",
+    "Long Whistle",
+    "Short Guiro",
+    "Long Guiro",
+    "Claves",
+    "Hi Wood Block",
+    "Low Wood Block",
+    "Mute Cuica",
+    "Open Cuica",
+    "Mute Triangle",
+    "Open Triangle"
+  ],
+  "instruments": [
+    {
+      "finetune": 130,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 14,
+          "op1": {
+            "attdec": 225,
+            "level": 37,
+            "scale": 128,
+            "sustrel": 35,
+            "tremvibr": 51,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 241,
+            "level": 9,
+            "scale": 0,
+            "sustrel": 244,
+            "tremvibr": 49,
+            "wave": 4
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 14,
+          "op1": {
+            "attdec": 241,
+            "level": 36,
+            "scale": 0,
+            "sustrel": 35,
+            "tremvibr": 50,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 241,
+            "level": 10,
+            "scale": 0,
+            "sustrel": 244,
+            "tremvibr": 49,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 130,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 12,
+          "op1": {
+            "attdec": 241,
+            "level": 35,
+            "scale": 128,
+            "sustrel": 51,
+            "tremvibr": 51,
+            "wave": 4
+          },
+          "op2": {
+            "attdec": 241,
+            "level": 9,
+            "scale": 0,
+            "sustrel": 244,
+            "tremvibr": 49,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 241,
+            "level": 32,
+            "scale": 128,
+            "sustrel": 243,
+            "tremvibr": 50,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 241,
+            "level": 15,
+            "scale": 0,
+            "sustrel": 246,
+            "tremvibr": 49,
+            "wave": 4
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 130,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 8,
+          "op1": {
+            "attdec": 225,
+            "level": 26,
+            "scale": 0,
+            "sustrel": 179,
+            "tremvibr": 49,
+            "wave": 4
+          },
+          "op2": {
+            "attdec": 241,
+            "level": 8,
+            "scale": 128,
+            "sustrel": 244,
+            "tremvibr": 48,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 11,
+          "op1": {
+            "attdec": 241,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 179,
+            "tremvibr": 48,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 242,
+            "level": 6,
+            "scale": 128,
+            "sustrel": 20,
+            "tremvibr": 17,
+            "wave": 2
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 138,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 250,
+            "level": 14,
+            "scale": 128,
+            "sustrel": 115,
+            "tremvibr": 49,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 209,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 244,
+            "tremvibr": 17,
+            "wave": 4
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 250,
+            "level": 12,
+            "scale": 128,
+            "sustrel": 115,
+            "tremvibr": 50,
+            "wave": 4
+          },
+          "op2": {
+            "attdec": 209,
+            "level": 9,
+            "scale": 0,
+            "sustrel": 244,
+            "tremvibr": 17,
+            "wave": 4
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 131,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 12,
+          "op1": {
+            "attdec": 242,
+            "level": 47,
+            "scale": 64,
+            "sustrel": 231,
+            "tremvibr": 22,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 242,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 184,
+            "tremvibr": 1,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 177,
+            "level": 28,
+            "scale": 128,
+            "sustrel": 229,
+            "tremvibr": 17,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 242,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 184,
+            "tremvibr": 17,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 132,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 14,
+          "op1": {
+            "attdec": 244,
+            "level": 29,
+            "scale": 128,
+            "sustrel": 199,
+            "tremvibr": 54,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 242,
+            "level": 10,
+            "scale": 0,
+            "sustrel": 215,
+            "tremvibr": 49,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 240,
+            "level": 30,
+            "scale": 0,
+            "sustrel": 199,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 241,
+            "level": 15,
+            "scale": 0,
+            "sustrel": 248,
+            "tremvibr": 17,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 241,
+            "level": 17,
+            "scale": 64,
+            "sustrel": 35,
+            "tremvibr": 52,
+            "wave": 5
+          },
+          "op2": {
+            "attdec": 209,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 245,
+            "tremvibr": 17,
+            "wave": 4
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 252,
+            "level": 11,
+            "scale": 64,
+            "sustrel": 3,
+            "tremvibr": 50,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 209,
+            "level": 9,
+            "scale": 0,
+            "sustrel": 247,
+            "tremvibr": 17,
+            "wave": 1
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 241,
+            "level": 4,
+            "scale": 64,
+            "sustrel": 89,
+            "tremvibr": 1,
+            "wave": 5
+          },
+          "op2": {
+            "attdec": 241,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 247,
+            "tremvibr": 17,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 9,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 240,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 241,
+            "level": 13,
+            "scale": 0,
+            "sustrel": 247,
+            "tremvibr": 17,
+            "wave": 4
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 129,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 9,
+          "op1": {
+            "attdec": 246,
+            "level": 20,
+            "scale": 64,
+            "sustrel": 135,
+            "tremvibr": 7,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 242,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 228,
+            "tremvibr": 49,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 9,
+          "op1": {
+            "attdec": 246,
+            "level": 20,
+            "scale": 64,
+            "sustrel": 135,
+            "tremvibr": 23,
+            "wave": 5
+          },
+          "op2": {
+            "attdec": 242,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 228,
+            "tremvibr": 49,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -24,
+          "feedback": 12,
+          "op1": {
+            "attdec": 243,
+            "level": 33,
+            "scale": 128,
+            "sustrel": 165,
+            "tremvibr": 63,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 195,
+            "level": 6,
+            "scale": 0,
+            "sustrel": 242,
+            "tremvibr": 18,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -24,
+          "feedback": 0,
+          "op1": {
+            "attdec": 244,
+            "level": 21,
+            "scale": 192,
+            "sustrel": 165,
+            "tremvibr": 63,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 243,
+            "level": 7,
+            "scale": 0,
+            "sustrel": 242,
+            "tremvibr": 146,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 132,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 8,
+          "op1": {
+            "attdec": 86,
+            "level": 30,
+            "scale": 128,
+            "sustrel": 4,
+            "tremvibr": 26,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 246,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 4,
+            "tremvibr": 1,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 8,
+          "op1": {
+            "attdec": 164,
+            "level": 31,
+            "scale": 128,
+            "sustrel": 4,
+            "tremvibr": 23,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 246,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 4,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 15,
+          "op1": {
+            "attdec": 242,
+            "level": 37,
+            "scale": 192,
+            "sustrel": 246,
+            "tremvibr": 178,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 242,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 246,
+            "tremvibr": 129,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 1,
+          "op1": {
+            "attdec": 242,
+            "level": 0,
+            "scale": 64,
+            "sustrel": 246,
+            "tremvibr": 164,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 240,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 7,
+            "tremvibr": 143,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 6,
+          "op1": {
+            "attdec": 246,
+            "level": 35,
+            "scale": 64,
+            "sustrel": 246,
+            "tremvibr": 24,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 229,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 247,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 244,
+            "level": 27,
+            "scale": 64,
+            "sustrel": 166,
+            "tremvibr": 14,
+            "wave": 5
+          },
+          "op2": {
+            "attdec": 216,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 7,
+            "tremvibr": 4,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 4,
+          "op1": {
+            "attdec": 246,
+            "level": 31,
+            "scale": 0,
+            "sustrel": 150,
+            "tremvibr": 22,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 241,
+            "level": 3,
+            "scale": 0,
+            "sustrel": 245,
+            "tremvibr": 17,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 130,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -24,
+          "feedback": 6,
+          "op1": {
+            "attdec": 243,
+            "level": 23,
+            "scale": 128,
+            "sustrel": 130,
+            "tremvibr": 7,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 243,
+            "level": 10,
+            "scale": 128,
+            "sustrel": 227,
+            "tremvibr": 2,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -24,
+          "feedback": 6,
+          "op1": {
+            "attdec": 211,
+            "level": 23,
+            "scale": 128,
+            "sustrel": 130,
+            "tremvibr": 7,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 243,
+            "level": 10,
+            "scale": 128,
+            "sustrel": 227,
+            "tremvibr": 2,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 130,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 8,
+          "op1": {
+            "attdec": 145,
+            "level": 18,
+            "scale": 64,
+            "sustrel": 16,
+            "tremvibr": 49,
+            "wave": 4
+          },
+          "op2": {
+            "attdec": 243,
+            "level": 8,
+            "scale": 128,
+            "sustrel": 181,
+            "tremvibr": 34,
+            "wave": 3
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 8,
+          "op1": {
+            "attdec": 145,
+            "level": 18,
+            "scale": 64,
+            "sustrel": 16,
+            "tremvibr": 49,
+            "wave": 4
+          },
+          "op2": {
+            "attdec": 243,
+            "level": 8,
+            "scale": 128,
+            "sustrel": 181,
+            "tremvibr": 34,
+            "wave": 3
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 138,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 7,
+          "op1": {
+            "attdec": 177,
+            "level": 8,
+            "scale": 128,
+            "sustrel": 24,
+            "tremvibr": 164,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 209,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 27,
+            "tremvibr": 97,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 5,
+          "op1": {
+            "attdec": 177,
+            "level": 8,
+            "scale": 128,
+            "sustrel": 8,
+            "tremvibr": 163,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 209,
+            "level": 8,
+            "scale": 128,
+            "sustrel": 27,
+            "tremvibr": 97,
+            "wave": 1
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -24,
+          "feedback": 14,
+          "op1": {
+            "attdec": 240,
+            "level": 37,
+            "scale": 64,
+            "sustrel": 248,
+            "tremvibr": 50,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 240,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 248,
+            "tremvibr": 1,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -24,
+          "feedback": 1,
+          "op1": {
+            "attdec": 240,
+            "level": 3,
+            "scale": 64,
+            "sustrel": 248,
+            "tremvibr": 36,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 240,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 8,
+            "tremvibr": 9,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 138,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 4,
+          "op1": {
+            "attdec": 170,
+            "level": 4,
+            "scale": 64,
+            "sustrel": 24,
+            "tremvibr": 112,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 138,
+            "level": 10,
+            "scale": 0,
+            "sustrel": 8,
+            "tremvibr": 177,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 4,
+          "op1": {
+            "attdec": 170,
+            "level": 11,
+            "scale": 64,
+            "sustrel": 24,
+            "tremvibr": 113,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 138,
+            "level": 10,
+            "scale": 0,
+            "sustrel": 8,
+            "tremvibr": 178,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 130,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 13,
+          "op1": {
+            "attdec": 48,
+            "level": 18,
+            "scale": 128,
+            "sustrel": 4,
+            "tremvibr": 49,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 84,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 20,
+            "tremvibr": 50,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 11,
+          "op1": {
+            "attdec": 80,
+            "level": 18,
+            "scale": 128,
+            "sustrel": 4,
+            "tremvibr": 51,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 84,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 20,
+            "tremvibr": 48,
+            "wave": 1
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 4,
+          "op1": {
+            "attdec": 128,
+            "level": 20,
+            "scale": 64,
+            "sustrel": 23,
+            "tremvibr": 1,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 96,
+            "level": 11,
+            "scale": 128,
+            "sustrel": 23,
+            "tremvibr": 130,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 128,
+            "level": 20,
+            "scale": 64,
+            "sustrel": 23,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 96,
+            "level": 11,
+            "scale": 128,
+            "sustrel": 23,
+            "tremvibr": 129,
+            "wave": 1
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 137,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 167,
+            "level": 13,
+            "scale": 64,
+            "sustrel": 37,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 65,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 38,
+            "tremvibr": 50,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 134,
+            "level": 15,
+            "scale": 64,
+            "sustrel": 37,
+            "tremvibr": 33,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 70,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 38,
+            "tremvibr": 51,
+            "wave": 1
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 240,
+            "level": 22,
+            "scale": 128,
+            "sustrel": 234,
+            "tremvibr": 34,
+            "wave": 4
+          },
+          "op2": {
+            "attdec": 98,
+            "level": 13,
+            "scale": 128,
+            "sustrel": 26,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 255,
+            "level": 29,
+            "scale": 128,
+            "sustrel": 85,
+            "tremvibr": 44,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 98,
+            "level": 18,
+            "scale": 128,
+            "sustrel": 26,
+            "tremvibr": 34,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 135,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 8,
+          "op1": {
+            "attdec": 240,
+            "level": 18,
+            "scale": 128,
+            "sustrel": 7,
+            "tremvibr": 33,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 82,
+            "level": 7,
+            "scale": 0,
+            "sustrel": 5,
+            "tremvibr": 50,
+            "wave": 2
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 240,
+            "level": 18,
+            "scale": 128,
+            "sustrel": 7,
+            "tremvibr": 33,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 82,
+            "level": 7,
+            "scale": 0,
+            "sustrel": 5,
+            "tremvibr": 50,
+            "wave": 2
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 166,
+            "level": 29,
+            "scale": 192,
+            "sustrel": 116,
+            "tremvibr": 19,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 244,
+            "level": 5,
+            "scale": 0,
+            "sustrel": 184,
+            "tremvibr": 1,
+            "wave": 4
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -24,
+          "feedback": 10,
+          "op1": {
+            "attdec": 145,
+            "level": 30,
+            "scale": 64,
+            "sustrel": 36,
+            "tremvibr": 52,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 211,
+            "level": 5,
+            "scale": 0,
+            "sustrel": 184,
+            "tremvibr": 1,
+            "wave": 2
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 129,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 241,
+            "level": 25,
+            "scale": 128,
+            "sustrel": 229,
+            "tremvibr": 51,
+            "wave": 5
+          },
+          "op2": {
+            "attdec": 242,
+            "level": 7,
+            "scale": 0,
+            "sustrel": 228,
+            "tremvibr": 17,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 241,
+            "level": 30,
+            "scale": 128,
+            "sustrel": 229,
+            "tremvibr": 51,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 242,
+            "level": 11,
+            "scale": 0,
+            "sustrel": 228,
+            "tremvibr": 17,
+            "wave": 5
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 240,
+            "level": 37,
+            "scale": 128,
+            "sustrel": 31,
+            "tremvibr": 34,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 242,
+            "level": 8,
+            "scale": 64,
+            "sustrel": 136,
+            "tremvibr": 18,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 240,
+            "level": 30,
+            "scale": 128,
+            "sustrel": 31,
+            "tremvibr": 35,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 242,
+            "level": 8,
+            "scale": 64,
+            "sustrel": 136,
+            "tremvibr": 17,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 131,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 237,
+            "level": 7,
+            "scale": 128,
+            "sustrel": 50,
+            "tremvibr": 17,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 210,
+            "level": 10,
+            "scale": 0,
+            "sustrel": 231,
+            "tremvibr": 17,
+            "wave": 3
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 2,
+          "op1": {
+            "attdec": 237,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 50,
+            "tremvibr": 18,
+            "wave": 3
+          },
+          "op2": {
+            "attdec": 210,
+            "level": 5,
+            "scale": 64,
+            "sustrel": 231,
+            "tremvibr": 17,
+            "wave": 1
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 8,
+          "op1": {
+            "attdec": 228,
+            "level": 23,
+            "scale": 128,
+            "sustrel": 244,
+            "tremvibr": 49,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 243,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 245,
+            "tremvibr": 49,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 14,
+          "op1": {
+            "attdec": 247,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 240,
+            "tremvibr": 1,
+            "wave": 3
+          },
+          "op2": {
+            "attdec": 249,
+            "level": 17,
+            "scale": 0,
+            "sustrel": 248,
+            "tremvibr": 0,
+            "wave": 1
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 6,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 8,
+          "op1": {
+            "attdec": 129,
+            "level": 0,
+            "scale": 64,
+            "sustrel": 247,
+            "tremvibr": 17,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 240,
+            "level": 5,
+            "scale": 64,
+            "sustrel": 247,
+            "tremvibr": 84,
+            "wave": 3
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 2,
+          "feedback": 12,
+          "op1": {
+            "attdec": 129,
+            "level": 0,
+            "scale": 64,
+            "sustrel": 247,
+            "tremvibr": 64,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 240,
+            "level": 1,
+            "scale": 0,
+            "sustrel": 247,
+            "tremvibr": 64,
+            "wave": 3
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 6,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 129,
+            "level": 0,
+            "scale": 64,
+            "sustrel": 247,
+            "tremvibr": 17,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 240,
+            "level": 5,
+            "scale": 64,
+            "sustrel": 247,
+            "tremvibr": 84,
+            "wave": 2
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 2,
+          "feedback": 12,
+          "op1": {
+            "attdec": 129,
+            "level": 0,
+            "scale": 64,
+            "sustrel": 247,
+            "tremvibr": 64,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 240,
+            "level": 5,
+            "scale": 0,
+            "sustrel": 247,
+            "tremvibr": 64,
+            "wave": 3
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 143,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 138,
+            "level": 3,
+            "scale": 0,
+            "sustrel": 247,
+            "tremvibr": 232,
+            "wave": 6
+          },
+          "op2": {
+            "attdec": 177,
+            "level": 10,
+            "scale": 0,
+            "sustrel": 73,
+            "tremvibr": 244,
+            "wave": 6
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 138,
+            "level": 3,
+            "scale": 64,
+            "sustrel": 247,
+            "tremvibr": 232,
+            "wave": 6
+          },
+          "op2": {
+            "attdec": 177,
+            "level": 11,
+            "scale": 64,
+            "sustrel": 73,
+            "tremvibr": 244,
+            "wave": 6
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 130,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 146,
+            "level": 23,
+            "scale": 128,
+            "sustrel": 32,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 193,
+            "level": 5,
+            "scale": 0,
+            "sustrel": 230,
+            "tremvibr": 49,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 4,
+          "op1": {
+            "attdec": 133,
+            "level": 20,
+            "scale": 192,
+            "sustrel": 96,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 161,
+            "level": 5,
+            "scale": 0,
+            "sustrel": 230,
+            "tremvibr": 49,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 10,
+          "op1": {
+            "attdec": 240,
+            "level": 29,
+            "scale": 128,
+            "sustrel": 249,
+            "tremvibr": 48,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 241,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 248,
+            "tremvibr": 49,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 10,
+          "op1": {
+            "attdec": 240,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 240,
+            "tremvibr": 23,
+            "wave": 7
+          },
+          "op2": {
+            "attdec": 183,
+            "level": 15,
+            "scale": 0,
+            "sustrel": 249,
+            "tremvibr": 0,
+            "wave": 7
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 170,
+            "level": 15,
+            "scale": 192,
+            "sustrel": 38,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 241,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 215,
+            "tremvibr": 50,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 2,
+          "op1": {
+            "attdec": 244,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 249,
+            "tremvibr": 11,
+            "wave": 5
+          },
+          "op2": {
+            "attdec": 248,
+            "level": 13,
+            "scale": 192,
+            "sustrel": 72,
+            "tremvibr": 17,
+            "wave": 4
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 131,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 211,
+            "level": 26,
+            "scale": 128,
+            "sustrel": 16,
+            "tremvibr": 49,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 129,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 182,
+            "tremvibr": 18,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 65,
+            "level": 27,
+            "scale": 128,
+            "sustrel": 64,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 97,
+            "level": 0,
+            "scale": 192,
+            "sustrel": 181,
+            "tremvibr": 19,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 148,
+            "level": 30,
+            "scale": 64,
+            "sustrel": 230,
+            "tremvibr": 25,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 179,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 182,
+            "tremvibr": 17,
+            "wave": 5
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 250,
+            "level": 7,
+            "scale": 0,
+            "sustrel": 119,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 147,
+            "level": 13,
+            "scale": 0,
+            "sustrel": 247,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 149,
+            "level": 23,
+            "scale": 0,
+            "sustrel": 230,
+            "tremvibr": 21,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 178,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 182,
+            "tremvibr": 17,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 250,
+            "level": 7,
+            "scale": 0,
+            "sustrel": 119,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 195,
+            "level": 13,
+            "scale": 0,
+            "sustrel": 106,
+            "tremvibr": 50,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 10,
+          "op1": {
+            "attdec": 244,
+            "level": 14,
+            "scale": 0,
+            "sustrel": 245,
+            "tremvibr": 48,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 243,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 246,
+            "tremvibr": 48,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 138,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 131,
+            "level": 21,
+            "scale": 0,
+            "sustrel": 70,
+            "tremvibr": 49,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 210,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 23,
+            "tremvibr": 50,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 131,
+            "level": 21,
+            "scale": 0,
+            "sustrel": 70,
+            "tremvibr": 49,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 210,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 23,
+            "tremvibr": 50,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 112,
+            "level": 21,
+            "scale": 128,
+            "sustrel": 37,
+            "tremvibr": 32,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 97,
+            "level": 5,
+            "scale": 0,
+            "sustrel": 38,
+            "tremvibr": 97,
+            "wave": 4
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 8,
+          "op1": {
+            "attdec": 112,
+            "level": 25,
+            "scale": 128,
+            "sustrel": 37,
+            "tremvibr": 33,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 97,
+            "level": 7,
+            "scale": 0,
+            "sustrel": 38,
+            "tremvibr": 65,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 96,
+            "level": 15,
+            "scale": 64,
+            "sustrel": 66,
+            "tremvibr": 112,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 65,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 21,
+            "tremvibr": 48,
+            "wave": 2
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 129,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 2,
+          "op1": {
+            "attdec": 208,
+            "level": 15,
+            "scale": 0,
+            "sustrel": 20,
+            "tremvibr": 112,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 82,
+            "level": 8,
+            "scale": 128,
+            "sustrel": 23,
+            "tremvibr": 34,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 208,
+            "level": 19,
+            "scale": 0,
+            "sustrel": 36,
+            "tremvibr": 113,
+            "wave": 5
+          },
+          "op2": {
+            "attdec": 82,
+            "level": 8,
+            "scale": 128,
+            "sustrel": 7,
+            "tremvibr": 34,
+            "wave": 5
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 245,
+            "level": 16,
+            "scale": 128,
+            "sustrel": 33,
+            "tremvibr": 113,
+            "wave": 5
+          },
+          "op2": {
+            "attdec": 96,
+            "level": 9,
+            "scale": 0,
+            "sustrel": 22,
+            "tremvibr": 34,
+            "wave": 4
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 133,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 4,
+          "op1": {
+            "attdec": 81,
+            "level": 23,
+            "scale": 128,
+            "sustrel": 33,
+            "tremvibr": 240,
+            "wave": 5
+          },
+          "op2": {
+            "attdec": 96,
+            "level": 13,
+            "scale": 0,
+            "sustrel": 21,
+            "tremvibr": 33,
+            "wave": 4
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 12,
+          "op1": {
+            "attdec": 248,
+            "level": 25,
+            "scale": 128,
+            "sustrel": 35,
+            "tremvibr": 242,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 84,
+            "level": 10,
+            "scale": 128,
+            "sustrel": 5,
+            "tremvibr": 33,
+            "wave": 4
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 138,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 82,
+            "level": 31,
+            "scale": 128,
+            "sustrel": 160,
+            "tremvibr": 17,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 196,
+            "level": 3,
+            "scale": 0,
+            "sustrel": 228,
+            "tremvibr": 17,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 4,
+          "op1": {
+            "attdec": 150,
+            "level": 25,
+            "scale": 192,
+            "sustrel": 199,
+            "tremvibr": 18,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 84,
+            "level": 3,
+            "scale": 0,
+            "sustrel": 228,
+            "tremvibr": 17,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 130,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 14,
+          "op1": {
+            "attdec": 225,
+            "level": 34,
+            "scale": 128,
+            "sustrel": 34,
+            "tremvibr": 51,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 241,
+            "level": 9,
+            "scale": 0,
+            "sustrel": 242,
+            "tremvibr": 49,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 14,
+          "op1": {
+            "attdec": 241,
+            "level": 36,
+            "scale": 0,
+            "sustrel": 34,
+            "tremvibr": 50,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 241,
+            "level": 10,
+            "scale": 0,
+            "sustrel": 242,
+            "tremvibr": 49,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 130,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -36,
+          "feedback": 10,
+          "op1": {
+            "attdec": 196,
+            "level": 27,
+            "scale": 128,
+            "sustrel": 195,
+            "tremvibr": 19,
+            "wave": 4
+          },
+          "op2": {
+            "attdec": 210,
+            "level": 8,
+            "scale": 64,
+            "sustrel": 180,
+            "tremvibr": 20,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 249,
+            "level": 7,
+            "scale": 128,
+            "sustrel": 186,
+            "tremvibr": 0,
+            "wave": 5
+          },
+          "op2": {
+            "attdec": 242,
+            "level": 8,
+            "scale": 64,
+            "sustrel": 180,
+            "tremvibr": 17,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 133,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 4,
+          "op1": {
+            "attdec": 81,
+            "level": 23,
+            "scale": 128,
+            "sustrel": 33,
+            "tremvibr": 112,
+            "wave": 5
+          },
+          "op2": {
+            "attdec": 96,
+            "level": 19,
+            "scale": 0,
+            "sustrel": 21,
+            "tremvibr": 33,
+            "wave": 4
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 12,
+          "op1": {
+            "attdec": 248,
+            "level": 25,
+            "scale": 128,
+            "sustrel": 35,
+            "tremvibr": 50,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 84,
+            "level": 19,
+            "scale": 128,
+            "sustrel": 5,
+            "tremvibr": 33,
+            "wave": 4
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 133,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 4,
+          "op1": {
+            "attdec": 81,
+            "level": 23,
+            "scale": 128,
+            "sustrel": 33,
+            "tremvibr": 112,
+            "wave": 5
+          },
+          "op2": {
+            "attdec": 48,
+            "level": 13,
+            "scale": 0,
+            "sustrel": 20,
+            "tremvibr": 33,
+            "wave": 4
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 12,
+          "op1": {
+            "attdec": 248,
+            "level": 25,
+            "scale": 128,
+            "sustrel": 35,
+            "tremvibr": 50,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 52,
+            "level": 10,
+            "scale": 128,
+            "sustrel": 4,
+            "tremvibr": 33,
+            "wave": 4
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 132,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 8,
+          "op1": {
+            "attdec": 71,
+            "level": 36,
+            "scale": 128,
+            "sustrel": 37,
+            "tremvibr": 50,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 86,
+            "level": 10,
+            "scale": 0,
+            "sustrel": 2,
+            "tremvibr": 177,
+            "wave": 4
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -24,
+          "feedback": 8,
+          "op1": {
+            "attdec": 73,
+            "level": 42,
+            "scale": 128,
+            "sustrel": 5,
+            "tremvibr": 52,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 86,
+            "level": 13,
+            "scale": 0,
+            "sustrel": 2,
+            "tremvibr": 178,
+            "wave": 5
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 135,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 17,
+            "level": 24,
+            "scale": 64,
+            "sustrel": 3,
+            "tremvibr": 34,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 97,
+            "level": 4,
+            "scale": 128,
+            "sustrel": 4,
+            "tremvibr": 33,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 8,
+          "op1": {
+            "attdec": 17,
+            "level": 13,
+            "scale": 128,
+            "sustrel": 51,
+            "tremvibr": 33,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 65,
+            "level": 4,
+            "scale": 128,
+            "sustrel": 54,
+            "tremvibr": 33,
+            "wave": 1
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 137,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 7,
+          "op1": {
+            "attdec": 80,
+            "level": 28,
+            "scale": 0,
+            "sustrel": 5,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 80,
+            "level": 15,
+            "scale": 0,
+            "sustrel": 245,
+            "tremvibr": 34,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -24,
+          "feedback": 7,
+          "op1": {
+            "attdec": 64,
+            "level": 26,
+            "scale": 64,
+            "sustrel": 245,
+            "tremvibr": 102,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 80,
+            "level": 15,
+            "scale": 0,
+            "sustrel": 245,
+            "tremvibr": 36,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 137,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 180,
+            "level": 16,
+            "scale": 64,
+            "sustrel": 57,
+            "tremvibr": 32,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 97,
+            "level": 5,
+            "scale": 0,
+            "sustrel": 7,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 180,
+            "level": 17,
+            "scale": 128,
+            "sustrel": 57,
+            "tremvibr": 98,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 113,
+            "level": 20,
+            "scale": 0,
+            "sustrel": 13,
+            "tremvibr": 97,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 138,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 112,
+            "level": 26,
+            "scale": 64,
+            "sustrel": 84,
+            "tremvibr": 241,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 96,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 116,
+            "tremvibr": 177,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 160,
+            "level": 30,
+            "scale": 64,
+            "sustrel": 84,
+            "tremvibr": 241,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 96,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 116,
+            "tremvibr": 177,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 136,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 12,
+          "op1": {
+            "attdec": 97,
+            "level": 16,
+            "scale": 128,
+            "sustrel": 67,
+            "tremvibr": 16,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 210,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 20,
+            "tremvibr": 17,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 12,
+          "op1": {
+            "attdec": 97,
+            "level": 15,
+            "scale": 128,
+            "sustrel": 67,
+            "tremvibr": 146,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 243,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 69,
+            "tremvibr": 18,
+            "wave": 1
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 12,
+          "op1": {
+            "attdec": 116,
+            "level": 20,
+            "scale": 128,
+            "sustrel": 20,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 117,
+            "level": 4,
+            "scale": 0,
+            "sustrel": 7,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 130,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 14,
+          "op1": {
+            "attdec": 82,
+            "level": 30,
+            "scale": 0,
+            "sustrel": 35,
+            "tremvibr": 113,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 129,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 25,
+            "tremvibr": 97,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 14,
+          "op1": {
+            "attdec": 83,
+            "level": 29,
+            "scale": 0,
+            "sustrel": 35,
+            "tremvibr": 97,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 97,
+            "level": 3,
+            "scale": 0,
+            "sustrel": 25,
+            "tremvibr": 97,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 83,
+            "level": 20,
+            "scale": 128,
+            "sustrel": 21,
+            "tremvibr": 49,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 130,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 55,
+            "tremvibr": 97,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": -24,
+          "feedback": 4,
+          "op1": {
+            "attdec": 83,
+            "level": 33,
+            "scale": 0,
+            "sustrel": 24,
+            "tremvibr": 122,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 116,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 23,
+            "tremvibr": 50,
+            "wave": 5
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 130,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 12,
+          "op1": {
+            "attdec": 65,
+            "level": 33,
+            "scale": 0,
+            "sustrel": 54,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 114,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 43,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 12,
+          "op1": {
+            "attdec": 240,
+            "level": 38,
+            "scale": 0,
+            "sustrel": 38,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 97,
+            "level": 3,
+            "scale": 0,
+            "sustrel": 5,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 132,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 12,
+          "op1": {
+            "attdec": 131,
+            "level": 25,
+            "scale": 0,
+            "sustrel": 87,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 192,
+            "level": 3,
+            "scale": 0,
+            "sustrel": 23,
+            "tremvibr": 33,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 8,
+          "op1": {
+            "attdec": 117,
+            "level": 16,
+            "scale": 0,
+            "sustrel": 231,
+            "tremvibr": 48,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 245,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 7,
+            "tremvibr": 32,
+            "wave": 3
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 134,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 14,
+          "op1": {
+            "attdec": 241,
+            "level": 18,
+            "scale": 128,
+            "sustrel": 54,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 241,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 55,
+            "tremvibr": 33,
+            "wave": 3
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 14,
+          "op1": {
+            "attdec": 129,
+            "level": 18,
+            "scale": 128,
+            "sustrel": 54,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 241,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 55,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 136,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 14,
+          "op1": {
+            "attdec": 97,
+            "level": 27,
+            "scale": 128,
+            "sustrel": 166,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 97,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 151,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 14,
+          "op1": {
+            "attdec": 97,
+            "level": 27,
+            "scale": 128,
+            "sustrel": 166,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 97,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 151,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 112,
+            "level": 17,
+            "scale": 64,
+            "sustrel": 243,
+            "tremvibr": 17,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 80,
+            "level": 4,
+            "scale": 0,
+            "sustrel": 246,
+            "tremvibr": 82,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 112,
+            "level": 10,
+            "scale": 128,
+            "sustrel": 6,
+            "tremvibr": 33,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 82,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 22,
+            "tremvibr": 49,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 10,
+          "op1": {
+            "attdec": 152,
+            "level": 14,
+            "scale": 128,
+            "sustrel": 11,
+            "tremvibr": 32,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 83,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 11,
+            "tremvibr": 48,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 8,
+          "op1": {
+            "attdec": 128,
+            "level": 7,
+            "scale": 128,
+            "sustrel": 11,
+            "tremvibr": 32,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 99,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 27,
+            "tremvibr": 48,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 80,
+            "level": 24,
+            "scale": 64,
+            "sustrel": 35,
+            "tremvibr": 49,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 108,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 7,
+            "tremvibr": 100,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 213,
+            "level": 23,
+            "scale": 0,
+            "sustrel": 85,
+            "tremvibr": 49,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 108,
+            "level": 13,
+            "scale": 0,
+            "sustrel": 7,
+            "tremvibr": 114,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 120,
+            "level": 20,
+            "scale": 128,
+            "sustrel": 7,
+            "tremvibr": 48,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 99,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 7,
+            "tremvibr": 49,
+            "wave": 2
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 144,
+            "level": 21,
+            "scale": 128,
+            "sustrel": 25,
+            "tremvibr": 49,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 97,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 27,
+            "tremvibr": 52,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 12,
+          "op1": {
+            "attdec": 117,
+            "level": 19,
+            "scale": 128,
+            "sustrel": 23,
+            "tremvibr": 50,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 69,
+            "level": 3,
+            "scale": 0,
+            "sustrel": 23,
+            "tremvibr": 49,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 14,
+          "op1": {
+            "attdec": 110,
+            "level": 0,
+            "scale": 192,
+            "sustrel": 141,
+            "tremvibr": 241,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 53,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 42,
+            "tremvibr": 113,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 8,
+          "op1": {
+            "attdec": 96,
+            "level": 38,
+            "scale": 128,
+            "sustrel": 136,
+            "tremvibr": 161,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 101,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 42,
+            "tremvibr": 97,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 101,
+            "level": 26,
+            "scale": 64,
+            "sustrel": 23,
+            "tremvibr": 34,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 116,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 39,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 130,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 4,
+          "op1": {
+            "attdec": 84,
+            "level": 13,
+            "scale": 128,
+            "sustrel": 39,
+            "tremvibr": 114,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 69,
+            "level": 5,
+            "scale": 0,
+            "sustrel": 23,
+            "tremvibr": 177,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 240,
+            "level": 3,
+            "scale": 0,
+            "sustrel": 240,
+            "tremvibr": 81,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 120,
+            "level": 18,
+            "scale": 0,
+            "sustrel": 154,
+            "tremvibr": 1,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 131,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 14,
+          "op1": {
+            "attdec": 87,
+            "level": 40,
+            "scale": 128,
+            "sustrel": 4,
+            "tremvibr": 242,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 87,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 55,
+            "tremvibr": 97,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 14,
+          "op1": {
+            "attdec": 92,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 84,
+            "tremvibr": 115,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 104,
+            "level": 13,
+            "scale": 0,
+            "sustrel": 119,
+            "tremvibr": 97,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 130,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 14,
+          "op1": {
+            "attdec": 55,
+            "level": 40,
+            "scale": 0,
+            "sustrel": 84,
+            "tremvibr": 57,
+            "wave": 6
+          },
+          "op2": {
+            "attdec": 103,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 93,
+            "tremvibr": 161,
+            "wave": 2
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 12,
+          "op1": {
+            "attdec": 67,
+            "level": 30,
+            "scale": 0,
+            "sustrel": 36,
+            "tremvibr": 50,
+            "wave": 6
+          },
+          "op2": {
+            "attdec": 99,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 109,
+            "tremvibr": 112,
+            "wave": 2
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 11,
+          "op1": {
+            "attdec": 49,
+            "level": 7,
+            "scale": 192,
+            "sustrel": 15,
+            "tremvibr": 209,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 50,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 5,
+            "tremvibr": 113,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 129,
+            "level": 55,
+            "scale": 0,
+            "sustrel": 5,
+            "tremvibr": 162,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 82,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 41,
+            "tremvibr": 49,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 136,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 5,
+          "op1": {
+            "attdec": 255,
+            "level": 63,
+            "scale": 64,
+            "sustrel": 15,
+            "tremvibr": 34,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 255,
+            "level": 20,
+            "scale": 0,
+            "sustrel": 47,
+            "tremvibr": 33,
+            "wave": 6
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 5,
+          "op1": {
+            "attdec": 255,
+            "level": 63,
+            "scale": 128,
+            "sustrel": 15,
+            "tremvibr": 34,
+            "wave": 3
+          },
+          "op2": {
+            "attdec": 255,
+            "level": 20,
+            "scale": 0,
+            "sustrel": 47,
+            "tremvibr": 33,
+            "wave": 6
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 135,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 193,
+            "level": 63,
+            "scale": 128,
+            "sustrel": 155,
+            "tremvibr": 32,
+            "wave": 3
+          },
+          "op2": {
+            "attdec": 192,
+            "level": 6,
+            "scale": 0,
+            "sustrel": 104,
+            "tremvibr": 48,
+            "wave": 3
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 129,
+            "level": 30,
+            "scale": 128,
+            "sustrel": 171,
+            "tremvibr": 32,
+            "wave": 3
+          },
+          "op2": {
+            "attdec": 241,
+            "level": 6,
+            "scale": 0,
+            "sustrel": 8,
+            "tremvibr": 48,
+            "wave": 3
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 135,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 87,
+            "level": 33,
+            "scale": 0,
+            "sustrel": 51,
+            "tremvibr": 241,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 103,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 7,
+            "tremvibr": 225,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 87,
+            "level": 40,
+            "scale": 0,
+            "sustrel": 51,
+            "tremvibr": 242,
+            "wave": 4
+          },
+          "op2": {
+            "attdec": 103,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 7,
+            "tremvibr": 225,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 126,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 8,
+          "op1": {
+            "attdec": 72,
+            "level": 34,
+            "scale": 0,
+            "sustrel": 68,
+            "tremvibr": 48,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 103,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 61,
+            "tremvibr": 161,
+            "wave": 4
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 184,
+            "level": 31,
+            "scale": 0,
+            "sustrel": 52,
+            "tremvibr": 33,
+            "wave": 5
+          },
+          "op2": {
+            "attdec": 135,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 61,
+            "tremvibr": 161,
+            "wave": 1
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 8,
+          "op1": {
+            "attdec": 116,
+            "level": 6,
+            "scale": 64,
+            "sustrel": 43,
+            "tremvibr": 32,
+            "wave": 3
+          },
+          "op2": {
+            "attdec": 241,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 43,
+            "tremvibr": 52,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 138,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 8,
+          "op1": {
+            "attdec": 144,
+            "level": 22,
+            "scale": 128,
+            "sustrel": 2,
+            "tremvibr": 114,
+            "wave": 5
+          },
+          "op2": {
+            "attdec": 144,
+            "level": 9,
+            "scale": 0,
+            "sustrel": 6,
+            "tremvibr": 97,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 144,
+            "level": 26,
+            "scale": 0,
+            "sustrel": 1,
+            "tremvibr": 49,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 144,
+            "level": 9,
+            "scale": 0,
+            "sustrel": 6,
+            "tremvibr": 97,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 125,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 10,
+          "op1": {
+            "attdec": 193,
+            "level": 3,
+            "scale": 64,
+            "sustrel": 149,
+            "tremvibr": 32,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 112,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 99,
+            "tremvibr": 48,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -5,
+          "feedback": 10,
+          "op1": {
+            "attdec": 145,
+            "level": 9,
+            "scale": 64,
+            "sustrel": 149,
+            "tremvibr": 32,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 97,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 99,
+            "tremvibr": 49,
+            "wave": 1
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 130,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 6,
+          "op1": {
+            "attdec": 237,
+            "level": 7,
+            "scale": 128,
+            "sustrel": 50,
+            "tremvibr": 16,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 208,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 231,
+            "tremvibr": 16,
+            "wave": 3
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 6,
+          "op1": {
+            "attdec": 237,
+            "level": 7,
+            "scale": 128,
+            "sustrel": 50,
+            "tremvibr": 48,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 208,
+            "level": 13,
+            "scale": 0,
+            "sustrel": 231,
+            "tremvibr": 16,
+            "wave": 3
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 133,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 2,
+          "op1": {
+            "attdec": 99,
+            "level": 37,
+            "scale": 128,
+            "sustrel": 148,
+            "tremvibr": 116,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 160,
+            "level": 5,
+            "scale": 0,
+            "sustrel": 5,
+            "tremvibr": 161,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 95,
+            "level": 40,
+            "scale": 128,
+            "sustrel": 5,
+            "tremvibr": 2,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 255,
+            "level": 5,
+            "scale": 0,
+            "sustrel": 4,
+            "tremvibr": 225,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 135,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 4,
+          "op1": {
+            "attdec": 17,
+            "level": 20,
+            "scale": 192,
+            "sustrel": 3,
+            "tremvibr": 49,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 67,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 5,
+            "tremvibr": 97,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 4,
+          "op1": {
+            "attdec": 17,
+            "level": 25,
+            "scale": 192,
+            "sustrel": 3,
+            "tremvibr": 176,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 67,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 5,
+            "tremvibr": 225,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 133,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 12,
+          "op1": {
+            "attdec": 161,
+            "level": 24,
+            "scale": 128,
+            "sustrel": 69,
+            "tremvibr": 33,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 161,
+            "level": 5,
+            "scale": 0,
+            "sustrel": 38,
+            "tremvibr": 33,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 12,
+          "op1": {
+            "attdec": 164,
+            "level": 24,
+            "scale": 128,
+            "sustrel": 85,
+            "tremvibr": 33,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 161,
+            "level": 5,
+            "scale": 0,
+            "sustrel": 38,
+            "tremvibr": 33,
+            "wave": 1
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 138,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 2,
+          "op1": {
+            "attdec": 112,
+            "level": 25,
+            "scale": 64,
+            "sustrel": 4,
+            "tremvibr": 224,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 129,
+            "level": 3,
+            "scale": 0,
+            "sustrel": 20,
+            "tremvibr": 97,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 96,
+            "level": 31,
+            "scale": 64,
+            "sustrel": 4,
+            "tremvibr": 225,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 129,
+            "level": 3,
+            "scale": 128,
+            "sustrel": 20,
+            "tremvibr": 97,
+            "wave": 2
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 135,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 97,
+            "level": 39,
+            "scale": 128,
+            "sustrel": 51,
+            "tremvibr": 134,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 82,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 84,
+            "tremvibr": 225,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 81,
+            "level": 39,
+            "scale": 128,
+            "sustrel": 51,
+            "tremvibr": 166,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 82,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 84,
+            "tremvibr": 225,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 132,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 12,
+          "op1": {
+            "attdec": 144,
+            "level": 29,
+            "scale": 128,
+            "sustrel": 82,
+            "tremvibr": 132,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 67,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 83,
+            "tremvibr": 65,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 12,
+          "op1": {
+            "attdec": 144,
+            "level": 29,
+            "scale": 128,
+            "sustrel": 82,
+            "tremvibr": 130,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 67,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 83,
+            "tremvibr": 65,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 134,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 82,
+            "level": 24,
+            "scale": 128,
+            "sustrel": 52,
+            "tremvibr": 49,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 81,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 19,
+            "tremvibr": 32,
+            "wave": 2
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 244,
+            "level": 32,
+            "scale": 0,
+            "sustrel": 16,
+            "tremvibr": 34,
+            "wave": 4
+          },
+          "op2": {
+            "attdec": 50,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 35,
+            "tremvibr": 49,
+            "wave": 1
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 135,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 8,
+          "op1": {
+            "attdec": 33,
+            "level": 25,
+            "scale": 128,
+            "sustrel": 82,
+            "tremvibr": 98,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 32,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 99,
+            "tremvibr": 33,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 8,
+          "op1": {
+            "attdec": 33,
+            "level": 25,
+            "scale": 128,
+            "sustrel": 82,
+            "tremvibr": 97,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 48,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 99,
+            "tremvibr": 33,
+            "wave": 1
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 134,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 7,
+          "op1": {
+            "attdec": 178,
+            "level": 4,
+            "scale": 0,
+            "sustrel": 87,
+            "tremvibr": 97,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 248,
+            "level": 0,
+            "scale": 64,
+            "sustrel": 25,
+            "tremvibr": 6,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 7,
+          "op1": {
+            "attdec": 178,
+            "level": 4,
+            "scale": 0,
+            "sustrel": 87,
+            "tremvibr": 97,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 81,
+            "level": 0,
+            "scale": 64,
+            "sustrel": 20,
+            "tremvibr": 20,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 136,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 33,
+            "level": 12,
+            "scale": 128,
+            "sustrel": 50,
+            "tremvibr": 34,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 50,
+            "level": 18,
+            "scale": 128,
+            "sustrel": 19,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -5,
+          "feedback": 4,
+          "op1": {
+            "attdec": 49,
+            "level": 19,
+            "scale": 128,
+            "sustrel": 3,
+            "tremvibr": 33,
+            "wave": 4
+          },
+          "op2": {
+            "attdec": 33,
+            "level": 8,
+            "scale": 64,
+            "sustrel": 19,
+            "tremvibr": 34,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 135,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 246,
+            "level": 0,
+            "scale": 192,
+            "sustrel": 116,
+            "tremvibr": 36,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 147,
+            "level": 13,
+            "scale": 0,
+            "sustrel": 36,
+            "tremvibr": 3,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 246,
+            "level": 0,
+            "scale": 192,
+            "sustrel": 116,
+            "tremvibr": 36,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 147,
+            "level": 13,
+            "scale": 0,
+            "sustrel": 36,
+            "tremvibr": 3,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 125,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 192,
+            "level": 14,
+            "scale": 128,
+            "sustrel": 210,
+            "tremvibr": 146,
+            "wave": 3
+          },
+          "op2": {
+            "attdec": 209,
+            "level": 3,
+            "scale": 0,
+            "sustrel": 210,
+            "tremvibr": 49,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 208,
+            "level": 14,
+            "scale": 128,
+            "sustrel": 210,
+            "tremvibr": 145,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 49,
+            "level": 3,
+            "scale": 0,
+            "sustrel": 210,
+            "tremvibr": 50,
+            "wave": 1
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 136,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 14,
+          "op1": {
+            "attdec": 144,
+            "level": 25,
+            "scale": 128,
+            "sustrel": 242,
+            "tremvibr": 84,
+            "wave": 5
+          },
+          "op2": {
+            "attdec": 194,
+            "level": 6,
+            "scale": 0,
+            "sustrel": 242,
+            "tremvibr": 65,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 144,
+            "level": 26,
+            "scale": 0,
+            "sustrel": 241,
+            "tremvibr": 17,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 194,
+            "level": 6,
+            "scale": 0,
+            "sustrel": 242,
+            "tremvibr": 65,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 123,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 7,
+          "op1": {
+            "attdec": 51,
+            "level": 26,
+            "scale": 0,
+            "sustrel": 82,
+            "tremvibr": 225,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 19,
+            "level": 8,
+            "scale": 128,
+            "sustrel": 19,
+            "tremvibr": 113,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 7,
+          "op1": {
+            "attdec": 35,
+            "level": 26,
+            "scale": 0,
+            "sustrel": 82,
+            "tremvibr": 99,
+            "wave": 5
+          },
+          "op2": {
+            "attdec": 19,
+            "level": 13,
+            "scale": 128,
+            "sustrel": 19,
+            "tremvibr": 49,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 137,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 112,
+            "level": 28,
+            "scale": 128,
+            "sustrel": 182,
+            "tremvibr": 97,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 128,
+            "level": 17,
+            "scale": 0,
+            "sustrel": 146,
+            "tremvibr": 50,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 127,
+            "level": 28,
+            "scale": 128,
+            "sustrel": 5,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 143,
+            "level": 17,
+            "scale": 0,
+            "sustrel": 3,
+            "tremvibr": 98,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 133,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 14,
+          "op1": {
+            "attdec": 85,
+            "level": 20,
+            "scale": 128,
+            "sustrel": 2,
+            "tremvibr": 17,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 130,
+            "level": 6,
+            "scale": 0,
+            "sustrel": 116,
+            "tremvibr": 1,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 85,
+            "level": 21,
+            "scale": 0,
+            "sustrel": 4,
+            "tremvibr": 1,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 85,
+            "level": 13,
+            "scale": 0,
+            "sustrel": 68,
+            "tremvibr": 1,
+            "wave": 2
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 130,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 2,
+          "op1": {
+            "attdec": 113,
+            "level": 22,
+            "scale": 0,
+            "sustrel": 179,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 130,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 244,
+            "tremvibr": 33,
+            "wave": 5
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 113,
+            "level": 16,
+            "scale": 128,
+            "sustrel": 179,
+            "tremvibr": 2,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 130,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 244,
+            "tremvibr": 33,
+            "wave": 5
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 117,
+            "level": 24,
+            "scale": 64,
+            "sustrel": 18,
+            "tremvibr": 51,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 242,
+            "level": 3,
+            "scale": 0,
+            "sustrel": 244,
+            "tremvibr": 17,
+            "wave": 4
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 240,
+            "level": 0,
+            "scale": 64,
+            "sustrel": 240,
+            "tremvibr": 20,
+            "wave": 3
+          },
+          "op2": {
+            "attdec": 246,
+            "level": 0,
+            "scale": 64,
+            "sustrel": 247,
+            "tremvibr": 17,
+            "wave": 6
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 20,
+          "op1": {
+            "attdec": 250,
+            "level": 9,
+            "scale": 0,
+            "sustrel": 166,
+            "tremvibr": 4,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 248,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 251,
+            "tremvibr": 7,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 8,
+          "op1": {
+            "attdec": 243,
+            "level": 14,
+            "scale": 0,
+            "sustrel": 50,
+            "tremvibr": 32,
+            "wave": 3
+          },
+          "op2": {
+            "attdec": 148,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 228,
+            "tremvibr": 35,
+            "wave": 6
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 15,
+          "op1": {
+            "attdec": 132,
+            "level": 33,
+            "scale": 128,
+            "sustrel": 50,
+            "tremvibr": 22,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 180,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 115,
+            "tremvibr": 17,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 132,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 121,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 57,
+            "tremvibr": 49,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 155,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 9,
+            "tremvibr": 34,
+            "wave": 2
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 121,
+            "level": 2,
+            "scale": 64,
+            "sustrel": 19,
+            "tremvibr": 49,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 155,
+            "level": 2,
+            "scale": 192,
+            "sustrel": 7,
+            "tremvibr": 34,
+            "wave": 1
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 14,
+          "op1": {
+            "attdec": 161,
+            "level": 30,
+            "scale": 0,
+            "sustrel": 2,
+            "tremvibr": 48,
+            "wave": 3
+          },
+          "op2": {
+            "attdec": 98,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 38,
+            "tremvibr": 33,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 8,
+          "op1": {
+            "attdec": 96,
+            "level": 18,
+            "scale": 0,
+            "sustrel": 19,
+            "tremvibr": 49,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 145,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 22,
+            "tremvibr": 49,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": -7,
+          "feedback": 1,
+          "op1": {
+            "attdec": 161,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 50,
+            "tremvibr": 21,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 178,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 114,
+            "tremvibr": 18,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 4,
+          "op1": {
+            "attdec": 231,
+            "level": 1,
+            "scale": 128,
+            "sustrel": 1,
+            "tremvibr": 154,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 150,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 103,
+            "tremvibr": 28,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 130,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 99,
+            "level": 10,
+            "scale": 192,
+            "sustrel": 4,
+            "tremvibr": 6,
+            "wave": 4
+          },
+          "op2": {
+            "attdec": 169,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 5,
+            "tremvibr": 2,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 84,
+            "level": 17,
+            "scale": 64,
+            "sustrel": 4,
+            "tremvibr": 19,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 166,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 5,
+            "tremvibr": 1,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 248,
+            "level": 39,
+            "scale": 128,
+            "sustrel": 209,
+            "tremvibr": 30,
+            "wave": 6
+          },
+          "op2": {
+            "attdec": 246,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 152,
+            "tremvibr": 18,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -24,
+          "feedback": 4,
+          "op1": {
+            "attdec": 243,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 8,
+            "tremvibr": 18,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 246,
+            "level": 8,
+            "scale": 192,
+            "sustrel": 4,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 250,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 124,
+            "tremvibr": 1,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 242,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 4,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 251,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 200,
+            "tremvibr": 0,
+            "wave": 5
+          },
+          "op2": {
+            "attdec": 230,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 183,
+            "tremvibr": 1,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 14,
+          "op1": {
+            "attdec": 240,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 240,
+            "tremvibr": 15,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 248,
+            "level": 0,
+            "scale": 64,
+            "sustrel": 248,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -24,
+          "feedback": 8,
+          "op1": {
+            "attdec": 248,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 24,
+            "tremvibr": 144,
+            "wave": 5
+          },
+          "op2": {
+            "attdec": 243,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 231,
+            "tremvibr": 16,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 246,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 80,
+            "tremvibr": 16,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 245,
+            "level": 8,
+            "scale": 192,
+            "sustrel": 231,
+            "tremvibr": 16,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 135,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 65,
+            "level": 5,
+            "scale": 0,
+            "sustrel": 17,
+            "tremvibr": 9,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 33,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 29,
+            "tremvibr": 1,
+            "wave": 5
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 10,
+          "op1": {
+            "attdec": 65,
+            "level": 5,
+            "scale": 0,
+            "sustrel": 17,
+            "tremvibr": 8,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 33,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 29,
+            "tremvibr": 1,
+            "wave": 3
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": -26,
+          "feedback": 14,
+          "op1": {
+            "attdec": 51,
+            "level": 25,
+            "scale": 0,
+            "sustrel": 84,
+            "tremvibr": 17,
+            "wave": 4
+          },
+          "op2": {
+            "attdec": 69,
+            "level": 3,
+            "scale": 0,
+            "sustrel": 87,
+            "tremvibr": 26,
+            "wave": 3
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 12,
+          "op1": {
+            "attdec": 55,
+            "level": 33,
+            "scale": 128,
+            "sustrel": 4,
+            "tremvibr": 210,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 52,
+            "level": 7,
+            "scale": 0,
+            "sustrel": 52,
+            "tremvibr": 113,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 14,
+          "op1": {
+            "attdec": 240,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 240,
+            "tremvibr": 12,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 103,
+            "level": 13,
+            "scale": 192,
+            "sustrel": 246,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 5,
+      "instruments": [
+        {
+          "basenote": -35,
+          "feedback": 14,
+          "op1": {
+            "attdec": 195,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 0,
+            "tremvibr": 39,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 19,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 2,
+            "tremvibr": 0,
+            "wave": 6
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -36,
+          "feedback": 14,
+          "op1": {
+            "attdec": 195,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 0,
+            "tremvibr": 43,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 19,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 2,
+            "tremvibr": 0,
+            "wave": 6
+          },
+          "unused": 0
+        }
+      ],
+      "note": 65
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 7,
+          "op1": {
+            "attdec": 235,
+            "level": 20,
+            "scale": 192,
+            "sustrel": 3,
+            "tremvibr": 215,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 69,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 104,
+            "tremvibr": 216,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 4,
+      "instruments": [
+        {
+          "basenote": -36,
+          "feedback": 4,
+          "op1": {
+            "attdec": 218,
+            "level": 2,
+            "scale": 64,
+            "sustrel": 47,
+            "tremvibr": 32,
+            "wave": 6
+          },
+          "op2": {
+            "attdec": 176,
+            "level": 8,
+            "scale": 64,
+            "sustrel": 20,
+            "tremvibr": 9,
+            "wave": 6
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -32,
+          "feedback": 4,
+          "op1": {
+            "attdec": 218,
+            "level": 2,
+            "scale": 128,
+            "sustrel": 47,
+            "tremvibr": 32,
+            "wave": 6
+          },
+          "op2": {
+            "attdec": 176,
+            "level": 8,
+            "scale": 64,
+            "sustrel": 20,
+            "tremvibr": 9,
+            "wave": 6
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 5,
+      "instruments": [
+        {
+          "basenote": -48,
+          "feedback": 12,
+          "op1": {
+            "attdec": 254,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 1,
+            "tremvibr": 48,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 33,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 20,
+            "tremvibr": 32,
+            "wave": 6
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -26,
+          "feedback": 12,
+          "op1": {
+            "attdec": 148,
+            "level": 38,
+            "scale": 0,
+            "sustrel": 1,
+            "tremvibr": 96,
+            "wave": 6
+          },
+          "op2": {
+            "attdec": 33,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 20,
+            "tremvibr": 32,
+            "wave": 1
+          },
+          "unused": 0
+        }
+      ],
+      "note": 17
+    },
+    {
+      "finetune": 128,
+      "flags": 5,
+      "instruments": [
+        {
+          "basenote": -48,
+          "feedback": 14,
+          "op1": {
+            "attdec": 131,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 0,
+            "tremvibr": 47,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 64,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 4,
+            "tremvibr": 32,
+            "wave": 6
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -47,
+          "feedback": 14,
+          "op1": {
+            "attdec": 131,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 0,
+            "tremvibr": 47,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 64,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 4,
+            "tremvibr": 32,
+            "wave": 6
+          },
+          "unused": 0
+        }
+      ],
+      "note": 65
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 14,
+          "op1": {
+            "attdec": 84,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 48,
+            "tremvibr": 49,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 246,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 231,
+            "tremvibr": 0,
+            "wave": 6
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 1,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 251,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 87,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 248,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 70,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 25
+    },
+    {
+      "finetune": 128,
+      "flags": 1,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 4,
+          "op1": {
+            "attdec": 201,
+            "level": 1,
+            "scale": 0,
+            "sustrel": 25,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 247,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 151,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 21
+    },
+    {
+      "finetune": 128,
+      "flags": 5,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 14,
+          "op1": {
+            "attdec": 247,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 135,
+            "tremvibr": 2,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 248,
+            "level": 8,
+            "scale": 128,
+            "sustrel": 120,
+            "tremvibr": 2,
+            "wave": 6
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 14,
+          "op1": {
+            "attdec": 246,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 247,
+            "tremvibr": 2,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 248,
+            "level": 8,
+            "scale": 128,
+            "sustrel": 248,
+            "tremvibr": 2,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 61
+    },
+    {
+      "finetune": 128,
+      "flags": 5,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 136,
+            "level": 13,
+            "scale": 0,
+            "sustrel": 239,
+            "tremvibr": 1,
+            "wave": 6
+          },
+          "op2": {
+            "attdec": 181,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 8,
+            "tremvibr": 2,
+            "wave": 6
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 12,
+          "op1": {
+            "attdec": 241,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 241,
+            "tremvibr": 15,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 132,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 7,
+            "tremvibr": 15,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 38
+    },
+    {
+      "finetune": 128,
+      "flags": 5,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 118,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 84,
+            "tremvibr": 193,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 146,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 8,
+            "tremvibr": 197,
+            "wave": 3
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -14,
+          "feedback": 10,
+          "op1": {
+            "attdec": 119,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 84,
+            "tremvibr": 193,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 146,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 8,
+            "tremvibr": 197,
+            "wave": 3
+          },
+          "unused": 0
+        }
+      ],
+      "note": 37
+    },
+    {
+      "finetune": 128,
+      "flags": 5,
+      "instruments": [
+        {
+          "basenote": -4,
+          "feedback": 0,
+          "op1": {
+            "attdec": 136,
+            "level": 19,
+            "scale": 0,
+            "sustrel": 239,
+            "tremvibr": 0,
+            "wave": 6
+          },
+          "op2": {
+            "attdec": 245,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 8,
+            "tremvibr": 2,
+            "wave": 6
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -11,
+          "feedback": 14,
+          "op1": {
+            "attdec": 209,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 241,
+            "tremvibr": 1,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 132,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 7,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 38
+    },
+    {
+      "finetune": 128,
+      "flags": 1,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 246,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 8,
+            "tremvibr": 1,
+            "wave": 5
+          },
+          "op2": {
+            "attdec": 246,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 4,
+            "tremvibr": 0,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 32
+    },
+    {
+      "finetune": 6,
+      "flags": 5,
+      "instruments": [
+        {
+          "basenote": -17,
+          "feedback": 6,
+          "op1": {
+            "attdec": 243,
+            "level": 4,
+            "scale": 0,
+            "sustrel": 84,
+            "tremvibr": 7,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 249,
+            "level": 11,
+            "scale": 0,
+            "sustrel": 7,
+            "tremvibr": 5,
+            "wave": 3
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 8,
+          "op1": {
+            "attdec": 243,
+            "level": 4,
+            "scale": 0,
+            "sustrel": 84,
+            "tremvibr": 7,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 249,
+            "level": 11,
+            "scale": 0,
+            "sustrel": 7,
+            "tremvibr": 5,
+            "wave": 2
+          },
+          "unused": 0
+        }
+      ],
+      "note": 48
+    },
+    {
+      "finetune": 128,
+      "flags": 1,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 246,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 8,
+            "tremvibr": 1,
+            "wave": 5
+          },
+          "op2": {
+            "attdec": 246,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 4,
+            "tremvibr": 0,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 34
+    },
+    {
+      "finetune": 128,
+      "flags": 1,
+      "instruments": [
+        {
+          "basenote": -17,
+          "feedback": 10,
+          "op1": {
+            "attdec": 211,
+            "level": 4,
+            "scale": 0,
+            "sustrel": 84,
+            "tremvibr": 7,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 137,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 40,
+            "tremvibr": 5,
+            "wave": 3
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 48
+    },
+    {
+      "finetune": 128,
+      "flags": 1,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 8,
+          "op1": {
+            "attdec": 246,
+            "level": 12,
+            "scale": 0,
+            "sustrel": 8,
+            "tremvibr": 1,
+            "wave": 5
+          },
+          "op2": {
+            "attdec": 246,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 4,
+            "tremvibr": 0,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 37
+    },
+    {
+      "finetune": 6,
+      "flags": 5,
+      "instruments": [
+        {
+          "basenote": -17,
+          "feedback": 10,
+          "op1": {
+            "attdec": 227,
+            "level": 4,
+            "scale": 0,
+            "sustrel": 242,
+            "tremvibr": 39,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 197,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 245,
+            "tremvibr": 37,
+            "wave": 3
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 8,
+          "op1": {
+            "attdec": 243,
+            "level": 4,
+            "scale": 0,
+            "sustrel": 242,
+            "tremvibr": 38,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 197,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 245,
+            "tremvibr": 37,
+            "wave": 2
+          },
+          "unused": 0
+        }
+      ],
+      "note": 48
+    },
+    {
+      "finetune": 128,
+      "flags": 1,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 8,
+          "op1": {
+            "attdec": 246,
+            "level": 12,
+            "scale": 0,
+            "sustrel": 8,
+            "tremvibr": 1,
+            "wave": 5
+          },
+          "op2": {
+            "attdec": 246,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 4,
+            "tremvibr": 0,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 40
+    },
+    {
+      "finetune": 128,
+      "flags": 1,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 8,
+          "op1": {
+            "attdec": 246,
+            "level": 12,
+            "scale": 0,
+            "sustrel": 8,
+            "tremvibr": 1,
+            "wave": 5
+          },
+          "op2": {
+            "attdec": 246,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 4,
+            "tremvibr": 0,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 43
+    },
+    {
+      "finetune": 134,
+      "flags": 5,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 8,
+          "op1": {
+            "attdec": 241,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 146,
+            "tremvibr": 8,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 242,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 84,
+            "tremvibr": 1,
+            "wave": 3
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 8,
+          "op1": {
+            "attdec": 241,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 146,
+            "tremvibr": 8,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 242,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 84,
+            "tremvibr": 1,
+            "wave": 3
+          },
+          "unused": 0
+        }
+      ],
+      "note": 61
+    },
+    {
+      "finetune": 128,
+      "flags": 1,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 8,
+          "op1": {
+            "attdec": 246,
+            "level": 12,
+            "scale": 0,
+            "sustrel": 8,
+            "tremvibr": 1,
+            "wave": 5
+          },
+          "op2": {
+            "attdec": 246,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 4,
+            "tremvibr": 0,
+            "wave": 1
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 46
+    },
+    {
+      "finetune": 132,
+      "flags": 5,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 14,
+          "op1": {
+            "attdec": 245,
+            "level": 10,
+            "scale": 128,
+            "sustrel": 16,
+            "tremvibr": 9,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 254,
+            "level": 8,
+            "scale": 128,
+            "sustrel": 5,
+            "tremvibr": 3,
+            "wave": 3
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 12,
+          "op1": {
+            "attdec": 245,
+            "level": 7,
+            "scale": 192,
+            "sustrel": 0,
+            "tremvibr": 8,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 254,
+            "level": 8,
+            "scale": 128,
+            "sustrel": 5,
+            "tremvibr": 3,
+            "wave": 3
+          },
+          "unused": 0
+        }
+      ],
+      "note": 60
+    },
+    {
+      "finetune": 133,
+      "flags": 5,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 8,
+          "op1": {
+            "attdec": 225,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 131,
+            "tremvibr": 8,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 215,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 52,
+            "tremvibr": 0,
+            "wave": 3
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -1,
+          "feedback": 8,
+          "op1": {
+            "attdec": 225,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 131,
+            "tremvibr": 9,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 213,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 52,
+            "tremvibr": 0,
+            "wave": 3
+          },
+          "unused": 0
+        }
+      ],
+      "note": 79
+    },
+    {
+      "finetune": 128,
+      "flags": 1,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 8,
+          "op1": {
+            "attdec": 241,
+            "level": 4,
+            "scale": 0,
+            "sustrel": 225,
+            "tremvibr": 25,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 241,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 243,
+            "tremvibr": 27,
+            "wave": 3
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 62
+    },
+    {
+      "finetune": 136,
+      "flags": 5,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 6,
+          "op1": {
+            "attdec": 118,
+            "level": 7,
+            "scale": 128,
+            "sustrel": 119,
+            "tremvibr": 3,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 150,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 103,
+            "tremvibr": 1,
+            "wave": 3
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 14,
+          "op1": {
+            "attdec": 198,
+            "level": 7,
+            "scale": 128,
+            "sustrel": 119,
+            "tremvibr": 67,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 150,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 103,
+            "tremvibr": 1,
+            "wave": 3
+          },
+          "unused": 0
+        }
+      ],
+      "note": 80
+    },
+    {
+      "finetune": 133,
+      "flags": 5,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 10,
+          "op1": {
+            "attdec": 242,
+            "level": 4,
+            "scale": 0,
+            "sustrel": 81,
+            "tremvibr": 6,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 197,
+            "level": 9,
+            "scale": 0,
+            "sustrel": 99,
+            "tremvibr": 4,
+            "wave": 2
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -11,
+          "feedback": 10,
+          "op1": {
+            "attdec": 242,
+            "level": 5,
+            "scale": 0,
+            "sustrel": 65,
+            "tremvibr": 135,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 181,
+            "level": 9,
+            "scale": 0,
+            "sustrel": 83,
+            "tremvibr": 2,
+            "wave": 3
+          },
+          "unused": 0
+        }
+      ],
+      "note": 67
+    },
+    {
+      "finetune": 128,
+      "flags": 1,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 12,
+          "op1": {
+            "attdec": 249,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 102,
+            "tremvibr": 5,
+            "wave": 3
+          },
+          "op2": {
+            "attdec": 247,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 153,
+            "tremvibr": 1,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 58
+    },
+    {
+      "finetune": 134,
+      "flags": 5,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 8,
+          "op1": {
+            "attdec": 241,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 146,
+            "tremvibr": 8,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 242,
+            "level": 3,
+            "scale": 0,
+            "sustrel": 84,
+            "tremvibr": 1,
+            "wave": 3
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 8,
+          "op1": {
+            "attdec": 241,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 146,
+            "tremvibr": 8,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 242,
+            "level": 3,
+            "scale": 0,
+            "sustrel": 84,
+            "tremvibr": 1,
+            "wave": 3
+          },
+          "unused": 0
+        }
+      ],
+      "note": 62
+    },
+    {
+      "finetune": 128,
+      "flags": 1,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 10,
+          "op1": {
+            "attdec": 241,
+            "level": 1,
+            "scale": 128,
+            "sustrel": 34,
+            "tremvibr": 32,
+            "wave": 4
+          },
+          "op2": {
+            "attdec": 180,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 86,
+            "tremvibr": 14,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 24
+    },
+    {
+      "finetune": 128,
+      "flags": 1,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 8,
+          "op1": {
+            "attdec": 253,
+            "level": 1,
+            "scale": 0,
+            "sustrel": 18,
+            "tremvibr": 4,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 253,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 5,
+            "tremvibr": 3,
+            "wave": 3
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 61
+    },
+    {
+      "finetune": 128,
+      "flags": 5,
+      "instruments": [
+        {
+          "basenote": -6,
+          "feedback": 2,
+          "op1": {
+            "attdec": 249,
+            "level": 30,
+            "scale": 0,
+            "sustrel": 168,
+            "tremvibr": 227,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 150,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 119,
+            "tremvibr": 67,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 247,
+            "level": 30,
+            "scale": 192,
+            "sustrel": 165,
+            "tremvibr": 232,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 153,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 216,
+            "tremvibr": 73,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 41
+    },
+    {
+      "finetune": 128,
+      "flags": 5,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 14,
+          "op1": {
+            "attdec": 249,
+            "level": 30,
+            "scale": 0,
+            "sustrel": 168,
+            "tremvibr": 227,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 150,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 119,
+            "tremvibr": 67,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 12,
+          "op1": {
+            "attdec": 247,
+            "level": 30,
+            "scale": 192,
+            "sustrel": 165,
+            "tremvibr": 233,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 153,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 216,
+            "tremvibr": 74,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 35
+    },
+    {
+      "finetune": 128,
+      "flags": 5,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 12,
+          "op1": {
+            "attdec": 247,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 168,
+            "tremvibr": 233,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 153,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 216,
+            "tremvibr": 10,
+            "wave": 5
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -2,
+          "feedback": 12,
+          "op1": {
+            "attdec": 247,
+            "level": 41,
+            "scale": 0,
+            "sustrel": 165,
+            "tremvibr": 233,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 153,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 216,
+            "tremvibr": 74,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 29
+    },
+    {
+      "finetune": 128,
+      "flags": 5,
+      "instruments": [
+        {
+          "basenote": -4,
+          "feedback": 14,
+          "op1": {
+            "attdec": 249,
+            "level": 30,
+            "scale": 0,
+            "sustrel": 168,
+            "tremvibr": 226,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 150,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 119,
+            "tremvibr": 66,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 12,
+          "op1": {
+            "attdec": 247,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 165,
+            "tremvibr": 233,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 153,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 216,
+            "tremvibr": 74,
+            "wave": 5
+          },
+          "unused": 0
+        }
+      ],
+      "note": 41
+    },
+    {
+      "finetune": 128,
+      "flags": 5,
+      "instruments": [
+        {
+          "basenote": -4,
+          "feedback": 14,
+          "op1": {
+            "attdec": 249,
+            "level": 30,
+            "scale": 0,
+            "sustrel": 168,
+            "tremvibr": 226,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 150,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 119,
+            "tremvibr": 66,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 12,
+          "op1": {
+            "attdec": 247,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 165,
+            "tremvibr": 233,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 153,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 216,
+            "tremvibr": 74,
+            "wave": 5
+          },
+          "unused": 0
+        }
+      ],
+      "note": 37
+    },
+    {
+      "finetune": 128,
+      "flags": 1,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 251,
+            "level": 1,
+            "scale": 128,
+            "sustrel": 86,
+            "tremvibr": 2,
+            "wave": 4
+          },
+          "op2": {
+            "attdec": 247,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 23,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 55
+    },
+    {
+      "finetune": 128,
+      "flags": 1,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 251,
+            "level": 1,
+            "scale": 128,
+            "sustrel": 86,
+            "tremvibr": 2,
+            "wave": 4
+          },
+          "op2": {
+            "attdec": 247,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 23,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 48
+    },
+    {
+      "finetune": 128,
+      "flags": 5,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 8,
+          "op1": {
+            "attdec": 253,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 103,
+            "tremvibr": 1,
+            "wave": 3
+          },
+          "op2": {
+            "attdec": 246,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 152,
+            "tremvibr": 1,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -6,
+          "feedback": 8,
+          "op1": {
+            "attdec": 253,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 103,
+            "tremvibr": 16,
+            "wave": 3
+          },
+          "op2": {
+            "attdec": 249,
+            "level": 13,
+            "scale": 0,
+            "sustrel": 152,
+            "tremvibr": 1,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 78
+    },
+    {
+      "finetune": 128,
+      "flags": 5,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 8,
+          "op1": {
+            "attdec": 253,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 103,
+            "tremvibr": 1,
+            "wave": 3
+          },
+          "op2": {
+            "attdec": 246,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 152,
+            "tremvibr": 1,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -1,
+          "feedback": 8,
+          "op1": {
+            "attdec": 253,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 103,
+            "tremvibr": 16,
+            "wave": 3
+          },
+          "op2": {
+            "attdec": 249,
+            "level": 13,
+            "scale": 0,
+            "sustrel": 152,
+            "tremvibr": 1,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 73
+    },
+    {
+      "finetune": 128,
+      "flags": 0,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 0
+    },
+    {
+      "finetune": 128,
+      "flags": 1,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 14,
+          "op1": {
+            "attdec": 96,
+            "level": 8,
+            "scale": 0,
+            "sustrel": 152,
+            "tremvibr": 15,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 133,
+            "level": 0,
+            "scale": 192,
+            "sustrel": 252,
+            "tremvibr": 144,
+            "wave": 3
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 40
+    },
+    {
+      "finetune": 128,
+      "flags": 1,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 10,
+          "op1": {
+            "attdec": 240,
+            "level": 7,
+            "scale": 0,
+            "sustrel": 9,
+            "tremvibr": 32,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 165,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 125,
+            "tremvibr": 136,
+            "wave": 3
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 45
+    },
+    {
+      "finetune": 128,
+      "flags": 1,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 10,
+          "op1": {
+            "attdec": 192,
+            "level": 7,
+            "scale": 0,
+            "sustrel": 15,
+            "tremvibr": 32,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 165,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 45,
+            "tremvibr": 168,
+            "wave": 3
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 42
+    },
+    {
+      "finetune": 128,
+      "flags": 5,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 12,
+          "op1": {
+            "attdec": 246,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 6,
+            "tremvibr": 128,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 246,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 22,
+            "tremvibr": 16,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 0,
+          "op1": {
+            "attdec": 111,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 15,
+            "tremvibr": 0,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 111,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 15,
+            "tremvibr": 0,
+            "wave": 2
+          },
+          "unused": 0
+        }
+      ],
+      "note": 48
+    },
+    {
+      "finetune": 128,
+      "flags": 5,
+      "instruments": [
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 246,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 6,
+            "tremvibr": 128,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 246,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 22,
+            "tremvibr": 16,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": -12,
+          "feedback": 6,
+          "op1": {
+            "attdec": 79,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 15,
+            "tremvibr": 0,
+            "wave": 2
+          },
+          "op2": {
+            "attdec": 79,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 15,
+            "tremvibr": 0,
+            "wave": 2
+          },
+          "unused": 0
+        }
+      ],
+      "note": 48
+    },
+    {
+      "finetune": 128,
+      "flags": 1,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 8,
+          "op1": {
+            "attdec": 248,
+            "level": 4,
+            "scale": 64,
+            "sustrel": 209,
+            "tremvibr": 21,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 245,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 120,
+            "tremvibr": 18,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 73
+    },
+    {
+      "finetune": 128,
+      "flags": 1,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 22,
+          "op1": {
+            "attdec": 232,
+            "level": 13,
+            "scale": 0,
+            "sustrel": 236,
+            "tremvibr": 1,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 165,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 247,
+            "tremvibr": 1,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 4
+    },
+    {
+      "finetune": 128,
+      "flags": 1,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 58,
+          "op1": {
+            "attdec": 115,
+            "level": 7,
+            "scale": 0,
+            "sustrel": 194,
+            "tremvibr": 47,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 196,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 180,
+            "tremvibr": 49,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 4
+    },
+    {
+      "finetune": 128,
+      "flags": 1,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 10,
+          "op1": {
+            "attdec": 93,
+            "level": 11,
+            "scale": 0,
+            "sustrel": 220,
+            "tremvibr": 1,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 247,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 111,
+            "tremvibr": 159,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 16
+    },
+    {
+      "finetune": 128,
+      "flags": 1,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 10,
+          "op1": {
+            "attdec": 201,
+            "level": 7,
+            "scale": 0,
+            "sustrel": 199,
+            "tremvibr": 0,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 244,
+            "level": 0,
+            "scale": 0,
+            "sustrel": 95,
+            "tremvibr": 159,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 16
+    },
+    {
+      "finetune": 128,
+      "flags": 1,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 8,
+          "op1": {
+            "attdec": 242,
+            "level": 15,
+            "scale": 64,
+            "sustrel": 96,
+            "tremvibr": 198,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 244,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 122,
+            "tremvibr": 212,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 90
+    },
+    {
+      "finetune": 128,
+      "flags": 1,
+      "instruments": [
+        {
+          "basenote": 0,
+          "feedback": 8,
+          "op1": {
+            "attdec": 242,
+            "level": 15,
+            "scale": 64,
+            "sustrel": 96,
+            "tremvibr": 134,
+            "wave": 1
+          },
+          "op2": {
+            "attdec": 242,
+            "level": 0,
+            "scale": 128,
+            "sustrel": 183,
+            "tremvibr": 148,
+            "wave": 0
+          },
+          "unused": 0
+        },
+        {
+          "basenote": 0,
+          "feedback": 0,
+          "op1": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "op2": {
+            "attdec": 0,
+            "level": 63,
+            "scale": 0,
+            "sustrel": 0,
+            "tremvibr": 0,
+            "wave": 0
+          },
+          "unused": 0
+        }
+      ],
+      "note": 90
+    }
+  ],
+  "magic": "234f504c5f494923"
+}
