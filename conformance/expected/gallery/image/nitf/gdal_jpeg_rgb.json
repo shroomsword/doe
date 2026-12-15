@@ -8,11 +8,11 @@
       "headerdatalength": "00000"
     },
     "filebgcolor": "000000",
-    "filecopynumber": "00001",
+    "filecopynumber": "00000",
     "filedatetime": {},
     "fileheaderlength": "000404",
-    "filelength": "000000001051",
-    "filenumofcopys": "00001",
+    "filelength": "000000001604",
+    "filenumofcopys": "00000",
     "fileprofilename": "4e495446",
     "filesecurity": {
       "classauthority": "                                        ",
@@ -32,13 +32,13 @@
       "securitysystem": "  ",
       "sourcedate": "        "
     },
-    "filetitle": "Sample NITF file for doe                                                        ",
+    "filetitle": "doe sample                                                                      ",
     "fileversion": "30322e3130",
     "ldnfo": [],
     "linfo": [
       {
-        "lengthimagesegment": "0000000064",
-        "lengthimagesubheader": "000583"
+        "lengthimagesegment": "0000000671",
+        "lengthimagesubheader": "000529"
       }
     ],
     "lnnfo": [],
@@ -49,9 +49,9 @@
     "numimagesegments": "001",
     "numreservedextension": "000",
     "numtextfiles": "000",
-    "originatingstationid": "DOESTATION",
-    "originatorname": "Doe Sample              ",
-    "originatorphone": "+0000000000       ",
+    "originatingstationid": "DOE       ",
+    "originatorname": "doe                     ",
+    "originatorphone": "                  ",
     "reservednumx": "000",
     "standardtype": "42463031",
     "userdefinedheader": {
@@ -70,11 +70,27 @@
             "imgfiltercondition": "4e",
             "luts": [],
             "numluts": "0",
-            "representation": "M ",
+            "representation": "Y ",
+            "subcategory": "      "
+          },
+          {
+            "imgfiltercode": "   ",
+            "imgfiltercondition": "4e",
+            "luts": [],
+            "numluts": "0",
+            "representation": "Cb",
+            "subcategory": "      "
+          },
+          {
+            "imgfiltercode": "   ",
+            "imgfiltercondition": "4e",
+            "luts": [],
+            "numluts": "0",
+            "representation": "Cr",
             "subcategory": "      "
           }
         ],
-        "compressionratecode": "N001",
+        "compressionratecode": "00.0",
         "encryption": {},
         "fileparttype": "494d",
         "imagecategory": "VIS     ",
@@ -84,9 +100,9 @@
           "headerdatalength": "00000"
         },
         "imagegeoloc": "                                                            ",
-        "imageid1": "IMG0000001",
-        "imageid2": "Sample image                                                                    ",
-        "imagerepresentation": "MONO    ",
+        "imageid1": "doe rgb   ",
+        "imageid2": "                                                                                ",
+        "imagerepresentation": "YCbCr601",
         "imagesecurityclassification": {
           "classauthority": "                                        ",
           "classauthoritytype": " ",
@@ -105,25 +121,23 @@
           "securitysystem": "  ",
           "sourcedate": "        "
         },
-        "imagesource": "DOE                                       ",
-        "imgcomments": [
-          {}
-        ],
-        "imgcompression": "C8",
+        "imagesource": "Unknown                                   ",
+        "imgcomments": [],
+        "imgcompression": "C3",
         "imgdisplaylevel": "001",
         "imglocation": "0000000000",
         "imgmagnification": "1.0 ",
-        "imgmode": "B",
-        "imgsynccode": "N",
-        "numbands": "1",
+        "imgmode": "P",
+        "imgsynccode": "0",
+        "numbands": "3",
         "numblockspercol": "0001",
         "numblocksperrow": "0001",
-        "numimgcomments": "1",
+        "numimgcomments": "0",
         "numpixelsperband": "08",
         "numpixelsperblockhorz": "0016",
-        "numpixelsperblockvert": "0016",
+        "numpixelsperblockvert": "0008",
         "numsigcols": "00000016",
-        "numsigrows": "00000016",
+        "numsigrows": "00000008",
         "pixeljustification": "R",
         "pixelvaluetype": "INT",
         "targetid": "                 ",

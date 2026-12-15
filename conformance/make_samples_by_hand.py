@@ -2513,16 +2513,6 @@ def more():
         total = header_length + len(body)
         return head_fixed + digits(total, 12) + digits(header_length, 6) + lengths + body
 
-    comment = field("A comment on the image.", 80)
-    image_sub_header = (
-        b"IM" + field("IMG0000001", 10) + b"20240517134507" + field("", 17) + field("Sample image", 80) + security() + field("0", 1)
-        + field("DOE", 42) + digits(16, 8) + digits(16, 8) + b"INT" + field("MONO", 8) + field("VIS", 8) + digits(8, 2) + b"R" + b"G"
-        + field("", 60) + b"1" + comment + b"C8" + field("N001", 4) + b"1" + field("M", 2) + field("", 6) + b"N" + field("", 3) + b"0"
-        + b"N" + b"B" + digits(1, 4) + digits(1, 4) + digits(16, 4) + digits(16, 4) + digits(8, 2) + digits(1, 3) + digits(0, 3)
-        + field("0000000000", 10) + field("1.0", 4) + digits(0, 5) + digits(0, 5)
-    )
-    put("image/nitf", "one_image", nitf(image=(image_sub_header, bytes(range(64)))))
-
     graphic_sub_header = (
         b"SY" + field("SYM0000001", 10) + field("A symbol", 20) + security() + field("0", 1) + b"C" + field("", 13) + digits(1, 3) + digits(0, 3)
         + field("0000000000", 10) + field("0000000000", 10) + b"C" + field("0000000000", 10) + field("", 2) + digits(0, 5)

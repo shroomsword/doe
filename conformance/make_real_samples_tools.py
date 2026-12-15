@@ -880,6 +880,29 @@ def make_xwd():
             put("image/xwd", sample, (Path(tmp) / f"x{depth}.xwd").read_bytes())
 
 
+def make_nitf():
+    # NITF 2.1 files of GDAL (gdal_translate -of NITF) of small images in PPM and PGM, with the dates fixed; the images
+    # are JPEG compressed (IC=C3), since the definition reads the compression rate field (COMRAT) that a file of
+    # uncompressed images (IC=NC) does not have
+    exe = shutil.which("gdal_translate")
+    if not exe:
+        raise Missing("gdal_translate")
+    rgb = b"P6\n16 8\n255\n" + b"".join(bytes((x * 16, y * 32, (x + y) * 8)) for y in range(8) for x in range(16))
+    gray = b"P5\n16 8\n255\n" + bytes((x * 16 + y * 3) & 255 for y in range(8) for x in range(16))
+    with tempfile.TemporaryDirectory() as tmp:
+        (Path(tmp) / "rgb.ppm").write_bytes(rgb)
+        (Path(tmp) / "gray.pgm").write_bytes(gray)
+        for source, sample, options in (
+            ("rgb.ppm", "gdal_jpeg_rgb", ["ICORDS=G", "IID1=doe rgb", "ONAME=doe"]),
+            ("gray.pgm", "gdal_jpeg_gray_text", ["ICORDS=G", "IID1=doe gray", "TEXT=DATA_0=Hello, NITF.", "TEXT=HEADER_0=doe"]),
+        ):
+            command = [exe, "-q", "-of", "NITF", "-co", "IC=C3", "-co", "FDT=20240102030405", "-co", "IDATIM=20240102030405", "-co", "OSTAID=DOE", "-co", "FTITLE=doe sample"]
+            for option in options:
+                command += ["-co", option]
+            run(command + [source, "x.ntf"], cwd=tmp)
+            put("image/nitf", sample, (Path(tmp) / "x.ntf").read_bytes())
+
+
 PHAR_CODE = r"""
 $dir = $argv[1];
 @mkdir("$dir/src/lib", 0777, true);
@@ -1029,7 +1052,7 @@ def make_tls():
 
 ALL = [
     make_gettext, make_dtb, make_uimage, make_cc65, make_tap, make_xar, make_zchunk, make_zisofs, make_android,
-    make_partition_tables, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_dex, make_gpg, make_msi, make_pe, make_windres, make_dcx, make_xwd, make_edid, make_netmon, make_php, make_ruby, make_phar,
+    make_partition_tables, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_dex, make_gpg, make_msi, make_pe, make_windres, make_dcx, make_nitf, make_xwd, make_edid, make_netmon, make_php, make_ruby, make_phar,
     make_dbf_shapefile, make_ffmpeg, make_websocket, make_tls, make_mar, make_efi, make_cpio, make_lzma_alone, make_lzip, make_zlib_stream, make_snappy, make_compress_z, make_lzop, make_brotli, make_decoders, make_woff2, make_xz, make_zstd, make_lz4, make_gzip, make_bzip2,
 ]
 
