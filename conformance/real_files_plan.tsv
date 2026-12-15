@@ -57,7 +57,7 @@ image/xwd	crafted	xwd	xvfb-run sh -c 'xwd -root -silent > x.xwd' (or convert)	ap
 log/aix_utmp	crafted	AIX	copy /etc/utmp of an AIX system	an AIX machine	hard
 log/hashcat_restore	crafted	hashcat	hashcat -m 0 --session s hash mask, interrupted with Ctrl-C: s.restore	apt: hashcat	easy
 log/sudoers_ts	crafted	sudo	sudo -v on a machine with the tty timestamp type: /var/lib/sudo/ts/USER	apt: sudo	medium	needs root to read
-log/systemd_journal	crafted	systemd-journal-remote	printf export-format entries | systemd-journal-remote -o x.journal -	apt: systemd-journal-remote	easy
+log/systemd_journal	crafted	systemd-journal-remote	printf export-format entries | systemd-journal-remote -o x.journal -	apt: systemd-journal-remote	blocked	systemd-journal-remote writes a sparse file of 6.3 MB with a data hash table of 176128 bytes (set by a maximum file size that it has no option for), and the definition reads the whole table; the file and machine IDs are random; a small file needs journald with SystemMaxFileSize, which needs root
 log/windows_evt_log	crafted	Windows XP	copy a .evt of a Windows XP or 2003 system, or from the test data of libevt (LGPL)	a VM, or libevt test data	hard
 macos/compressed_resource	crafted	classic Mac OS	a resource of a System file compressed with dcmp 0, 1 or 2, from a disk image of Mac OS 7	an emulator disk image	hard	not free: fetched by hash if at all
 macos/ds_store	crafted	ds_store	the python ds_store library writes a .DS_Store, or Finder on a macOS runner	pip: ds_store	medium
