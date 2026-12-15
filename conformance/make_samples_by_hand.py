@@ -231,34 +231,6 @@ def network():
         packets += struct.pack(">HHI", 8 + len(body), len(body), index * 20000) + body
     put("network/rtpdump", "three_packets", header + packets)
 
-    # hashcat: the handshake of a network (WPA) in the two files that hashcat reads
-    def handshake(essid, seed):
-        mac_ap = bytes([0x00, 0x11, 0x22, 0x33, 0x44, seed])
-        mac_station = bytes([0xAA, 0xBB, 0xCC, 0xDD, 0xEE, seed])
-        nonce_ap = bytes((i * 7 + seed) & 0xFF for i in range(32))
-        nonce_station = bytes((i * 5 + seed) & 0xFF for i in range(32))
-        eapol = bytes((i + seed) & 0xFF for i in range(121))
-        keymic = bytes(range(seed, seed + 16))
-        return essid, mac_ap, mac_station, nonce_ap, nonce_station, eapol, keymic
-
-    def hccapx_record(essid, mac_ap, mac_station, nonce_ap, nonce_station, eapol, keymic, keyver=2):
-        # the first bit says whether the replay counter was ignored, the other seven which messages were paired
-        return (
-            b"HCPX" + struct.pack("<I", 4) + bytes([(0 << 7) | 2, len(essid)])
-            + essid.ljust(32, b"\0") + bytes([keyver]) + keymic + mac_ap + nonce_ap + mac_station
-            + nonce_station + struct.pack("<H", len(eapol)) + eapol.ljust(256, b"\0")
-        )
-
-    put("network/hccapx", "two_networks", hccapx_record(*handshake(b"doe-net", 1)) + hccapx_record(*handshake(b"second", 2), keyver=1))
-
-    def hccap_record(essid, mac_ap, mac_station, nonce_ap, nonce_station, eapol, keymic, keyver=2):
-        return (
-            essid.ljust(36, b"\0") + mac_ap + mac_station + nonce_station + nonce_ap
-            + eapol.ljust(256, b"\0") + struct.pack("<II", len(eapol), keyver) + keymic
-        )
-
-    put("network/hccap", "one_network", hccap_record(*handshake(b"doe-net", 3)))
-
     # DIME (draft-nielsen-dime-02): 12 bytes of header, then options, id, type and data, each padded to 4 bytes
     def dime_record(first, last, chunk, type_format, ident, kind, data, options=b""):
         head = bytes([(1 << 3) | (first << 2) | (last << 1) | chunk, type_format << 4])

@@ -903,6 +903,37 @@ def make_nitf():
             put("image/nitf", sample, (Path(tmp) / "x.ntf").read_bytes())
 
 
+def wpa_handshake_hash(essid, psk, number):
+    """A line of the hashcat 22000 format for the second message of a handshake of WPA2 (key version 2), with a MIC computed
+    from the passphrase, so that the handshake is the one that a real client would send."""
+    import hmac
+
+    ap, station = bytes([2, 0, 0, 0, 0, number]), bytes([2, 0, 0, 0, 1, number])
+    nonce_ap, nonce_station = bytes((i + number) & 255 for i in range(32)), bytes((100 + i + number) & 255 for i in range(32))
+    pmk = hashlib.pbkdf2_hmac("sha1", psk, essid, 4096, 32)
+    data = min(ap, station) + max(ap, station) + min(nonce_ap, nonce_station) + max(nonce_ap, nonce_station)
+    kck = b"".join(hmac.new(pmk, b"Pairwise key expansion\0" + data + bytes([i]), hashlib.sha1).digest() for i in range(4))[:16]
+    rsn = bytes.fromhex("30140100000fac040100000fac040100000fac020000")
+    key = struct.pack(">BHHQ", 2, 0x010A, 16, 1) + nonce_station + bytes(16 + 8 + 8 + 16) + struct.pack(">H", len(rsn)) + rsn
+    eapol = bytes([2, 3]) + struct.pack(">H", len(key)) + key
+    mic = hmac.new(kck, eapol, hashlib.sha1).digest()[:16]
+    return "WPA*02*" + "*".join(x.hex() for x in (mic, ap, station, essid, nonce_ap, eapol)) + "*00\n"
+
+
+def make_hccap():
+    # the handshakes are put in a capture by hcxhash2cap, and hcxpcapngtool writes the files for hashcat (mode 2500)
+    for tool in ("hcxhash2cap", "hcxpcapngtool"):
+        need(tool)
+    networks = [(b"doe-net", b"doe-password", 1), (b"second", b"another passphrase", 2)]
+    with tempfile.TemporaryDirectory() as tmp:
+        for count, output in ((1, "hccap"), (2, "hccapx")):
+            (Path(tmp) / "h.22000").write_text("".join(wpa_handshake_hash(*network) for network in networks[:count]))
+            run(["hcxhash2cap", "--pmkid-eapol=h.22000", "-c", "h.cap"], cwd=tmp)
+            run(["hcxpcapngtool", f"--{output}=x.{output}", "h.cap"], cwd=tmp)
+            put(f"network/{output}", "hcxtools_" + ("one_network" if count == 1 else "two_networks"), (Path(tmp) / f"x.{output}").read_bytes())
+            (Path(tmp) / "h.cap").unlink()
+
+
 PHAR_CODE = r"""
 $dir = $argv[1];
 @mkdir("$dir/src/lib", 0777, true);
@@ -1052,7 +1083,7 @@ def make_tls():
 
 ALL = [
     make_gettext, make_dtb, make_uimage, make_cc65, make_tap, make_xar, make_zchunk, make_zisofs, make_android,
-    make_partition_tables, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_dex, make_gpg, make_msi, make_pe, make_windres, make_dcx, make_nitf, make_xwd, make_edid, make_netmon, make_php, make_ruby, make_phar,
+    make_partition_tables, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_dex, make_gpg, make_msi, make_pe, make_windres, make_dcx, make_hccap, make_nitf, make_xwd, make_edid, make_netmon, make_php, make_ruby, make_phar,
     make_dbf_shapefile, make_ffmpeg, make_websocket, make_tls, make_mar, make_efi, make_cpio, make_lzma_alone, make_lzip, make_zlib_stream, make_snappy, make_compress_z, make_lzop, make_brotli, make_decoders, make_woff2, make_xz, make_zstd, make_lz4, make_gzip, make_bzip2,
 ]
 
