@@ -55,29 +55,74 @@
     "can832x624px75hz": false,
     "reserved": 0
   },
-  "featuresflags": 46,
+  "featuresflags": 6,
   "gamma": 2.2,
   "gammamod": 120,
   "inputflags": 165,
   "magic": "00ffffffffffff00",
-  "mfgbytes": 4581,
-  "mfgidch1": 4,
-  "mfgidch2": 15,
-  "mfgidch3": 5,
-  "mfgstr": "DOE",
-  "mfgweek": 12,
-  "mfgyear": 2024,
-  "mfgyearmod": 34,
+  "mfgbytes": 18708,
+  "mfgidch1": 18,
+  "mfgidch2": 8,
+  "mfgidch3": 20,
+  "mfgstr": "RHT",
+  "mfgweek": 42,
+  "mfgyear": 2014,
+  "mfgyearmod": 24,
   "productcode": 4660,
-  "screensizeh": 53,
-  "screensizev": 30,
-  "serial": 16909060,
+  "screensizeh": 26,
+  "screensizev": 19,
+  "serial": 0,
   "stdtimings": [
+    {
+      "aspectratio": 3,
+      "byteslookahead": "e1c0",
+      "horizactivepixels": 2048,
+      "horizactivepixelsmod": 225,
+      "isused": true,
+      "refreshrate": 60,
+      "refreshratemod": 0
+    },
     {
       "aspectratio": 3,
       "byteslookahead": "d1c0",
       "horizactivepixels": 1920,
       "horizactivepixelsmod": 209,
+      "isused": true,
+      "refreshrate": 60,
+      "refreshratemod": 0
+    },
+    {
+      "aspectratio": 0,
+      "byteslookahead": "d100",
+      "horizactivepixels": 1920,
+      "horizactivepixelsmod": 209,
+      "isused": true,
+      "refreshrate": 60,
+      "refreshratemod": 0
+    },
+    {
+      "aspectratio": 1,
+      "byteslookahead": "a940",
+      "horizactivepixels": 1600,
+      "horizactivepixelsmod": 169,
+      "isused": true,
+      "refreshrate": 60,
+      "refreshratemod": 0
+    },
+    {
+      "aspectratio": 0,
+      "byteslookahead": "b300",
+      "horizactivepixels": 1680,
+      "horizactivepixelsmod": 179,
+      "isused": true,
+      "refreshrate": 60,
+      "refreshratemod": 0
+    },
+    {
+      "aspectratio": 0,
+      "byteslookahead": "9500",
+      "horizactivepixels": 1440,
+      "horizactivepixelsmod": 149,
       "isused": true,
       "refreshrate": 60,
       "refreshratemod": 0
@@ -92,58 +137,13 @@
       "refreshratemod": 0
     },
     {
-      "aspectratio": 3,
-      "byteslookahead": "a9c0",
-      "horizactivepixels": 1600,
-      "horizactivepixelsmod": 169,
+      "aspectratio": 1,
+      "byteslookahead": "8140",
+      "horizactivepixels": 1280,
+      "horizactivepixelsmod": 129,
       "isused": true,
       "refreshrate": 60,
       "refreshratemod": 0
-    },
-    {
-      "aspectratio": 0,
-      "byteslookahead": "0101",
-      "horizactivepixels": null,
-      "horizactivepixelsmod": 1,
-      "isused": false,
-      "refreshrate": null,
-      "refreshratemod": 1
-    },
-    {
-      "aspectratio": 0,
-      "byteslookahead": "0101",
-      "horizactivepixels": null,
-      "horizactivepixelsmod": 1,
-      "isused": false,
-      "refreshrate": null,
-      "refreshratemod": 1
-    },
-    {
-      "aspectratio": 0,
-      "byteslookahead": "0101",
-      "horizactivepixels": null,
-      "horizactivepixelsmod": 1,
-      "isused": false,
-      "refreshrate": null,
-      "refreshratemod": 1
-    },
-    {
-      "aspectratio": 0,
-      "byteslookahead": "0101",
-      "horizactivepixels": null,
-      "horizactivepixelsmod": 1,
-      "isused": false,
-      "refreshrate": null,
-      "refreshratemod": 1
-    },
-    {
-      "aspectratio": 0,
-      "byteslookahead": "0101",
-      "horizactivepixels": null,
-      "horizactivepixelsmod": 1,
-      "isused": false,
-      "refreshrate": null,
-      "refreshratemod": 1
     }
   ]
 }

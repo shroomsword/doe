@@ -1399,27 +1399,6 @@ def small():
         op2 += f"Instrument {i}".encode().ljust(32, b"\0")
     put("media/genmidi_op2", "patches", op2)
 
-    # EDID 1.4 (VESA, 128 bytes): the header, the vendor "DOE", the colour coordinates, the timings and a checksum
-    def edid_chroma(points):
-        values = [round(v * 1024) for point in points for v in point]  # rx ry gx gy bx by wx wy
-        low = 0
-        for v in values:
-            low = (low << 2) | (v & 3)
-        return struct.pack(">H", low) + bytes(v >> 2 for v in values)
-
-    vendor = ((ord("D") - 64) << 10) | ((ord("O") - 64) << 5) | (ord("E") - 64)
-    edid = bytes([0, 255, 255, 255, 255, 255, 255, 0]) + struct.pack(">H", vendor) + struct.pack("<HI", 0x1234, 0x01020304)
-    edid += bytes([12, 2024 - 1990, 1, 4, 0xA5, 53, 30, 120, 0x2E])  # week, year, version 1.4, digital input, 53x30 cm, gamma 2.2, features
-    edid += edid_chroma([(0.640, 0.330), (0.300, 0.600), (0.150, 0.060), (0.3127, 0.3290)])
-    edid += bytes([0x21, 0x08, 0x00])  # established timings: 640x480 at 60 and 75 Hz, 800x600 at 60 Hz (bit 0x20 of byte 0 is 640x480 60)
-    edid += bytes([0xD1, 0xC0, 0x81, 0x80, 0xA9, 0xC0, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01])  # standard timings
-    edid += bytes([0x02, 0x3A, 0x80, 0x18, 0x71, 0x38, 0x2D, 0x40, 0x58, 0x2C, 0x45, 0x00, 0x13, 0x2A, 0x21, 0x00, 0x00, 0x1E])  # 1920x1080 at 60 Hz
-    edid += bytes([0, 0, 0, 0xFC, 0]) + b"DOE MONITOR\n " + bytes([0, 0, 0, 0xFD, 0, 50, 76, 30, 81, 20, 0, 10]) + b"    "[:0]
-    edid = edid.ljust(126, b"\0") + bytes([0])
-    edid += bytes([(-sum(edid)) & 0xFF])
-    assert len(edid) == 128, len(edid)
-    put("hardware/edid", "monitor", edid)
-
     # MIFARE Classic 1K dump: sixteen sectors of four blocks; block 0 has the UID, and each sector ends with a trailer.
     # Sector 1, block 0 is a value block: 1000, its inverse, 1000 again, and the block's address with its inverse.
     uid = bytes([0xDE, 0xAD, 0xBE, 0xEF])
