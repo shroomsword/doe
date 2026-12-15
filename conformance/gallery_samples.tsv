@@ -88,7 +88,7 @@ game/warcraft_2_pud	crafted	game/warcraft_2_pud	built by make_samples_by_hand.py
 geospatial/shapefile_index	real	geospatial/shapefile_index	pyshp (run by make_real_samples_tools.py) (the other files come from the other scripts: make_gallery_samples.py, make_samples_by_hand.py, make_real_samples_libs.py)	MIT (this repository)	
 geospatial/shapefile_main	real	geospatial/shapefile_main	pyshp (run by make_real_samples_tools.py) (the other files come from the other scripts: make_gallery_samples.py, make_samples_by_hand.py, make_real_samples_libs.py)	MIT (this repository)	
 hardware/dtb	real	hardware/dtb	dtc (device-tree-compiler) (run by make_real_samples_tools.py) (the other files come from the other scripts: make_gallery_samples.py, make_samples_by_hand.py, make_real_samples_libs.py)	MIT (this repository)	
-hardware/edid	crafted	hardware/edid	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
+hardware/edid	real	hardware/edid	the EDID of the QEMU virtual display, read from /sys/class/drm (run by make_real_samples_tools.py)	MIT (this repository)	vendor RHT, a base block and a CTA-861 extension block
 hardware/mifare/mifare_classic	crafted	hardware/mifare/mifare_classic	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	sector 1 block 0 is a value block
 image/bmp	real	image/bmp	Pillow (the image library), run by make_real_samples_libs.py (the other files are built by hand: make_gallery_samples.py or make_samples_by_hand.py)	MIT (this repository)	
 image/dicom	real	image/dicom	pydicom, run by make_real_samples_libs.py (the other files are built by hand: make_gallery_samples.py or make_samples_by_hand.py)	MIT (this repository)	

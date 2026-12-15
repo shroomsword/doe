@@ -46,7 +46,6 @@ game/quake_pak	crafted	qpakman	qpakman -o x.pak files	apt: qpakman	easy
 game/renderware_binary_stream	crafted	Blender	export a DFF with the DragonFF add-on	Blender	medium
 game/saints_row_2_vpp_pc	crafted	game data	community packer for VPP (vpp_tools)	community tool	hard
 game/warcraft_2_pud	crafted	Wargus	a map saved by the Warcraft II map editor, or the PUD tools of Wargus	Wargus	hard
-hardware/edid	crafted	edid-generator	build a .bin from the .S sources of edid-generator, or /sys/class/drm/*/edid of a machine	apt: edid-generator	easy
 hardware/mifare/mifare_classic	crafted	libnfc	nfc-mfclassic dump of a tag, or a dump from the libnfc test data	hardware, or libnfc test data	hard
 image/gimp_brush	crafted	GIMP	gimp -i -b with file-gbr-save	apt: gimp	medium
 image/icc_4	crafted	lcms2	a short C program with cmsCreateRGBProfile and cmsSetProfileVersion(4.3), or sRGB_v4_ICC_preference.icc of the ICC (redistributable)	apt: liblcms2-dev	medium
