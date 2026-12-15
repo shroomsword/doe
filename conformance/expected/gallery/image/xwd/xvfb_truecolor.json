@@ -1,0 +1,2080 @@
+{
+  "colormap": [
+    {
+      "blue": 0,
+      "entrynumber": 0,
+      "flags": 7,
+      "green": 0,
+      "padding": 0,
+      "red": 0
+    },
+    {
+      "blue": 257,
+      "entrynumber": 65793,
+      "flags": 7,
+      "green": 257,
+      "padding": 0,
+      "red": 257
+    },
+    {
+      "blue": 514,
+      "entrynumber": 131586,
+      "flags": 7,
+      "green": 514,
+      "padding": 0,
+      "red": 514
+    },
+    {
+      "blue": 771,
+      "entrynumber": 197379,
+      "flags": 7,
+      "green": 771,
+      "padding": 0,
+      "red": 771
+    },
+    {
+      "blue": 1028,
+      "entrynumber": 263172,
+      "flags": 7,
+      "green": 1028,
+      "padding": 0,
+      "red": 1028
+    },
+    {
+      "blue": 1285,
+      "entrynumber": 328965,
+      "flags": 7,
+      "green": 1285,
+      "padding": 0,
+      "red": 1285
+    },
+    {
+      "blue": 1542,
+      "entrynumber": 394758,
+      "flags": 7,
+      "green": 1542,
+      "padding": 0,
+      "red": 1542
+    },
+    {
+      "blue": 1799,
+      "entrynumber": 460551,
+      "flags": 7,
+      "green": 1799,
+      "padding": 0,
+      "red": 1799
+    },
+    {
+      "blue": 2056,
+      "entrynumber": 526344,
+      "flags": 7,
+      "green": 2056,
+      "padding": 0,
+      "red": 2056
+    },
+    {
+      "blue": 2313,
+      "entrynumber": 592137,
+      "flags": 7,
+      "green": 2313,
+      "padding": 0,
+      "red": 2313
+    },
+    {
+      "blue": 2570,
+      "entrynumber": 657930,
+      "flags": 7,
+      "green": 2570,
+      "padding": 0,
+      "red": 2570
+    },
+    {
+      "blue": 2827,
+      "entrynumber": 723723,
+      "flags": 7,
+      "green": 2827,
+      "padding": 0,
+      "red": 2827
+    },
+    {
+      "blue": 3084,
+      "entrynumber": 789516,
+      "flags": 7,
+      "green": 3084,
+      "padding": 0,
+      "red": 3084
+    },
+    {
+      "blue": 3341,
+      "entrynumber": 855309,
+      "flags": 7,
+      "green": 3341,
+      "padding": 0,
+      "red": 3341
+    },
+    {
+      "blue": 3598,
+      "entrynumber": 921102,
+      "flags": 7,
+      "green": 3598,
+      "padding": 0,
+      "red": 3598
+    },
+    {
+      "blue": 3855,
+      "entrynumber": 986895,
+      "flags": 7,
+      "green": 3855,
+      "padding": 0,
+      "red": 3855
+    },
+    {
+      "blue": 4112,
+      "entrynumber": 1052688,
+      "flags": 7,
+      "green": 4112,
+      "padding": 0,
+      "red": 4112
+    },
+    {
+      "blue": 4369,
+      "entrynumber": 1118481,
+      "flags": 7,
+      "green": 4369,
+      "padding": 0,
+      "red": 4369
+    },
+    {
+      "blue": 4626,
+      "entrynumber": 1184274,
+      "flags": 7,
+      "green": 4626,
+      "padding": 0,
+      "red": 4626
+    },
+    {
+      "blue": 4883,
+      "entrynumber": 1250067,
+      "flags": 7,
+      "green": 4883,
+      "padding": 0,
+      "red": 4883
+    },
+    {
+      "blue": 5140,
+      "entrynumber": 1315860,
+      "flags": 7,
+      "green": 5140,
+      "padding": 0,
+      "red": 5140
+    },
+    {
+      "blue": 5397,
+      "entrynumber": 1381653,
+      "flags": 7,
+      "green": 5397,
+      "padding": 0,
+      "red": 5397
+    },
+    {
+      "blue": 5654,
+      "entrynumber": 1447446,
+      "flags": 7,
+      "green": 5654,
+      "padding": 0,
+      "red": 5654
+    },
+    {
+      "blue": 5911,
+      "entrynumber": 1513239,
+      "flags": 7,
+      "green": 5911,
+      "padding": 0,
+      "red": 5911
+    },
+    {
+      "blue": 6168,
+      "entrynumber": 1579032,
+      "flags": 7,
+      "green": 6168,
+      "padding": 0,
+      "red": 6168
+    },
+    {
+      "blue": 6425,
+      "entrynumber": 1644825,
+      "flags": 7,
+      "green": 6425,
+      "padding": 0,
+      "red": 6425
+    },
+    {
+      "blue": 6682,
+      "entrynumber": 1710618,
+      "flags": 7,
+      "green": 6682,
+      "padding": 0,
+      "red": 6682
+    },
+    {
+      "blue": 6939,
+      "entrynumber": 1776411,
+      "flags": 7,
+      "green": 6939,
+      "padding": 0,
+      "red": 6939
+    },
+    {
+      "blue": 7196,
+      "entrynumber": 1842204,
+      "flags": 7,
+      "green": 7196,
+      "padding": 0,
+      "red": 7196
+    },
+    {
+      "blue": 7453,
+      "entrynumber": 1907997,
+      "flags": 7,
+      "green": 7453,
+      "padding": 0,
+      "red": 7453
+    },
+    {
+      "blue": 7710,
+      "entrynumber": 1973790,
+      "flags": 7,
+      "green": 7710,
+      "padding": 0,
+      "red": 7710
+    },
+    {
+      "blue": 7967,
+      "entrynumber": 2039583,
+      "flags": 7,
+      "green": 7967,
+      "padding": 0,
+      "red": 7967
+    },
+    {
+      "blue": 8224,
+      "entrynumber": 2105376,
+      "flags": 7,
+      "green": 8224,
+      "padding": 0,
+      "red": 8224
+    },
+    {
+      "blue": 8481,
+      "entrynumber": 2171169,
+      "flags": 7,
+      "green": 8481,
+      "padding": 0,
+      "red": 8481
+    },
+    {
+      "blue": 8738,
+      "entrynumber": 2236962,
+      "flags": 7,
+      "green": 8738,
+      "padding": 0,
+      "red": 8738
+    },
+    {
+      "blue": 8995,
+      "entrynumber": 2302755,
+      "flags": 7,
+      "green": 8995,
+      "padding": 0,
+      "red": 8995
+    },
+    {
+      "blue": 9252,
+      "entrynumber": 2368548,
+      "flags": 7,
+      "green": 9252,
+      "padding": 0,
+      "red": 9252
+    },
+    {
+      "blue": 9509,
+      "entrynumber": 2434341,
+      "flags": 7,
+      "green": 9509,
+      "padding": 0,
+      "red": 9509
+    },
+    {
+      "blue": 9766,
+      "entrynumber": 2500134,
+      "flags": 7,
+      "green": 9766,
+      "padding": 0,
+      "red": 9766
+    },
+    {
+      "blue": 10023,
+      "entrynumber": 2565927,
+      "flags": 7,
+      "green": 10023,
+      "padding": 0,
+      "red": 10023
+    },
+    {
+      "blue": 10280,
+      "entrynumber": 2631720,
+      "flags": 7,
+      "green": 10280,
+      "padding": 0,
+      "red": 10280
+    },
+    {
+      "blue": 10537,
+      "entrynumber": 2697513,
+      "flags": 7,
+      "green": 10537,
+      "padding": 0,
+      "red": 10537
+    },
+    {
+      "blue": 10794,
+      "entrynumber": 2763306,
+      "flags": 7,
+      "green": 10794,
+      "padding": 0,
+      "red": 10794
+    },
+    {
+      "blue": 11051,
+      "entrynumber": 2829099,
+      "flags": 7,
+      "green": 11051,
+      "padding": 0,
+      "red": 11051
+    },
+    {
+      "blue": 11308,
+      "entrynumber": 2894892,
+      "flags": 7,
+      "green": 11308,
+      "padding": 0,
+      "red": 11308
+    },
+    {
+      "blue": 11565,
+      "entrynumber": 2960685,
+      "flags": 7,
+      "green": 11565,
+      "padding": 0,
+      "red": 11565
+    },
+    {
+      "blue": 11822,
+      "entrynumber": 3026478,
+      "flags": 7,
+      "green": 11822,
+      "padding": 0,
+      "red": 11822
+    },
+    {
+      "blue": 12079,
+      "entrynumber": 3092271,
+      "flags": 7,
+      "green": 12079,
+      "padding": 0,
+      "red": 12079
+    },
+    {
+      "blue": 12336,
+      "entrynumber": 3158064,
+      "flags": 7,
+      "green": 12336,
+      "padding": 0,
+      "red": 12336
+    },
+    {
+      "blue": 12593,
+      "entrynumber": 3223857,
+      "flags": 7,
+      "green": 12593,
+      "padding": 0,
+      "red": 12593
+    },
+    {
+      "blue": 12850,
+      "entrynumber": 3289650,
+      "flags": 7,
+      "green": 12850,
+      "padding": 0,
+      "red": 12850
+    },
+    {
+      "blue": 13107,
+      "entrynumber": 3355443,
+      "flags": 7,
+      "green": 13107,
+      "padding": 0,
+      "red": 13107
+    },
+    {
+      "blue": 13364,
+      "entrynumber": 3421236,
+      "flags": 7,
+      "green": 13364,
+      "padding": 0,
+      "red": 13364
+    },
+    {
+      "blue": 13621,
+      "entrynumber": 3487029,
+      "flags": 7,
+      "green": 13621,
+      "padding": 0,
+      "red": 13621
+    },
+    {
+      "blue": 13878,
+      "entrynumber": 3552822,
+      "flags": 7,
+      "green": 13878,
+      "padding": 0,
+      "red": 13878
+    },
+    {
+      "blue": 14135,
+      "entrynumber": 3618615,
+      "flags": 7,
+      "green": 14135,
+      "padding": 0,
+      "red": 14135
+    },
+    {
+      "blue": 14392,
+      "entrynumber": 3684408,
+      "flags": 7,
+      "green": 14392,
+      "padding": 0,
+      "red": 14392
+    },
+    {
+      "blue": 14649,
+      "entrynumber": 3750201,
+      "flags": 7,
+      "green": 14649,
+      "padding": 0,
+      "red": 14649
+    },
+    {
+      "blue": 14906,
+      "entrynumber": 3815994,
+      "flags": 7,
+      "green": 14906,
+      "padding": 0,
+      "red": 14906
+    },
+    {
+      "blue": 15163,
+      "entrynumber": 3881787,
+      "flags": 7,
+      "green": 15163,
+      "padding": 0,
+      "red": 15163
+    },
+    {
+      "blue": 15420,
+      "entrynumber": 3947580,
+      "flags": 7,
+      "green": 15420,
+      "padding": 0,
+      "red": 15420
+    },
+    {
+      "blue": 15677,
+      "entrynumber": 4013373,
+      "flags": 7,
+      "green": 15677,
+      "padding": 0,
+      "red": 15677
+    },
+    {
+      "blue": 15934,
+      "entrynumber": 4079166,
+      "flags": 7,
+      "green": 15934,
+      "padding": 0,
+      "red": 15934
+    },
+    {
+      "blue": 16191,
+      "entrynumber": 4144959,
+      "flags": 7,
+      "green": 16191,
+      "padding": 0,
+      "red": 16191
+    },
+    {
+      "blue": 16448,
+      "entrynumber": 4210752,
+      "flags": 7,
+      "green": 16448,
+      "padding": 0,
+      "red": 16448
+    },
+    {
+      "blue": 16705,
+      "entrynumber": 4276545,
+      "flags": 7,
+      "green": 16705,
+      "padding": 0,
+      "red": 16705
+    },
+    {
+      "blue": 16962,
+      "entrynumber": 4342338,
+      "flags": 7,
+      "green": 16962,
+      "padding": 0,
+      "red": 16962
+    },
+    {
+      "blue": 17219,
+      "entrynumber": 4408131,
+      "flags": 7,
+      "green": 17219,
+      "padding": 0,
+      "red": 17219
+    },
+    {
+      "blue": 17476,
+      "entrynumber": 4473924,
+      "flags": 7,
+      "green": 17476,
+      "padding": 0,
+      "red": 17476
+    },
+    {
+      "blue": 17733,
+      "entrynumber": 4539717,
+      "flags": 7,
+      "green": 17733,
+      "padding": 0,
+      "red": 17733
+    },
+    {
+      "blue": 17990,
+      "entrynumber": 4605510,
+      "flags": 7,
+      "green": 17990,
+      "padding": 0,
+      "red": 17990
+    },
+    {
+      "blue": 18247,
+      "entrynumber": 4671303,
+      "flags": 7,
+      "green": 18247,
+      "padding": 0,
+      "red": 18247
+    },
+    {
+      "blue": 18504,
+      "entrynumber": 4737096,
+      "flags": 7,
+      "green": 18504,
+      "padding": 0,
+      "red": 18504
+    },
+    {
+      "blue": 18761,
+      "entrynumber": 4802889,
+      "flags": 7,
+      "green": 18761,
+      "padding": 0,
+      "red": 18761
+    },
+    {
+      "blue": 19018,
+      "entrynumber": 4868682,
+      "flags": 7,
+      "green": 19018,
+      "padding": 0,
+      "red": 19018
+    },
+    {
+      "blue": 19275,
+      "entrynumber": 4934475,
+      "flags": 7,
+      "green": 19275,
+      "padding": 0,
+      "red": 19275
+    },
+    {
+      "blue": 19532,
+      "entrynumber": 5000268,
+      "flags": 7,
+      "green": 19532,
+      "padding": 0,
+      "red": 19532
+    },
+    {
+      "blue": 19789,
+      "entrynumber": 5066061,
+      "flags": 7,
+      "green": 19789,
+      "padding": 0,
+      "red": 19789
+    },
+    {
+      "blue": 20046,
+      "entrynumber": 5131854,
+      "flags": 7,
+      "green": 20046,
+      "padding": 0,
+      "red": 20046
+    },
+    {
+      "blue": 20303,
+      "entrynumber": 5197647,
+      "flags": 7,
+      "green": 20303,
+      "padding": 0,
+      "red": 20303
+    },
+    {
+      "blue": 20560,
+      "entrynumber": 5263440,
+      "flags": 7,
+      "green": 20560,
+      "padding": 0,
+      "red": 20560
+    },
+    {
+      "blue": 20817,
+      "entrynumber": 5329233,
+      "flags": 7,
+      "green": 20817,
+      "padding": 0,
+      "red": 20817
+    },
+    {
+      "blue": 21074,
+      "entrynumber": 5395026,
+      "flags": 7,
+      "green": 21074,
+      "padding": 0,
+      "red": 21074
+    },
+    {
+      "blue": 21331,
+      "entrynumber": 5460819,
+      "flags": 7,
+      "green": 21331,
+      "padding": 0,
+      "red": 21331
+    },
+    {
+      "blue": 21588,
+      "entrynumber": 5526612,
+      "flags": 7,
+      "green": 21588,
+      "padding": 0,
+      "red": 21588
+    },
+    {
+      "blue": 21845,
+      "entrynumber": 5592405,
+      "flags": 7,
+      "green": 21845,
+      "padding": 0,
+      "red": 21845
+    },
+    {
+      "blue": 22102,
+      "entrynumber": 5658198,
+      "flags": 7,
+      "green": 22102,
+      "padding": 0,
+      "red": 22102
+    },
+    {
+      "blue": 22359,
+      "entrynumber": 5723991,
+      "flags": 7,
+      "green": 22359,
+      "padding": 0,
+      "red": 22359
+    },
+    {
+      "blue": 22616,
+      "entrynumber": 5789784,
+      "flags": 7,
+      "green": 22616,
+      "padding": 0,
+      "red": 22616
+    },
+    {
+      "blue": 22873,
+      "entrynumber": 5855577,
+      "flags": 7,
+      "green": 22873,
+      "padding": 0,
+      "red": 22873
+    },
+    {
+      "blue": 23130,
+      "entrynumber": 5921370,
+      "flags": 7,
+      "green": 23130,
+      "padding": 0,
+      "red": 23130
+    },
+    {
+      "blue": 23387,
+      "entrynumber": 5987163,
+      "flags": 7,
+      "green": 23387,
+      "padding": 0,
+      "red": 23387
+    },
+    {
+      "blue": 23644,
+      "entrynumber": 6052956,
+      "flags": 7,
+      "green": 23644,
+      "padding": 0,
+      "red": 23644
+    },
+    {
+      "blue": 23901,
+      "entrynumber": 6118749,
+      "flags": 7,
+      "green": 23901,
+      "padding": 0,
+      "red": 23901
+    },
+    {
+      "blue": 24158,
+      "entrynumber": 6184542,
+      "flags": 7,
+      "green": 24158,
+      "padding": 0,
+      "red": 24158
+    },
+    {
+      "blue": 24415,
+      "entrynumber": 6250335,
+      "flags": 7,
+      "green": 24415,
+      "padding": 0,
+      "red": 24415
+    },
+    {
+      "blue": 24672,
+      "entrynumber": 6316128,
+      "flags": 7,
+      "green": 24672,
+      "padding": 0,
+      "red": 24672
+    },
+    {
+      "blue": 24929,
+      "entrynumber": 6381921,
+      "flags": 7,
+      "green": 24929,
+      "padding": 0,
+      "red": 24929
+    },
+    {
+      "blue": 25186,
+      "entrynumber": 6447714,
+      "flags": 7,
+      "green": 25186,
+      "padding": 0,
+      "red": 25186
+    },
+    {
+      "blue": 25443,
+      "entrynumber": 6513507,
+      "flags": 7,
+      "green": 25443,
+      "padding": 0,
+      "red": 25443
+    },
+    {
+      "blue": 25700,
+      "entrynumber": 6579300,
+      "flags": 7,
+      "green": 25700,
+      "padding": 0,
+      "red": 25700
+    },
+    {
+      "blue": 25957,
+      "entrynumber": 6645093,
+      "flags": 7,
+      "green": 25957,
+      "padding": 0,
+      "red": 25957
+    },
+    {
+      "blue": 26214,
+      "entrynumber": 6710886,
+      "flags": 7,
+      "green": 26214,
+      "padding": 0,
+      "red": 26214
+    },
+    {
+      "blue": 26471,
+      "entrynumber": 6776679,
+      "flags": 7,
+      "green": 26471,
+      "padding": 0,
+      "red": 26471
+    },
+    {
+      "blue": 26728,
+      "entrynumber": 6842472,
+      "flags": 7,
+      "green": 26728,
+      "padding": 0,
+      "red": 26728
+    },
+    {
+      "blue": 26985,
+      "entrynumber": 6908265,
+      "flags": 7,
+      "green": 26985,
+      "padding": 0,
+      "red": 26985
+    },
+    {
+      "blue": 27242,
+      "entrynumber": 6974058,
+      "flags": 7,
+      "green": 27242,
+      "padding": 0,
+      "red": 27242
+    },
+    {
+      "blue": 27499,
+      "entrynumber": 7039851,
+      "flags": 7,
+      "green": 27499,
+      "padding": 0,
+      "red": 27499
+    },
+    {
+      "blue": 27756,
+      "entrynumber": 7105644,
+      "flags": 7,
+      "green": 27756,
+      "padding": 0,
+      "red": 27756
+    },
+    {
+      "blue": 28013,
+      "entrynumber": 7171437,
+      "flags": 7,
+      "green": 28013,
+      "padding": 0,
+      "red": 28013
+    },
+    {
+      "blue": 28270,
+      "entrynumber": 7237230,
+      "flags": 7,
+      "green": 28270,
+      "padding": 0,
+      "red": 28270
+    },
+    {
+      "blue": 28527,
+      "entrynumber": 7303023,
+      "flags": 7,
+      "green": 28527,
+      "padding": 0,
+      "red": 28527
+    },
+    {
+      "blue": 28784,
+      "entrynumber": 7368816,
+      "flags": 7,
+      "green": 28784,
+      "padding": 0,
+      "red": 28784
+    },
+    {
+      "blue": 29041,
+      "entrynumber": 7434609,
+      "flags": 7,
+      "green": 29041,
+      "padding": 0,
+      "red": 29041
+    },
+    {
+      "blue": 29298,
+      "entrynumber": 7500402,
+      "flags": 7,
+      "green": 29298,
+      "padding": 0,
+      "red": 29298
+    },
+    {
+      "blue": 29555,
+      "entrynumber": 7566195,
+      "flags": 7,
+      "green": 29555,
+      "padding": 0,
+      "red": 29555
+    },
+    {
+      "blue": 29812,
+      "entrynumber": 7631988,
+      "flags": 7,
+      "green": 29812,
+      "padding": 0,
+      "red": 29812
+    },
+    {
+      "blue": 30069,
+      "entrynumber": 7697781,
+      "flags": 7,
+      "green": 30069,
+      "padding": 0,
+      "red": 30069
+    },
+    {
+      "blue": 30326,
+      "entrynumber": 7763574,
+      "flags": 7,
+      "green": 30326,
+      "padding": 0,
+      "red": 30326
+    },
+    {
+      "blue": 30583,
+      "entrynumber": 7829367,
+      "flags": 7,
+      "green": 30583,
+      "padding": 0,
+      "red": 30583
+    },
+    {
+      "blue": 30840,
+      "entrynumber": 7895160,
+      "flags": 7,
+      "green": 30840,
+      "padding": 0,
+      "red": 30840
+    },
+    {
+      "blue": 31097,
+      "entrynumber": 7960953,
+      "flags": 7,
+      "green": 31097,
+      "padding": 0,
+      "red": 31097
+    },
+    {
+      "blue": 31354,
+      "entrynumber": 8026746,
+      "flags": 7,
+      "green": 31354,
+      "padding": 0,
+      "red": 31354
+    },
+    {
+      "blue": 31611,
+      "entrynumber": 8092539,
+      "flags": 7,
+      "green": 31611,
+      "padding": 0,
+      "red": 31611
+    },
+    {
+      "blue": 31868,
+      "entrynumber": 8158332,
+      "flags": 7,
+      "green": 31868,
+      "padding": 0,
+      "red": 31868
+    },
+    {
+      "blue": 32125,
+      "entrynumber": 8224125,
+      "flags": 7,
+      "green": 32125,
+      "padding": 0,
+      "red": 32125
+    },
+    {
+      "blue": 32382,
+      "entrynumber": 8289918,
+      "flags": 7,
+      "green": 32382,
+      "padding": 0,
+      "red": 32382
+    },
+    {
+      "blue": 32639,
+      "entrynumber": 8355711,
+      "flags": 7,
+      "green": 32639,
+      "padding": 0,
+      "red": 32639
+    },
+    {
+      "blue": 32896,
+      "entrynumber": 8421504,
+      "flags": 7,
+      "green": 32896,
+      "padding": 0,
+      "red": 32896
+    },
+    {
+      "blue": 33153,
+      "entrynumber": 8487297,
+      "flags": 7,
+      "green": 33153,
+      "padding": 0,
+      "red": 33153
+    },
+    {
+      "blue": 33410,
+      "entrynumber": 8553090,
+      "flags": 7,
+      "green": 33410,
+      "padding": 0,
+      "red": 33410
+    },
+    {
+      "blue": 33667,
+      "entrynumber": 8618883,
+      "flags": 7,
+      "green": 33667,
+      "padding": 0,
+      "red": 33667
+    },
+    {
+      "blue": 33924,
+      "entrynumber": 8684676,
+      "flags": 7,
+      "green": 33924,
+      "padding": 0,
+      "red": 33924
+    },
+    {
+      "blue": 34181,
+      "entrynumber": 8750469,
+      "flags": 7,
+      "green": 34181,
+      "padding": 0,
+      "red": 34181
+    },
+    {
+      "blue": 34438,
+      "entrynumber": 8816262,
+      "flags": 7,
+      "green": 34438,
+      "padding": 0,
+      "red": 34438
+    },
+    {
+      "blue": 34695,
+      "entrynumber": 8882055,
+      "flags": 7,
+      "green": 34695,
+      "padding": 0,
+      "red": 34695
+    },
+    {
+      "blue": 34952,
+      "entrynumber": 8947848,
+      "flags": 7,
+      "green": 34952,
+      "padding": 0,
+      "red": 34952
+    },
+    {
+      "blue": 35209,
+      "entrynumber": 9013641,
+      "flags": 7,
+      "green": 35209,
+      "padding": 0,
+      "red": 35209
+    },
+    {
+      "blue": 35466,
+      "entrynumber": 9079434,
+      "flags": 7,
+      "green": 35466,
+      "padding": 0,
+      "red": 35466
+    },
+    {
+      "blue": 35723,
+      "entrynumber": 9145227,
+      "flags": 7,
+      "green": 35723,
+      "padding": 0,
+      "red": 35723
+    },
+    {
+      "blue": 35980,
+      "entrynumber": 9211020,
+      "flags": 7,
+      "green": 35980,
+      "padding": 0,
+      "red": 35980
+    },
+    {
+      "blue": 36237,
+      "entrynumber": 9276813,
+      "flags": 7,
+      "green": 36237,
+      "padding": 0,
+      "red": 36237
+    },
+    {
+      "blue": 36494,
+      "entrynumber": 9342606,
+      "flags": 7,
+      "green": 36494,
+      "padding": 0,
+      "red": 36494
+    },
+    {
+      "blue": 36751,
+      "entrynumber": 9408399,
+      "flags": 7,
+      "green": 36751,
+      "padding": 0,
+      "red": 36751
+    },
+    {
+      "blue": 37008,
+      "entrynumber": 9474192,
+      "flags": 7,
+      "green": 37008,
+      "padding": 0,
+      "red": 37008
+    },
+    {
+      "blue": 37265,
+      "entrynumber": 9539985,
+      "flags": 7,
+      "green": 37265,
+      "padding": 0,
+      "red": 37265
+    },
+    {
+      "blue": 37522,
+      "entrynumber": 9605778,
+      "flags": 7,
+      "green": 37522,
+      "padding": 0,
+      "red": 37522
+    },
+    {
+      "blue": 37779,
+      "entrynumber": 9671571,
+      "flags": 7,
+      "green": 37779,
+      "padding": 0,
+      "red": 37779
+    },
+    {
+      "blue": 38036,
+      "entrynumber": 9737364,
+      "flags": 7,
+      "green": 38036,
+      "padding": 0,
+      "red": 38036
+    },
+    {
+      "blue": 38293,
+      "entrynumber": 9803157,
+      "flags": 7,
+      "green": 38293,
+      "padding": 0,
+      "red": 38293
+    },
+    {
+      "blue": 38550,
+      "entrynumber": 9868950,
+      "flags": 7,
+      "green": 38550,
+      "padding": 0,
+      "red": 38550
+    },
+    {
+      "blue": 38807,
+      "entrynumber": 9934743,
+      "flags": 7,
+      "green": 38807,
+      "padding": 0,
+      "red": 38807
+    },
+    {
+      "blue": 39064,
+      "entrynumber": 10000536,
+      "flags": 7,
+      "green": 39064,
+      "padding": 0,
+      "red": 39064
+    },
+    {
+      "blue": 39321,
+      "entrynumber": 10066329,
+      "flags": 7,
+      "green": 39321,
+      "padding": 0,
+      "red": 39321
+    },
+    {
+      "blue": 39578,
+      "entrynumber": 10132122,
+      "flags": 7,
+      "green": 39578,
+      "padding": 0,
+      "red": 39578
+    },
+    {
+      "blue": 39835,
+      "entrynumber": 10197915,
+      "flags": 7,
+      "green": 39835,
+      "padding": 0,
+      "red": 39835
+    },
+    {
+      "blue": 40092,
+      "entrynumber": 10263708,
+      "flags": 7,
+      "green": 40092,
+      "padding": 0,
+      "red": 40092
+    },
+    {
+      "blue": 40349,
+      "entrynumber": 10329501,
+      "flags": 7,
+      "green": 40349,
+      "padding": 0,
+      "red": 40349
+    },
+    {
+      "blue": 40606,
+      "entrynumber": 10395294,
+      "flags": 7,
+      "green": 40606,
+      "padding": 0,
+      "red": 40606
+    },
+    {
+      "blue": 40863,
+      "entrynumber": 10461087,
+      "flags": 7,
+      "green": 40863,
+      "padding": 0,
+      "red": 40863
+    },
+    {
+      "blue": 41120,
+      "entrynumber": 10526880,
+      "flags": 7,
+      "green": 41120,
+      "padding": 0,
+      "red": 41120
+    },
+    {
+      "blue": 41377,
+      "entrynumber": 10592673,
+      "flags": 7,
+      "green": 41377,
+      "padding": 0,
+      "red": 41377
+    },
+    {
+      "blue": 41634,
+      "entrynumber": 10658466,
+      "flags": 7,
+      "green": 41634,
+      "padding": 0,
+      "red": 41634
+    },
+    {
+      "blue": 41891,
+      "entrynumber": 10724259,
+      "flags": 7,
+      "green": 41891,
+      "padding": 0,
+      "red": 41891
+    },
+    {
+      "blue": 42148,
+      "entrynumber": 10790052,
+      "flags": 7,
+      "green": 42148,
+      "padding": 0,
+      "red": 42148
+    },
+    {
+      "blue": 42405,
+      "entrynumber": 10855845,
+      "flags": 7,
+      "green": 42405,
+      "padding": 0,
+      "red": 42405
+    },
+    {
+      "blue": 42662,
+      "entrynumber": 10921638,
+      "flags": 7,
+      "green": 42662,
+      "padding": 0,
+      "red": 42662
+    },
+    {
+      "blue": 42919,
+      "entrynumber": 10987431,
+      "flags": 7,
+      "green": 42919,
+      "padding": 0,
+      "red": 42919
+    },
+    {
+      "blue": 43176,
+      "entrynumber": 11053224,
+      "flags": 7,
+      "green": 43176,
+      "padding": 0,
+      "red": 43176
+    },
+    {
+      "blue": 43433,
+      "entrynumber": 11119017,
+      "flags": 7,
+      "green": 43433,
+      "padding": 0,
+      "red": 43433
+    },
+    {
+      "blue": 43690,
+      "entrynumber": 11184810,
+      "flags": 7,
+      "green": 43690,
+      "padding": 0,
+      "red": 43690
+    },
+    {
+      "blue": 43947,
+      "entrynumber": 11250603,
+      "flags": 7,
+      "green": 43947,
+      "padding": 0,
+      "red": 43947
+    },
+    {
+      "blue": 44204,
+      "entrynumber": 11316396,
+      "flags": 7,
+      "green": 44204,
+      "padding": 0,
+      "red": 44204
+    },
+    {
+      "blue": 44461,
+      "entrynumber": 11382189,
+      "flags": 7,
+      "green": 44461,
+      "padding": 0,
+      "red": 44461
+    },
+    {
+      "blue": 44718,
+      "entrynumber": 11447982,
+      "flags": 7,
+      "green": 44718,
+      "padding": 0,
+      "red": 44718
+    },
+    {
+      "blue": 44975,
+      "entrynumber": 11513775,
+      "flags": 7,
+      "green": 44975,
+      "padding": 0,
+      "red": 44975
+    },
+    {
+      "blue": 45232,
+      "entrynumber": 11579568,
+      "flags": 7,
+      "green": 45232,
+      "padding": 0,
+      "red": 45232
+    },
+    {
+      "blue": 45489,
+      "entrynumber": 11645361,
+      "flags": 7,
+      "green": 45489,
+      "padding": 0,
+      "red": 45489
+    },
+    {
+      "blue": 45746,
+      "entrynumber": 11711154,
+      "flags": 7,
+      "green": 45746,
+      "padding": 0,
+      "red": 45746
+    },
+    {
+      "blue": 46003,
+      "entrynumber": 11776947,
+      "flags": 7,
+      "green": 46003,
+      "padding": 0,
+      "red": 46003
+    },
+    {
+      "blue": 46260,
+      "entrynumber": 11842740,
+      "flags": 7,
+      "green": 46260,
+      "padding": 0,
+      "red": 46260
+    },
+    {
+      "blue": 46517,
+      "entrynumber": 11908533,
+      "flags": 7,
+      "green": 46517,
+      "padding": 0,
+      "red": 46517
+    },
+    {
+      "blue": 46774,
+      "entrynumber": 11974326,
+      "flags": 7,
+      "green": 46774,
+      "padding": 0,
+      "red": 46774
+    },
+    {
+      "blue": 47031,
+      "entrynumber": 12040119,
+      "flags": 7,
+      "green": 47031,
+      "padding": 0,
+      "red": 47031
+    },
+    {
+      "blue": 47288,
+      "entrynumber": 12105912,
+      "flags": 7,
+      "green": 47288,
+      "padding": 0,
+      "red": 47288
+    },
+    {
+      "blue": 47545,
+      "entrynumber": 12171705,
+      "flags": 7,
+      "green": 47545,
+      "padding": 0,
+      "red": 47545
+    },
+    {
+      "blue": 47802,
+      "entrynumber": 12237498,
+      "flags": 7,
+      "green": 47802,
+      "padding": 0,
+      "red": 47802
+    },
+    {
+      "blue": 48059,
+      "entrynumber": 12303291,
+      "flags": 7,
+      "green": 48059,
+      "padding": 0,
+      "red": 48059
+    },
+    {
+      "blue": 48316,
+      "entrynumber": 12369084,
+      "flags": 7,
+      "green": 48316,
+      "padding": 0,
+      "red": 48316
+    },
+    {
+      "blue": 48573,
+      "entrynumber": 12434877,
+      "flags": 7,
+      "green": 48573,
+      "padding": 0,
+      "red": 48573
+    },
+    {
+      "blue": 48830,
+      "entrynumber": 12500670,
+      "flags": 7,
+      "green": 48830,
+      "padding": 0,
+      "red": 48830
+    },
+    {
+      "blue": 49087,
+      "entrynumber": 12566463,
+      "flags": 7,
+      "green": 49087,
+      "padding": 0,
+      "red": 49087
+    },
+    {
+      "blue": 49344,
+      "entrynumber": 12632256,
+      "flags": 7,
+      "green": 49344,
+      "padding": 0,
+      "red": 49344
+    },
+    {
+      "blue": 49601,
+      "entrynumber": 12698049,
+      "flags": 7,
+      "green": 49601,
+      "padding": 0,
+      "red": 49601
+    },
+    {
+      "blue": 49858,
+      "entrynumber": 12763842,
+      "flags": 7,
+      "green": 49858,
+      "padding": 0,
+      "red": 49858
+    },
+    {
+      "blue": 50115,
+      "entrynumber": 12829635,
+      "flags": 7,
+      "green": 50115,
+      "padding": 0,
+      "red": 50115
+    },
+    {
+      "blue": 50372,
+      "entrynumber": 12895428,
+      "flags": 7,
+      "green": 50372,
+      "padding": 0,
+      "red": 50372
+    },
+    {
+      "blue": 50629,
+      "entrynumber": 12961221,
+      "flags": 7,
+      "green": 50629,
+      "padding": 0,
+      "red": 50629
+    },
+    {
+      "blue": 50886,
+      "entrynumber": 13027014,
+      "flags": 7,
+      "green": 50886,
+      "padding": 0,
+      "red": 50886
+    },
+    {
+      "blue": 51143,
+      "entrynumber": 13092807,
+      "flags": 7,
+      "green": 51143,
+      "padding": 0,
+      "red": 51143
+    },
+    {
+      "blue": 51400,
+      "entrynumber": 13158600,
+      "flags": 7,
+      "green": 51400,
+      "padding": 0,
+      "red": 51400
+    },
+    {
+      "blue": 51657,
+      "entrynumber": 13224393,
+      "flags": 7,
+      "green": 51657,
+      "padding": 0,
+      "red": 51657
+    },
+    {
+      "blue": 51914,
+      "entrynumber": 13290186,
+      "flags": 7,
+      "green": 51914,
+      "padding": 0,
+      "red": 51914
+    },
+    {
+      "blue": 52171,
+      "entrynumber": 13355979,
+      "flags": 7,
+      "green": 52171,
+      "padding": 0,
+      "red": 52171
+    },
+    {
+      "blue": 52428,
+      "entrynumber": 13421772,
+      "flags": 7,
+      "green": 52428,
+      "padding": 0,
+      "red": 52428
+    },
+    {
+      "blue": 52685,
+      "entrynumber": 13487565,
+      "flags": 7,
+      "green": 52685,
+      "padding": 0,
+      "red": 52685
+    },
+    {
+      "blue": 52942,
+      "entrynumber": 13553358,
+      "flags": 7,
+      "green": 52942,
+      "padding": 0,
+      "red": 52942
+    },
+    {
+      "blue": 53199,
+      "entrynumber": 13619151,
+      "flags": 7,
+      "green": 53199,
+      "padding": 0,
+      "red": 53199
+    },
+    {
+      "blue": 53456,
+      "entrynumber": 13684944,
+      "flags": 7,
+      "green": 53456,
+      "padding": 0,
+      "red": 53456
+    },
+    {
+      "blue": 53713,
+      "entrynumber": 13750737,
+      "flags": 7,
+      "green": 53713,
+      "padding": 0,
+      "red": 53713
+    },
+    {
+      "blue": 53970,
+      "entrynumber": 13816530,
+      "flags": 7,
+      "green": 53970,
+      "padding": 0,
+      "red": 53970
+    },
+    {
+      "blue": 54227,
+      "entrynumber": 13882323,
+      "flags": 7,
+      "green": 54227,
+      "padding": 0,
+      "red": 54227
+    },
+    {
+      "blue": 54484,
+      "entrynumber": 13948116,
+      "flags": 7,
+      "green": 54484,
+      "padding": 0,
+      "red": 54484
+    },
+    {
+      "blue": 54741,
+      "entrynumber": 14013909,
+      "flags": 7,
+      "green": 54741,
+      "padding": 0,
+      "red": 54741
+    },
+    {
+      "blue": 54998,
+      "entrynumber": 14079702,
+      "flags": 7,
+      "green": 54998,
+      "padding": 0,
+      "red": 54998
+    },
+    {
+      "blue": 55255,
+      "entrynumber": 14145495,
+      "flags": 7,
+      "green": 55255,
+      "padding": 0,
+      "red": 55255
+    },
+    {
+      "blue": 55512,
+      "entrynumber": 14211288,
+      "flags": 7,
+      "green": 55512,
+      "padding": 0,
+      "red": 55512
+    },
+    {
+      "blue": 55769,
+      "entrynumber": 14277081,
+      "flags": 7,
+      "green": 55769,
+      "padding": 0,
+      "red": 55769
+    },
+    {
+      "blue": 56026,
+      "entrynumber": 14342874,
+      "flags": 7,
+      "green": 56026,
+      "padding": 0,
+      "red": 56026
+    },
+    {
+      "blue": 56283,
+      "entrynumber": 14408667,
+      "flags": 7,
+      "green": 56283,
+      "padding": 0,
+      "red": 56283
+    },
+    {
+      "blue": 56540,
+      "entrynumber": 14474460,
+      "flags": 7,
+      "green": 56540,
+      "padding": 0,
+      "red": 56540
+    },
+    {
+      "blue": 56797,
+      "entrynumber": 14540253,
+      "flags": 7,
+      "green": 56797,
+      "padding": 0,
+      "red": 56797
+    },
+    {
+      "blue": 57054,
+      "entrynumber": 14606046,
+      "flags": 7,
+      "green": 57054,
+      "padding": 0,
+      "red": 57054
+    },
+    {
+      "blue": 57311,
+      "entrynumber": 14671839,
+      "flags": 7,
+      "green": 57311,
+      "padding": 0,
+      "red": 57311
+    },
+    {
+      "blue": 57568,
+      "entrynumber": 14737632,
+      "flags": 7,
+      "green": 57568,
+      "padding": 0,
+      "red": 57568
+    },
+    {
+      "blue": 57825,
+      "entrynumber": 14803425,
+      "flags": 7,
+      "green": 57825,
+      "padding": 0,
+      "red": 57825
+    },
+    {
+      "blue": 58082,
+      "entrynumber": 14869218,
+      "flags": 7,
+      "green": 58082,
+      "padding": 0,
+      "red": 58082
+    },
+    {
+      "blue": 58339,
+      "entrynumber": 14935011,
+      "flags": 7,
+      "green": 58339,
+      "padding": 0,
+      "red": 58339
+    },
+    {
+      "blue": 58596,
+      "entrynumber": 15000804,
+      "flags": 7,
+      "green": 58596,
+      "padding": 0,
+      "red": 58596
+    },
+    {
+      "blue": 58853,
+      "entrynumber": 15066597,
+      "flags": 7,
+      "green": 58853,
+      "padding": 0,
+      "red": 58853
+    },
+    {
+      "blue": 59110,
+      "entrynumber": 15132390,
+      "flags": 7,
+      "green": 59110,
+      "padding": 0,
+      "red": 59110
+    },
+    {
+      "blue": 59367,
+      "entrynumber": 15198183,
+      "flags": 7,
+      "green": 59367,
+      "padding": 0,
+      "red": 59367
+    },
+    {
+      "blue": 59624,
+      "entrynumber": 15263976,
+      "flags": 7,
+      "green": 59624,
+      "padding": 0,
+      "red": 59624
+    },
+    {
+      "blue": 59881,
+      "entrynumber": 15329769,
+      "flags": 7,
+      "green": 59881,
+      "padding": 0,
+      "red": 59881
+    },
+    {
+      "blue": 60138,
+      "entrynumber": 15395562,
+      "flags": 7,
+      "green": 60138,
+      "padding": 0,
+      "red": 60138
+    },
+    {
+      "blue": 60395,
+      "entrynumber": 15461355,
+      "flags": 7,
+      "green": 60395,
+      "padding": 0,
+      "red": 60395
+    },
+    {
+      "blue": 60652,
+      "entrynumber": 15527148,
+      "flags": 7,
+      "green": 60652,
+      "padding": 0,
+      "red": 60652
+    },
+    {
+      "blue": 60909,
+      "entrynumber": 15592941,
+      "flags": 7,
+      "green": 60909,
+      "padding": 0,
+      "red": 60909
+    },
+    {
+      "blue": 61166,
+      "entrynumber": 15658734,
+      "flags": 7,
+      "green": 61166,
+      "padding": 0,
+      "red": 61166
+    },
+    {
+      "blue": 61423,
+      "entrynumber": 15724527,
+      "flags": 7,
+      "green": 61423,
+      "padding": 0,
+      "red": 61423
+    },
+    {
+      "blue": 61680,
+      "entrynumber": 15790320,
+      "flags": 7,
+      "green": 61680,
+      "padding": 0,
+      "red": 61680
+    },
+    {
+      "blue": 61937,
+      "entrynumber": 15856113,
+      "flags": 7,
+      "green": 61937,
+      "padding": 0,
+      "red": 61937
+    },
+    {
+      "blue": 62194,
+      "entrynumber": 15921906,
+      "flags": 7,
+      "green": 62194,
+      "padding": 0,
+      "red": 62194
+    },
+    {
+      "blue": 62451,
+      "entrynumber": 15987699,
+      "flags": 7,
+      "green": 62451,
+      "padding": 0,
+      "red": 62451
+    },
+    {
+      "blue": 62708,
+      "entrynumber": 16053492,
+      "flags": 7,
+      "green": 62708,
+      "padding": 0,
+      "red": 62708
+    },
+    {
+      "blue": 62965,
+      "entrynumber": 16119285,
+      "flags": 7,
+      "green": 62965,
+      "padding": 0,
+      "red": 62965
+    },
+    {
+      "blue": 63222,
+      "entrynumber": 16185078,
+      "flags": 7,
+      "green": 63222,
+      "padding": 0,
+      "red": 63222
+    },
+    {
+      "blue": 63479,
+      "entrynumber": 16250871,
+      "flags": 7,
+      "green": 63479,
+      "padding": 0,
+      "red": 63479
+    },
+    {
+      "blue": 63736,
+      "entrynumber": 16316664,
+      "flags": 7,
+      "green": 63736,
+      "padding": 0,
+      "red": 63736
+    },
+    {
+      "blue": 63993,
+      "entrynumber": 16382457,
+      "flags": 7,
+      "green": 63993,
+      "padding": 0,
+      "red": 63993
+    },
+    {
+      "blue": 64250,
+      "entrynumber": 16448250,
+      "flags": 7,
+      "green": 64250,
+      "padding": 0,
+      "red": 64250
+    },
+    {
+      "blue": 64507,
+      "entrynumber": 16514043,
+      "flags": 7,
+      "green": 64507,
+      "padding": 0,
+      "red": 64507
+    },
+    {
+      "blue": 64764,
+      "entrynumber": 16579836,
+      "flags": 7,
+      "green": 64764,
+      "padding": 0,
+      "red": 64764
+    },
+    {
+      "blue": 65021,
+      "entrynumber": 16645629,
+      "flags": 7,
+      "green": 65021,
+      "padding": 0,
+      "red": 65021
+    },
+    {
+      "blue": 65278,
+      "entrynumber": 16711422,
+      "flags": 7,
+      "green": 65278,
+      "padding": 0,
+      "red": 65278
+    },
+    {
+      "blue": 65535,
+      "entrynumber": 16777215,
+      "flags": 7,
+      "green": 65535,
+      "padding": 0,
+      "red": 65535
+    }
+  ],
+  "hdr": {
+    "bitmapbitorder": 0,
+    "bitmappad": 32,
+    "bitmapunit": 32,
+    "bitsperpixel": 32,
+    "bitsperrgb": 8,
+    "bluemask": 255,
+    "byteorder": 0,
+    "bytesperline": 128,
+    "colormapentries": 256,
+    "creator": "xwdump",
+    "fileversion": 7,
+    "greenmask": 65280,
+    "numberofcolors": 256,
+    "pixmapdepth": 24,
+    "pixmapformat": 2,
+    "pixmapheight": 24,
+    "pixmapwidth": 32,
+    "redmask": 16711680,
+    "visualclass": 4,
+    "windowborderwidth": 0,
+    "windowheight": 24,
+    "windowwidth": 32,
+    "windowx": 0,
+    "windowy": 0,
+    "xoffset": 0
+  },
+  "lenheader": 107
+}

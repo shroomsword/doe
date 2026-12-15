@@ -868,6 +868,18 @@ def make_edid():
     raise Missing("a QEMU virtual display (an EDID in /sys/class/drm)")
 
 
+def make_xwd():
+    # xwd -root of Xvfb with a screen of 32x24, covered by the logo of xlogo in two colours, at depth 24 (true colour)
+    # and depth 8 (a colour map of 256 entries)
+    for tool in ("xvfb-run", "xwd", "xlogo"):
+        need(tool)
+    with tempfile.TemporaryDirectory() as tmp:
+        for depth, sample in ((24, "xvfb_truecolor"), (8, "xvfb_pseudocolor")):
+            script = f"xlogo -fg '#cc3300' -bg '#2255aa' -geometry 32x24+0+0 & pid=$!; sleep 2; xwd -root -silent > x{depth}.xwd; kill $pid"
+            run(["xvfb-run", "-a", "-s", f"-screen 0 32x24x{depth}", "sh", "-c", script], cwd=tmp)
+            put("image/xwd", sample, (Path(tmp) / f"x{depth}.xwd").read_bytes())
+
+
 PHAR_CODE = r"""
 $dir = $argv[1];
 @mkdir("$dir/src/lib", 0777, true);
@@ -1017,7 +1029,7 @@ def make_tls():
 
 ALL = [
     make_gettext, make_dtb, make_uimage, make_cc65, make_tap, make_xar, make_zchunk, make_zisofs, make_android,
-    make_partition_tables, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_dex, make_gpg, make_msi, make_pe, make_windres, make_dcx, make_edid, make_netmon, make_php, make_ruby, make_phar,
+    make_partition_tables, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_dex, make_gpg, make_msi, make_pe, make_windres, make_dcx, make_xwd, make_edid, make_netmon, make_php, make_ruby, make_phar,
     make_dbf_shapefile, make_ffmpeg, make_websocket, make_tls, make_mar, make_efi, make_cpio, make_lzma_alone, make_lzip, make_zlib_stream, make_snappy, make_compress_z, make_lzop, make_brotli, make_decoders, make_woff2, make_xz, make_zstd, make_lz4, make_gzip, make_bzip2,
 ]
 

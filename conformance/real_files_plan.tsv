@@ -53,7 +53,6 @@ image/nitf	crafted	gdal_translate	gdal_translate -of NITF in.png x.ntf	apt: gdal
 image/pif	crafted	none known	no writer is known; look for files from the software that defined it	unknown	hard
 image/psx_tim	crafted	img2tim	img2tim (PSXSDK) or bmp2tim of the PSn00bSDK tools	PSn00bSDK	medium
 image/wmf	crafted	inkscape	inkscape in.svg --export-type=wmf	apt: inkscape	easy
-image/xwd	crafted	xwd	xvfb-run sh -c 'xwd -root -silent > x.xwd' (or convert)	apt: x11-apps, xvfb	easy
 log/aix_utmp	crafted	AIX	copy /etc/utmp of an AIX system	an AIX machine	hard
 log/hashcat_restore	crafted	hashcat	hashcat -m 0 --session s hash mask, interrupted with Ctrl-C: s.restore	apt: hashcat	easy
 log/sudoers_ts	crafted	sudo	sudo -v on a machine with the tty timestamp type: /var/lib/sudo/ts/USER	apt: sudo	medium	needs root to read
