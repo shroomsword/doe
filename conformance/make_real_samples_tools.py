@@ -934,6 +934,37 @@ def make_hccap():
             (Path(tmp) / "h.cap").unlink()
 
 
+def make_freedoom():
+    # the lumps of Freedoom (BSD-3-clause): a whole WAD is 28 MB, so a WAD of some lumps that the definition reads (of one
+    # small map, E2M8), and the GENMIDI lump by itself
+    source = Path("/usr/share/games/doom/freedoom1.wad")
+    if not source.exists():
+        raise Missing("freedoom (/usr/share/games/doom/freedoom1.wad)")
+    data = source.read_bytes()
+    count, offset = struct.unpack_from("<ii", data, 4)
+    directory = [struct.unpack_from("<ii8s", data, offset + 16 * i) for i in range(count)]
+    lumps = [(name.rstrip(b"\0").decode(), data[position : position + size]) for position, size, name in directory]
+
+    def lump(name, after=None):
+        start = [n for n, _ in lumps].index(after) if after else 0
+        return next(blob for n, blob in lumps[start:] if n == name)
+
+    def wad(magic, entries):
+        body, table = b"", b""
+        for name, blob in entries:
+            table += struct.pack("<ii8s", 12 + len(body), len(blob), name.encode().ljust(8, b"\0"))
+            body += blob
+        return magic + struct.pack("<ii", len(entries), 12 + len(body)) + body + table
+
+    def level(*names):
+        return [("E2M8", b"")] + [(name, lump(name, "E2M8")) for name in names]
+
+    # the lumps of a map are big (a sample would have a reference output of 1 MB), so a map has some of them
+    put("game/doom_wad", "freedoom_pwad_e2m8", wad(b"PWAD", level("THINGS", "VERTEXES", "SECTORS", "BLOCKMAP")))
+    put("game/doom_wad", "freedoom_iwad_e2m8", wad(b"IWAD", level("THINGS", "VERTEXES") + [("PNAMES", lump("PNAMES")), ("TEXTURE2", lump("TEXTURE2"))]))
+    put("media/genmidi_op2", "freedoom_genmidi", lump("GENMIDI"))
+
+
 PHAR_CODE = r"""
 $dir = $argv[1];
 @mkdir("$dir/src/lib", 0777, true);
@@ -1083,7 +1114,7 @@ def make_tls():
 
 ALL = [
     make_gettext, make_dtb, make_uimage, make_cc65, make_tap, make_xar, make_zchunk, make_zisofs, make_android,
-    make_partition_tables, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_dex, make_gpg, make_msi, make_pe, make_windres, make_dcx, make_hccap, make_nitf, make_xwd, make_edid, make_netmon, make_php, make_ruby, make_phar,
+    make_partition_tables, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_dex, make_gpg, make_msi, make_pe, make_windres, make_dcx, make_freedoom, make_hccap, make_nitf, make_xwd, make_edid, make_netmon, make_php, make_ruby, make_phar,
     make_dbf_shapefile, make_ffmpeg, make_websocket, make_tls, make_mar, make_efi, make_cpio, make_lzma_alone, make_lzip, make_zlib_stream, make_snappy, make_compress_z, make_lzop, make_brotli, make_decoders, make_woff2, make_xz, make_zstd, make_lz4, make_gzip, make_bzip2,
 ]
 

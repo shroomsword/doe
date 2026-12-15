@@ -740,26 +740,6 @@ def game():
         body += data
     put("game/quake_pak", "three_files", b"PACK" + struct.pack("<II", 12 + len(body), len(directory)) + body + directory)
 
-    # Doom WAD: a header, the lumps, and the directory at the end; a map with one room
-    vertexes = b"".join(struct.pack("<hh", x, y) for x, y in [(0, 0), (256, 0), (256, 256), (0, 256)])
-    sidedefs = b"".join(struct.pack("<hh8s8s8sh", 0, 0, b"-", b"-", b"STARTAN3", 0) for _ in range(4))
-    linedefs = b"".join(struct.pack("<7H", i, (i + 1) % 4, 1, 0, 0, i, 0xFFFF) for i in range(4))
-    things = struct.pack("<hhHHH", 128, 128, 90, 1, 7) + struct.pack("<hhHHH", 64, 64, 0, 2001, 7)
-    sectors = struct.pack("<hh8s8shHH", 0, 128, b"FLOOR4_8", b"CEIL3_5", 160, 0, 0)
-    # a blockmap of 1x1 block: origin, size, one offset (in words), then 0, the linedefs, -1
-    blockmap = struct.pack("<hhhh", 0, 0, 1, 1) + struct.pack("<H", 5) + struct.pack("<7h", 0, 0, 1, 2, 3, -1, 0)[:12]
-    lumps = [
-        ("E1M1", b""), ("THINGS", things), ("LINEDEFS", linedefs), ("SIDEDEFS", sidedefs),
-        ("VERTEXES", vertexes), ("SECTORS", sectors), ("BLOCKMAP", blockmap), ("PLAYPAL", bytes(range(48))),
-    ]
-    data = b""
-    entries = b""
-    for name, blob in lumps:
-        entries += struct.pack("<ii8s", 12 + len(data), len(blob), name.encode().ljust(8, b"\0"))
-        data += blob
-    for magic in (b"IWAD", b"PWAD"):
-        put("game/doom_wad", magic.decode().lower(), magic + struct.pack("<ii", len(lumps), 12 + len(data)) + data + entries)
-
     # Dune II PAK: the directory is a list of (offset, name), ended by a zero offset; the first offset is the size of the directory
     names = [("INTRO.HSQ", b"intro data"), ("DUNE.CFG", b"cfg"), ("LAST", b"\x01\x02\x03\x04\x05")]
     directory_size = sum(4 + len(n) + 1 for n, _ in names) + 4
@@ -1338,20 +1318,6 @@ def small():
     placeable += struct.pack("<H", checksum)
     meta_header = struct.pack("<HHHIHIH", 1, 9, 0x0300, total_words, 1, 8, 0)
     put("image/wmf", "polygon", placeable + meta_header + records + eof)
-
-    # GENMIDI.OP2 (the OPL2 instrument patches of Doom): 175 instruments of 36 bytes and 175 names of 32
-    def op_settings(i, j):
-        return bytes([(i * 3 + j) & 0xFF, (i * 5 + j) & 0xFF, (i * 7 + j) & 0xFF, j & 3, (i + j) & 0xFF, (i * 2 + j) & 0x3F])
-
-    def patch(i, j):
-        return op_settings(i, j) + bytes([(i + j) & 0xF]) + op_settings(i, j + 1) + b"\0" + struct.pack("<h", -12 + (i % 24))
-
-    op2 = b"#OPL_II#"
-    for i in range(175):
-        op2 += struct.pack("<HBB", i & 1, 128 + (i % 5), 0) + patch(i, 0) + patch(i, 1)
-    for i in range(175):
-        op2 += f"Instrument {i}".encode().ljust(32, b"\0")
-    put("media/genmidi_op2", "patches", op2)
 
     # MIFARE Classic 1K dump: sixteen sectors of four blocks; block 0 has the UID, and each sector ends with a trailer.
     # Sector 1, block 0 is a value block: 1000, its inverse, 1000 again, and the block's address with its inverse.
