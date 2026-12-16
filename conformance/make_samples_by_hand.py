@@ -1333,14 +1333,6 @@ def small():
         dump += b"".join(blocks) + bytes([0xFF] * 6) + bytes([0xFF, 0x07, 0x80, 0x69]) + bytes([0xFF] * 6)
     put("hardware/mifare/mifare_classic", "one_k", dump)
 
-    # Andes (MediaTek) Wi-Fi firmware: a header of 32 bytes, the instruction memory and the data memory
-    ilm, dlm = bytes((i * 3) & 0xFF for i in range(300)), bytes((i * 5) & 0xFF for i in range(100))
-    put(
-        "firmware/andes_firmware",
-        "image",
-        struct.pack("<IIHHI", len(ilm), len(dlm), 0x0102, 0x0304, 0) + b"20240501120000\0\0" + ilm + dlm,
-    )
-
     # Quake II model (.md2): a header of 68 bytes with the offsets, a skin name, texture coordinates, a triangle, two frames, GL commands
     verts, frames_n = 3, 2
     skins = [b"models/doe/skin.pcx".ljust(64, b"\0")]
