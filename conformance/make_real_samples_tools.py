@@ -965,6 +965,15 @@ def make_freedoom():
     put("media/genmidi_op2", "freedoom_genmidi", lump("GENMIDI"))
 
 
+def make_andes():
+    # mt7601u.bin of linux-firmware, as it is (the licence is in third_party_licences/ralink_firmware.txt)
+    for path in (Path("/lib/firmware/mediatek/mt7601u.bin"), Path("/usr/lib/firmware/mediatek/mt7601u.bin")):
+        if path.exists():
+            put("firmware/andes_firmware", "mt7601u", path.read_bytes())
+            return
+    raise Missing("firmware-mediatek (mediatek/mt7601u.bin)")
+
+
 PHAR_CODE = r"""
 $dir = $argv[1];
 @mkdir("$dir/src/lib", 0777, true);
@@ -1114,7 +1123,7 @@ def make_tls():
 
 ALL = [
     make_gettext, make_dtb, make_uimage, make_cc65, make_tap, make_xar, make_zchunk, make_zisofs, make_android,
-    make_partition_tables, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_dex, make_gpg, make_msi, make_pe, make_windres, make_dcx, make_freedoom, make_hccap, make_nitf, make_xwd, make_edid, make_netmon, make_php, make_ruby, make_phar,
+    make_partition_tables, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_dex, make_gpg, make_msi, make_pe, make_windres, make_dcx, make_andes, make_freedoom, make_hccap, make_nitf, make_xwd, make_edid, make_netmon, make_php, make_ruby, make_phar,
     make_dbf_shapefile, make_ffmpeg, make_websocket, make_tls, make_mar, make_efi, make_cpio, make_lzma_alone, make_lzip, make_zlib_stream, make_snappy, make_compress_z, make_lzop, make_brotli, make_decoders, make_woff2, make_xz, make_zstd, make_lz4, make_gzip, make_bzip2,
 ]
 
