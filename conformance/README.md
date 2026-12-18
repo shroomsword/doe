@@ -87,6 +87,20 @@ the fix is in the (still open) pull request
 [kaitai_struct_javascript_runtime#26](https://github.com/kaitai-io/kaitai_struct_javascript_runtime/pull/26).
 When a runtime release has it, the combination can be added to `terminated.ksy`.
 
+### Corrected gallery definitions
+
+The files that command line tools write sometimes show a fault of a gallery
+definition (#278). The gallery is a git submodule that this repository cannot
+change, so a corrected copy of the definition is kept in `formats/` with the name
+`fixed_<name>` (the `id` too), with the real file that shows the fault as its
+sample, and the text for the upstream issue is in `GALLERY_FIXES.md`. A copy is
+deleted, and its samples move to `samples/gallery/`, when the gallery has the
+fix.
+
+| Format | The fault of the gallery's definition |
+|--------|---------------------------------------|
+| `fixed_vmware_vmdk` | reads a grain of `size_grain` sectors (64 KiB in a file of `qemu-img`) at each grain directory, which is only `ceil(capacity / (size_grain * num_grain_table_entries))` entries of 4 bytes |
+
 ## Changing the suite
 
 To add a format, put its `.ksy` in `formats/`, its samples in `samples/<name>/`

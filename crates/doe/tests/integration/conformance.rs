@@ -250,6 +250,7 @@ formats!(
     enum_mappings,
     expression_features,
     expressions,
+    fixed_vmware_vmdk,
     encodings,
     float_types,
     gallery_syntax,
