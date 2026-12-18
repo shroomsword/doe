@@ -974,6 +974,27 @@ def make_andes():
     raise Missing("firmware-mediatek (mediatek/mt7601u.bin)")
 
 
+def make_uf2():
+    # uf2conv.py of Microsoft (the UF2CONV variable names it; uf2families.json is in the same directory): a binary file
+    # for an RP2040, and an Intel HEX file for an nRF52
+    script = os.environ.get("UF2CONV")
+    if not script or not Path(script).exists():
+        raise Missing("uf2conv.py (the UF2CONV variable)")
+    program = bytes((i * 7 + (i >> 5)) & 255 for i in range(700))
+    hex_lines = []
+    for address in range(0, 96, 16):
+        record = bytes([16, 0, address]) + b"\0" + bytes((address + i * 3) & 255 for i in range(16))
+        hex_lines.append(":" + (record + bytes([(-sum(record)) & 255])).hex().upper())
+    hex_lines.append(":00000001FF")
+    with tempfile.TemporaryDirectory() as tmp:
+        (Path(tmp) / "in.bin").write_bytes(program)
+        (Path(tmp) / "in.hex").write_text("\n".join(hex_lines) + "\n")
+        run([sys.executable, "-I", script, "-c", "-b", "0x10000000", "-f", "RP2040", "-o", "a.uf2", "in.bin"], cwd=tmp)
+        put("firmware/uf2", "uf2conv_rp2040_bin", (Path(tmp) / "a.uf2").read_bytes())
+        run([sys.executable, "-I", script, "-c", "-f", "NRF52", "-o", "b.uf2", "in.hex"], cwd=tmp)
+        put("firmware/uf2", "uf2conv_nrf52_hex", (Path(tmp) / "b.uf2").read_bytes())
+
+
 PHAR_CODE = r"""
 $dir = $argv[1];
 @mkdir("$dir/src/lib", 0777, true);
@@ -1123,7 +1144,7 @@ def make_tls():
 
 ALL = [
     make_gettext, make_dtb, make_uimage, make_cc65, make_tap, make_xar, make_zchunk, make_zisofs, make_android,
-    make_partition_tables, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_dex, make_gpg, make_msi, make_pe, make_windres, make_dcx, make_andes, make_freedoom, make_hccap, make_nitf, make_xwd, make_edid, make_netmon, make_php, make_ruby, make_phar,
+    make_partition_tables, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_dex, make_gpg, make_msi, make_pe, make_windres, make_dcx, make_uf2, make_andes, make_freedoom, make_hccap, make_nitf, make_xwd, make_edid, make_netmon, make_php, make_ruby, make_phar,
     make_dbf_shapefile, make_ffmpeg, make_websocket, make_tls, make_mar, make_efi, make_cpio, make_lzma_alone, make_lzip, make_zlib_stream, make_snappy, make_compress_z, make_lzop, make_brotli, make_decoders, make_woff2, make_xz, make_zstd, make_lz4, make_gzip, make_bzip2,
 ]
 
@@ -1135,6 +1156,8 @@ ALL = [
 # (run with DOE_APM=1): the map of parted lists the free space up to the end of the disk, and the definition reads each partition, so a sample is as large
 # as the disk; make_vmdk: qemu-img writes grains of 128 sectors, and the definition reads a grain at each grain
 # directory, so the primary one (sector 26) ends at 78848 bytes, past the limit of a sample.
+# log/hashcat_restore has no function: hashcat 6.2.6 does not finish its backend initialisation (the pocl OpenCL kernel build) in
+# a container of 1 GB, and no restore file is written.
 # log/systemd_journal has no function: systemd-journal-remote writes a sparse file of 6.3 MB with random IDs, and a data hash table of
 # 176128 bytes that the definition reads whole. The MAR of `mar` and the EFI list of efitools are written to samples_without_reference/ and are read by
 # the library types `mar_archive` and `efi_signature_list`.
