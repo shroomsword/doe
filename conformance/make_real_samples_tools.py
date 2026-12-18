@@ -295,16 +295,20 @@ def make_partition_tables():
 
 
 def make_vmdk():
-    # a sparse disk of 1 MiB with nothing written; qemu-img puts a random content ID in the descriptor, which is fixed
-    # here so that the same bytes come out each time
+    # sparse disks of 1 MiB with nothing written; qemu-img puts a random content ID in the descriptor, which is fixed
+    # here so that the same bytes come out each time. The definition of the gallery reads a grain of 64 KiB at the
+    # grain directory, past the limit of a sample (#278): fixed_vmware_vmdk is the corrected definition.
     need("qemu-img")
     with tempfile.TemporaryDirectory() as tmp:
-        run(["qemu-img", "create", "-q", "-f", "vmdk", "-o", "subformat=monolithicSparse", "doe.vmdk", "1M"], cwd=tmp)
-        data = (Path(tmp) / "doe.vmdk").read_bytes()
-        start, size = (512 * n for n in struct.unpack_from("<qq", data, 28))  # the sectors of the descriptor
-        descriptor = re.sub(rb"\nCID=[0-9a-f]{1,8}\n", b"\nCID=d0e0d0e0\n", data[start : start + size], count=1)
-        data = data[:start] + descriptor[:size].ljust(size, b"\0") + data[start + size :]
-        put("filesystem/vmware_vmdk", "qemu_img_monolithic_sparse", data)
+        for subformat, sample in (("monolithicSparse", "qemu_img_monolithic_sparse"), ("streamOptimized", "qemu_img_stream_optimized")):
+            run(["qemu-img", "create", "-q", "-f", "vmdk", "-o", f"subformat={subformat}", "doe.vmdk", "1M"], cwd=tmp)
+            data = (Path(tmp) / "doe.vmdk").read_bytes()
+            start, size = (512 * n for n in struct.unpack_from("<qq", data, 28))  # the sectors of the descriptor
+            descriptor = re.sub(rb"\nCID=[0-9a-f]{1,8}\n", b"\nCID=d0e0d0e0\n", data[start : start + size], count=1)
+            data = data[:start] + descriptor[:size].ljust(size, b"\0") + data[start + size :]
+            put("fixed_vmware_vmdk", sample, data, ROOT.parent)
+            (Path(tmp) / "doe.vmdk").unlink()
+
 
 def make_vfat():
     need("mkfs.vfat")
@@ -1160,7 +1164,7 @@ def make_tls():
 
 ALL = [
     make_gettext, make_dtb, make_uimage, make_cc65, make_tap, make_xar, make_zchunk, make_zisofs, make_android,
-    make_partition_tables, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_dex, make_gpg, make_msi, make_pe, make_windres, make_dcx, make_wmf, make_uf2, make_andes, make_freedoom, make_hccap, make_nitf, make_xwd, make_edid, make_netmon, make_php, make_ruby, make_phar,
+    make_partition_tables, make_vmdk, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_dex, make_gpg, make_msi, make_pe, make_windres, make_dcx, make_wmf, make_uf2, make_andes, make_freedoom, make_hccap, make_nitf, make_xwd, make_edid, make_netmon, make_php, make_ruby, make_phar,
     make_dbf_shapefile, make_ffmpeg, make_websocket, make_tls, make_mar, make_efi, make_cpio, make_lzma_alone, make_lzip, make_zlib_stream, make_snappy, make_compress_z, make_lzop, make_brotli, make_decoders, make_woff2, make_xz, make_zstd, make_lz4, make_gzip, make_bzip2,
 ]
 
@@ -1170,8 +1174,7 @@ ALL = [
 # AVI of ffmpeg (see make_avi): the chunks of odd size have a padding byte that the definition does not skip; make_luks:
 # a LUKS1 header has 8 key slots of 256000 bytes each, past the limit of a sample; the Apple map of make_partition_tables
 # (run with DOE_APM=1): the map of parted lists the free space up to the end of the disk, and the definition reads each partition, so a sample is as large
-# as the disk; make_vmdk: qemu-img writes grains of 128 sectors, and the definition reads a grain at each grain
-# directory, so the primary one (sector 26) ends at 78848 bytes, past the limit of a sample.
+# as the disk.
 # log/hashcat_restore has no function: hashcat 6.2.6 does not finish its backend initialisation (the pocl OpenCL kernel build) in
 # a container of 1 GB, and no restore file is written.
 # log/systemd_journal has no function: systemd-journal-remote writes a sparse file of 6.3 MB with random IDs, and a data hash table of
