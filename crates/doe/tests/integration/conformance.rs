@@ -250,6 +250,7 @@ formats!(
     enum_mappings,
     expression_features,
     expressions,
+    fixed_pcf_font,
     fixed_vfat,
     fixed_vmware_vmdk,
     encodings,

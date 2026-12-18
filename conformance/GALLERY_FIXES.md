@@ -92,3 +92,28 @@ time stamp, and leaves them as bytes for the others:
 
 (An entry that was deleted starts with `0xE5` and keeps its time stamp, so it is still
 read as a date.)
+
+## `font/pcf_font`: the byte order of the tables is ignored
+
+Found with `micro.pcf.gz` of xfonts-base (public domain) and fonts of `bdftopcf` 1.1 in the three
+combinations of `-m/-l` and `-M/-L` (`conformance/samples/fixed_pcf_font/`).
+
+The header of each table has a `format` whose `is_big_endian` bit says the byte order of the integers
+of that table, but `pcf_font.ksy` has no `meta/endian`, so every table is read as little-endian. The
+fonts of X.Org are big-endian (format `0x0e`/`0x10e`): `num_props`, the offsets and the metrics come
+out wrong. Each of `properties`, `bitmaps`, `bdf_encodings`, `swidths` and `glyph_names` needs
+
+```yaml
+    meta:
+      endian:
+        switch-on: _parent.format.is_big_endian
+        cases:
+          'true': be
+          _: le
+```
+
+(the fields of `format` itself are bits and bytes, so the `format` type is unaffected).
+
+Also, `bdftopcf` declares the BDF accelerators table (type `0x100`) with `len_body` 100 and writes
+72 bytes, so `body` fails at the end of the file. `size` of `body` can be
+`ofs_body + len_body > _root._io.size ? _root._io.size - ofs_body : len_body`.
