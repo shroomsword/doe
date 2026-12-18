@@ -995,6 +995,22 @@ def make_uf2():
         put("firmware/uf2", "uf2conv_nrf52_hex", (Path(tmp) / "b.uf2").read_bytes())
 
 
+def make_wmf():
+    # Inkscape exports a drawing of a rectangle, a polygon and a circle to a Windows Metafile
+    exe = shutil.which("inkscape")
+    if not exe:
+        raise Missing("inkscape")
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="48" viewBox="0 0 64 48">'
+        '<rect x="2" y="2" width="60" height="44" fill="#2255aa" stroke="#000000" stroke-width="2"/>'
+        '<polygon points="12,38 32,8 52,38" fill="#cc3300"/><circle cx="32" cy="30" r="6" fill="#ffffff"/></svg>\n'
+    )
+    with tempfile.TemporaryDirectory() as tmp:
+        (Path(tmp) / "in.svg").write_text(svg)
+        run([exe, "in.svg", "--export-type=wmf", "--export-filename=x.wmf"], cwd=tmp)
+        put("image/wmf", "inkscape_shapes", (Path(tmp) / "x.wmf").read_bytes())
+
+
 PHAR_CODE = r"""
 $dir = $argv[1];
 @mkdir("$dir/src/lib", 0777, true);
@@ -1144,7 +1160,7 @@ def make_tls():
 
 ALL = [
     make_gettext, make_dtb, make_uimage, make_cc65, make_tap, make_xar, make_zchunk, make_zisofs, make_android,
-    make_partition_tables, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_dex, make_gpg, make_msi, make_pe, make_windres, make_dcx, make_uf2, make_andes, make_freedoom, make_hccap, make_nitf, make_xwd, make_edid, make_netmon, make_php, make_ruby, make_phar,
+    make_partition_tables, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_dex, make_gpg, make_msi, make_pe, make_windres, make_dcx, make_wmf, make_uf2, make_andes, make_freedoom, make_hccap, make_nitf, make_xwd, make_edid, make_netmon, make_php, make_ruby, make_phar,
     make_dbf_shapefile, make_ffmpeg, make_websocket, make_tls, make_mar, make_efi, make_cpio, make_lzma_alone, make_lzip, make_zlib_stream, make_snappy, make_compress_z, make_lzop, make_brotli, make_decoders, make_woff2, make_xz, make_zstd, make_lz4, make_gzip, make_bzip2,
 ]
 

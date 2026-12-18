@@ -1283,33 +1283,6 @@ def small():
     )
     put("windows/windows_lnk_file", "notes", lnk)
 
-    # Windows metafile (placeable): the header with its checksum, the metafile header, and the records (sizes in 16-bit words)
-    def wmf_record(function, params=b""):
-        return struct.pack("<IH", 3 + len(params) // 2, function) + params
-
-    def points(*pairs):
-        return struct.pack("<h", len(pairs)) + b"".join(struct.pack("<hh", x, y) for x, y in pairs)
-
-    records = (
-        wmf_record(0x020C, struct.pack("<hh", 200, 300))  # window extent
-        + wmf_record(0x020B, struct.pack("<hh", 0, 0))  # window origin
-        + wmf_record(0x0102, struct.pack("<H", 1))  # transparent background
-        + wmf_record(0x0201, bytes([255, 128, 0, 0]))  # background colour
-        + wmf_record(0x0106, struct.pack("<H", 2))
-        + wmf_record(0x0104, struct.pack("<H", 13))
-        + wmf_record(0x0324, points((10, 10), (190, 20), (100, 280)))  # polygon
-        + wmf_record(0x0325, points((0, 0), (200, 300)))  # polyline
-    )
-    eof = wmf_record(0x0000)
-    total_words = 9 + (len(records) + len(eof)) // 2
-    placeable = b"\xd7\xcd\xc6\x9a" + struct.pack("<Hhhhh", 0, 0, 0, 200, 300) + struct.pack("<H", 1440) + bytes(4)
-    checksum = 0
-    for (word,) in struct.iter_unpack("<H", placeable):
-        checksum ^= word
-    placeable += struct.pack("<H", checksum)
-    meta_header = struct.pack("<HHHIHIH", 1, 9, 0x0300, total_words, 1, 8, 0)
-    put("image/wmf", "polygon", placeable + meta_header + records + eof)
-
     # MIFARE Classic 1K dump: sixteen sectors of four blocks; block 0 has the UID, and each sector ends with a trailer.
     # Sector 1, block 0 is a value block: 1000, its inverse, 1000 again, and the block's address with its inverse.
     uid = bytes([0xDE, 0xAD, 0xBE, 0xEF])
