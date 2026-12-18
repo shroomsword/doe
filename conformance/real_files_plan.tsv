@@ -48,7 +48,6 @@ image/gimp_brush	crafted	GIMP	gimp -i -b with file-gbr-save	apt: gimp	medium
 image/icc_4	crafted	lcms2	a short C program with cmsCreateRGBProfile and cmsSetProfileVersion(4.3), or sRGB_v4_ICC_preference.icc of the ICC (redistributable)	apt: liblcms2-dev	medium
 image/pif	crafted	none known	no writer is known; look for files from the software that defined it	unknown	hard
 image/psx_tim	crafted	img2tim	img2tim (PSXSDK) or bmp2tim of the PSn00bSDK tools	PSn00bSDK	medium
-image/wmf	crafted	inkscape	inkscape in.svg --export-type=wmf	apt: inkscape	easy
 log/aix_utmp	crafted	AIX	copy /etc/utmp of an AIX system	an AIX machine	hard
 log/hashcat_restore	crafted	hashcat	hashcat -m 0 --session s hash mask, interrupted with Ctrl-C: s.restore	apt: hashcat	blocked	hashcat 6.2.6 does not finish its backend initialisation (pocl kernel build) in a container of 1 GB, and no restore file is written
 log/sudoers_ts	crafted	sudo	sudo -v on a machine with the tty timestamp type: /var/lib/sudo/ts/USER	apt: sudo	medium	needs root to read
