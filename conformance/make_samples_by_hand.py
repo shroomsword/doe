@@ -956,15 +956,6 @@ def filesystem():
 def firmware():
     import zlib
 
-    # UF2 (Microsoft's USB Flashing Format): blocks of 512 bytes, each with 256 bytes of a program
-    blocks = 3
-    out = b""
-    for number in range(blocks):
-        payload = bytes((number * 16 + i) & 0xFF for i in range(256))
-        out += struct.pack("<IIIIIIII", 0x0A324655, 0x9E5D5157, 0x2000, 0x10000000 + number * 256, 256, number, blocks, 0xE48BFF56)
-        out += payload.ljust(476, b"\0") + struct.pack("<I", 0x0AB16F30)
-    put("firmware/uf2", "rp2040", out)
-
     # iNES: a header of 16 bytes, one bank of PRG ROM (16 KiB), one of CHR ROM (8 KiB), and a title
     header = b"NES\x1a" + bytes([1, 1, 0x01, 0x00, 0, 0, 0]) + bytes(5)
     prg = bytes((i * 7) & 0xFF for i in range(16384))
