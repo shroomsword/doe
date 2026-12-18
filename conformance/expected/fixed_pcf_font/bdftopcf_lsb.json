@@ -1,0 +1,303 @@
+{
+  "magic": "01666370",
+  "numtables": 9,
+  "tables": [
+    {
+      "body": {
+        "format": {
+          "format": 0,
+          "glyphpadmask": 2,
+          "isbigendian": false,
+          "ismostsignificantbitfirst": false,
+          "padding": 0,
+          "padding1": 0,
+          "scanunitmask": 0
+        },
+        "lenstrings": 134,
+        "numprops": 8,
+        "padding": "",
+        "props": [
+          {
+            "intvalue": 80,
+            "isstring": 0,
+            "name": "POINT_SIZE",
+            "ofsname": 0,
+            "strvalue": null,
+            "valueorofsvalue": 80
+          },
+          {
+            "intvalue": null,
+            "isstring": 1,
+            "name": "FONT",
+            "ofsname": 11,
+            "strvalue": "-doe-tiny-medium-r-normal--8-80-75-75-c-80-iso10646-1",
+            "valueorofsvalue": 16
+          },
+          {
+            "intvalue": 10,
+            "isstring": 0,
+            "name": "WEIGHT",
+            "ofsname": 70,
+            "strvalue": null,
+            "valueorofsvalue": 10
+          },
+          {
+            "intvalue": 103,
+            "isstring": 0,
+            "name": "RESOLUTION",
+            "ofsname": 77,
+            "strvalue": null,
+            "valueorofsvalue": 103
+          },
+          {
+            "intvalue": 75,
+            "isstring": 0,
+            "name": "RESOLUTION_X",
+            "ofsname": 88,
+            "strvalue": null,
+            "valueorofsvalue": 75
+          },
+          {
+            "intvalue": 75,
+            "isstring": 0,
+            "name": "RESOLUTION_Y",
+            "ofsname": 101,
+            "strvalue": null,
+            "valueorofsvalue": 75
+          },
+          {
+            "intvalue": 8,
+            "isstring": 0,
+            "name": "X_HEIGHT",
+            "ofsname": 114,
+            "strvalue": null,
+            "valueorofsvalue": 8
+          },
+          {
+            "intvalue": 4,
+            "isstring": 0,
+            "name": "QUAD_WIDTH",
+            "ofsname": 123,
+            "strvalue": null,
+            "valueorofsvalue": 4
+          }
+        ],
+        "strings": {
+          "data": "504f494e545f53495a4500464f4e54002d646f652d74696e792d6d656469756d2d722d6e6f726d616c2d2d382d38302d37352d37352d632d38302d69736f31303634362d3100574549474854005245534f4c5554494f4e005245534f4c5554494f4e5f58005245534f4c5554494f4e5f5900585f48454947485400515541445f574944544800"
+        }
+      },
+      "format": {
+        "format": 0,
+        "glyphpadmask": 2,
+        "isbigendian": false,
+        "ismostsignificantbitfirst": false,
+        "padding": 0,
+        "padding1": 0,
+        "scanunitmask": 0
+      },
+      "lenbody": 220,
+      "ofsbody": 152,
+      "type": 1
+    },
+    {
+      "body": "0201000001010001000100000700000001000000000000000000040004000800000000000000040004000800000000000000040004000800ffff00000000040004000800ffff000000000000000000000000000000000000000000000000000000000000",
+      "format": {
+        "format": 1,
+        "glyphpadmask": 2,
+        "isbigendian": false,
+        "ismostsignificantbitfirst": false,
+        "padding": 0,
+        "padding1": 0,
+        "scanunitmask": 0
+      },
+      "lenbody": 100,
+      "ofsbody": 372,
+      "type": 2
+    },
+    {
+      "body": "02010000020080848488808084848880",
+      "format": {
+        "format": 1,
+        "glyphpadmask": 2,
+        "isbigendian": false,
+        "ismostsignificantbitfirst": false,
+        "padding": 0,
+        "padding1": 0,
+        "scanunitmask": 0
+      },
+      "lenbody": 16,
+      "ofsbody": 472,
+      "type": 4
+    },
+    {
+      "body": {
+        "bitmapsizes": [
+          16,
+          32,
+          64,
+          128
+        ],
+        "format": {
+          "format": 0,
+          "glyphpadmask": 2,
+          "isbigendian": false,
+          "ismostsignificantbitfirst": false,
+          "padding": 0,
+          "padding1": 0,
+          "scanunitmask": 0
+        },
+        "numglyphs": 2,
+        "offsets": [
+          0,
+          32
+        ]
+      },
+      "format": {
+        "format": 0,
+        "glyphpadmask": 2,
+        "isbigendian": false,
+        "ismostsignificantbitfirst": false,
+        "padding": 0,
+        "padding1": 0,
+        "scanunitmask": 0
+      },
+      "lenbody": 96,
+      "ofsbody": 488,
+      "type": 8
+    },
+    {
+      "body": "020100000200808484887f808484887f",
+      "format": {
+        "format": 1,
+        "glyphpadmask": 2,
+        "isbigendian": false,
+        "ismostsignificantbitfirst": false,
+        "padding": 0,
+        "padding1": 0,
+        "scanunitmask": 0
+      },
+      "lenbody": 16,
+      "ofsbody": 584,
+      "type": 16
+    },
+    {
+      "body": {
+        "defaultchar": 0,
+        "format": {
+          "format": 0,
+          "glyphpadmask": 2,
+          "isbigendian": false,
+          "ismostsignificantbitfirst": false,
+          "padding": 0,
+          "padding1": 0,
+          "scanunitmask": 0
+        },
+        "glyphindexes": [
+          0,
+          1
+        ],
+        "maxbyte1": 0,
+        "maxcharorbyte2": 66,
+        "minbyte1": 0,
+        "mincharorbyte2": 65
+      },
+      "format": {
+        "format": 0,
+        "glyphpadmask": 2,
+        "isbigendian": false,
+        "ismostsignificantbitfirst": false,
+        "padding": 0,
+        "padding1": 0,
+        "scanunitmask": 0
+      },
+      "lenbody": 20,
+      "ofsbody": 600,
+      "type": 32
+    },
+    {
+      "body": {
+        "format": {
+          "format": 0,
+          "glyphpadmask": 2,
+          "isbigendian": false,
+          "ismostsignificantbitfirst": false,
+          "padding": 0,
+          "padding1": 0,
+          "scanunitmask": 0
+        },
+        "numglyphs": 2,
+        "swidths": [
+          500,
+          500
+        ]
+      },
+      "format": {
+        "format": 0,
+        "glyphpadmask": 2,
+        "isbigendian": false,
+        "ismostsignificantbitfirst": false,
+        "padding": 0,
+        "padding1": 0,
+        "scanunitmask": 0
+      },
+      "lenbody": 16,
+      "ofsbody": 620,
+      "type": 64
+    },
+    {
+      "body": {
+        "format": {
+          "format": 0,
+          "glyphpadmask": 2,
+          "isbigendian": false,
+          "ismostsignificantbitfirst": false,
+          "padding": 0,
+          "padding1": 0,
+          "scanunitmask": 0
+        },
+        "lenstrings": 4,
+        "names": [
+          {
+            "ofsstring": 0,
+            "value": "A"
+          },
+          {
+            "ofsstring": 2,
+            "value": "B"
+          }
+        ],
+        "numglyphs": 2,
+        "strings": {
+          "data": "41004200"
+        }
+      },
+      "format": {
+        "format": 0,
+        "glyphpadmask": 2,
+        "isbigendian": false,
+        "ismostsignificantbitfirst": false,
+        "padding": 0,
+        "padding1": 0,
+        "scanunitmask": 0
+      },
+      "lenbody": 24,
+      "ofsbody": 636,
+      "type": 128
+    },
+    {
+      "body": "0201000001010001000100000700000001000000000000000000040004000800000000000000040004000800000000000000040004000800ffff00000000040004000800ffff0000",
+      "format": {
+        "format": 1,
+        "glyphpadmask": 2,
+        "isbigendian": false,
+        "ismostsignificantbitfirst": false,
+        "padding": 0,
+        "padding1": 0,
+        "scanunitmask": 0
+      },
+      "lenbody": 100,
+      "ofsbody": 660,
+      "type": 256
+    }
+  ]
+}

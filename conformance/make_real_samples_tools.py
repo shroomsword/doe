@@ -454,16 +454,65 @@ def make_luks():
 
 
 # ── fonts, security ──────────────────────────────────────────────────────────
+BDF_TINY = """STARTFONT 2.1
+FONT -doe-tiny-medium-r-normal--8-80-75-75-c-80-iso10646-1
+SIZE 8 75 75
+FONTBOUNDINGBOX 4 8 0 0
+STARTPROPERTIES 2
+FONT_ASCENT 7
+FONT_DESCENT 1
+ENDPROPERTIES
+CHARS 2
+STARTCHAR A
+ENCODING 65
+SWIDTH 500 0
+DWIDTH 4 0
+BBX 4 8 0 0
+BITMAP
+60
+90
+90
+F0
+90
+90
+90
+00
+ENDCHAR
+STARTCHAR B
+ENCODING 66
+SWIDTH 500 0
+DWIDTH 4 0
+BBX 4 8 0 0
+BITMAP
+E0
+90
+90
+E0
+90
+90
+E0
+00
+ENDCHAR
+ENDFONT
+"""
+
+
 def make_pcf():
+    need("bdftopcf")
     fonts = Path(os.environ.get("PCF_DIR", "/usr/share/fonts/X11/misc"))
-    candidates = sorted(fonts.glob("*.pcf.gz")) if fonts.is_dir() else []
-    if not candidates:
-        raise Missing("xfonts-base (the .pcf.gz fonts of /usr/share/fonts/X11/misc)")
-    # the fonts of X.Org's misc-fixed are in the public domain; the smallest ones fit a sample
-    for path in candidates:
-        data = gzip.decompress(path.read_bytes())
-        if len(data) <= LIMIT and path.name.startswith(("5x7", "6x10", "6x12", "6x13.", "7x13.")):
-            put("font/pcf_font", f"xfonts_{path.name.split('.')[0].lower()}", data)
+    micro = fonts / "micro.pcf.gz"
+    if not micro.is_file():
+        raise Missing("xfonts-base (micro.pcf.gz of /usr/share/fonts/X11/misc)")
+    # the micro font of X.Org's misc-fixed is in the public domain
+    put("fixed_pcf_font", "xfonts_micro", gzip.decompress(micro.read_bytes()), ROOT.parent)
+    with tempfile.TemporaryDirectory() as tmp:
+        bdf = Path(tmp) / "tiny.bdf"
+        bdf.write_text(BDF_TINY)
+        # -M / -L pick the byte order of the bitmap data, -m / -l the bit order
+        for sample, flags in (("bdftopcf_msb", ["-m", "-M"]), ("bdftopcf_lsb", ["-l", "-L"]), ("bdftopcf_mixed", ["-m", "-L"])):
+            out = Path(tmp) / f"{sample}.pcf"
+            run(["bdftopcf", *flags, "-o", str(out), str(bdf)])
+            put("fixed_pcf_font", sample, out.read_bytes(), ROOT.parent)
 
 
 def make_efi():
@@ -1167,12 +1216,12 @@ def make_tls():
 
 ALL = [
     make_gettext, make_dtb, make_uimage, make_cc65, make_tap, make_xar, make_zchunk, make_zisofs, make_android,
-    make_partition_tables, make_vmdk, make_vfat, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_dex, make_gpg, make_msi, make_pe, make_windres, make_dcx, make_wmf, make_uf2, make_andes, make_freedoom, make_hccap, make_nitf, make_xwd, make_edid, make_netmon, make_php, make_ruby, make_phar,
+    make_partition_tables, make_vmdk, make_vfat, make_pcf, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_dex, make_gpg, make_msi, make_pe, make_windres, make_dcx, make_wmf, make_uf2, make_andes, make_freedoom, make_hccap, make_nitf, make_xwd, make_edid, make_netmon, make_php, make_ruby, make_phar,
     make_dbf_shapefile, make_ffmpeg, make_websocket, make_tls, make_mar, make_efi, make_cpio, make_lzma_alone, make_lzip, make_zlib_stream, make_snappy, make_compress_z, make_lzop, make_brotli, make_decoders, make_woff2, make_xz, make_zstd, make_lz4, make_gzip, make_bzip2,
 ]
 
 # Not made: files that the gallery's definitions cannot read (#278). The functions stay so that they can be run when the
-# definitions are fixed. make_pcf: the tables of an X11 font are big-endian and the definition reads them as little-endian; the
+# definitions are fixed. the
 # AVI of ffmpeg (see make_avi): the chunks of odd size have a padding byte that the definition does not skip; make_luks:
 # a LUKS1 header has 8 key slots of 256000 bytes each, past the limit of a sample; the Apple map of make_partition_tables
 # (run with DOE_APM=1): the map of parted lists the free space up to the end of the disk, and the definition reads each partition, so a sample is as large

@@ -27,7 +27,7 @@ filesystem/ubifs	none	mkfs.ubifs	mkfs.ubifs -r dir -m 512 -e 15360 -c 40 -o x.ub
 filesystem/vfat	crafted	mkfs.vfat	truncate -s 4M x.img; mkfs.vfat x.img; mcopy -i x.img files ::	apt: dosfstools, mtools	blocked	read by formats/fixed_vfat, a corrected copy of the definition (GALLERY_FIXES.md); the gallery's definition fails on the free entries and the entries of a long name
 filesystem/vmware_vmdk	crafted	qemu-img	qemu-img create -f vmdk x.vmdk 1M (and subformats monolithicSparse, streamOptimized)	apt: qemu-utils	blocked	in formats/fixed_vmware_vmdk, a corrected copy of the definition (GALLERY_FIXES.md); the gallery's definition reads a grain of 64 KiB at each grain directory, past the limit of a sample
 firmware/broadcom_trx	crafted	trx	trx -o x.trx kernel rootfs (OpenWrt firmware-utils)	OpenWrt firmware-utils	medium
-font/pcf_font	crafted	bdftopcf	bdftopcf -o x.pcf in.bdf, or the .pcf.gz fonts of xfonts-base as they are	apt: xfonts-utils, xfonts-base	easy
+font/pcf_font	crafted	bdftopcf	bdftopcf -o x.pcf in.bdf, or the .pcf.gz fonts of xfonts-base as they are	apt: xfonts-utils, xfonts-base	blocked	read by formats/fixed_pcf_font, a corrected copy of the definition (GALLERY_FIXES.md); the gallery's definition reads every table as little-endian
 game/allegro_dat	crafted	dat	dat -a x.dat files (the Allegro 4 utility)	apt: allegro4 tools	medium
 game/dune_2_pak	crafted	game data	no packer is known; a PAK of the game's data	the game (not free)	hard
 game/fallout2_dat	crafted	dat2	dat2 a x.dat files (community packer)	community tool	medium
