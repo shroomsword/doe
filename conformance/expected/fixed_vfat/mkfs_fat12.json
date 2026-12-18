@@ -1,0 +1,387 @@
+{
+  "bootsector": {
+    "bpb": {
+      "bytesperls": 512,
+      "lsperclus": 1,
+      "lsperfat": 1,
+      "maxrootdirrec": 16,
+      "mediacode": 248,
+      "numfats": 1,
+      "numheads": 2,
+      "numhiddensectors": 0,
+      "numreservedls": 1,
+      "pspertrack": 16,
+      "totalls2": 96,
+      "totalls4": 0
+    },
+    "ebpbfat16": {
+      "extbootsign": 41,
+      "fstypestr": "FAT12",
+      "partitionvolumelabel": "DOE",
+      "physdrivenum": 128,
+      "reserved1": 0,
+      "volumeid": "00f15365"
+    },
+    "isfat32": false,
+    "jmpinstruction": "eb3c90",
+    "lsperfat": 1,
+    "lsperrootdir": 1,
+    "oemname": "mkfs.fat",
+    "posfats": 512,
+    "posrootdir": 1024,
+    "sizefat": 512,
+    "sizerootdir": 512
+  },
+  "fats": [
+    "f8ffffffffff0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  ],
+  "rootdir": {
+    "records": [
+      {
+        "attrs": {
+          "archive": false,
+          "hidden": false,
+          "isdirectory": false,
+          "longname": false,
+          "readonly": false,
+          "reserved": 0,
+          "system": false,
+          "volumeid": true
+        },
+        "filename": "444f452020202020202020",
+        "filesize": 0,
+        "hastimestamp": true,
+        "lastwritetime": {
+          "date": {
+            "day": 14,
+            "month": 11,
+            "paddedday": "14",
+            "paddedmonth": "11",
+            "paddedyear": "2023",
+            "year": 2023,
+            "yearminus1980": 43
+          },
+          "time": {
+            "hour": 22,
+            "minute": 13,
+            "paddedhour": "22",
+            "paddedminute": "13",
+            "paddedsecond": "20",
+            "second": 20,
+            "seconddiv2": 10
+          }
+        },
+        "reserved": "0000aab16e576e570000",
+        "startclus": 0
+      },
+      {
+        "attrs": {
+          "archive": false,
+          "hidden": true,
+          "isdirectory": false,
+          "longname": true,
+          "readonly": true,
+          "reserved": 0,
+          "system": true,
+          "volumeid": true
+        },
+        "filename": "426d0065002e0074007800",
+        "filesize": 4294967295,
+        "hastimestamp": false,
+        "lastwritetime": "ffffffff",
+        "reserved": "00db74000000ffffffff",
+        "startclus": 0
+      },
+      {
+        "attrs": {
+          "archive": false,
+          "hidden": true,
+          "isdirectory": false,
+          "longname": true,
+          "readonly": true,
+          "reserved": 0,
+          "system": true,
+          "volumeid": true
+        },
+        "filename": "01680065006c006c006f00",
+        "filesize": 6357102,
+        "hastimestamp": false,
+        "lastwritetime": "67005f00",
+        "reserved": "00db5f006c006f006e00",
+        "startclus": 0
+      },
+      {
+        "attrs": {
+          "archive": true,
+          "hidden": false,
+          "isdirectory": false,
+          "longname": false,
+          "readonly": false,
+          "reserved": 0,
+          "system": false,
+          "volumeid": false
+        },
+        "filename": "48454c4c4f5f7e31545854",
+        "filesize": 12,
+        "hastimestamp": true,
+        "lastwritetime": {
+          "date": {
+            "day": 14,
+            "month": 11,
+            "paddedday": "14",
+            "paddedmonth": "11",
+            "paddedyear": "2023",
+            "year": 2023,
+            "yearminus1980": 43
+          },
+          "time": {
+            "hour": 22,
+            "minute": 13,
+            "paddedhour": "22",
+            "paddedminute": "13",
+            "paddedsecond": "20",
+            "second": 20,
+            "seconddiv2": 10
+          }
+        },
+        "reserved": "0000aab16e576e570000",
+        "startclus": 2
+      },
+      {
+        "attrs": {
+          "archive": true,
+          "hidden": false,
+          "isdirectory": false,
+          "longname": false,
+          "readonly": false,
+          "reserved": 0,
+          "system": false,
+          "volumeid": false
+        },
+        "filename": "4441544120202020545854",
+        "filesize": 12,
+        "hastimestamp": true,
+        "lastwritetime": {
+          "date": {
+            "day": 14,
+            "month": 11,
+            "paddedday": "14",
+            "paddedmonth": "11",
+            "paddedyear": "2023",
+            "year": 2023,
+            "yearminus1980": 43
+          },
+          "time": {
+            "hour": 22,
+            "minute": 13,
+            "paddedhour": "22",
+            "paddedminute": "13",
+            "paddedsecond": "20",
+            "second": 20,
+            "seconddiv2": 10
+          }
+        },
+        "reserved": "0000aab16e576e570000",
+        "startclus": 3
+      },
+      {
+        "attrs": {
+          "archive": false,
+          "hidden": false,
+          "isdirectory": false,
+          "longname": false,
+          "readonly": false,
+          "reserved": 0,
+          "system": false,
+          "volumeid": false
+        },
+        "filename": "0000000000000000000000",
+        "filesize": 0,
+        "hastimestamp": false,
+        "lastwritetime": "00000000",
+        "reserved": "00000000000000000000",
+        "startclus": 0
+      },
+      {
+        "attrs": {
+          "archive": false,
+          "hidden": false,
+          "isdirectory": false,
+          "longname": false,
+          "readonly": false,
+          "reserved": 0,
+          "system": false,
+          "volumeid": false
+        },
+        "filename": "0000000000000000000000",
+        "filesize": 0,
+        "hastimestamp": false,
+        "lastwritetime": "00000000",
+        "reserved": "00000000000000000000",
+        "startclus": 0
+      },
+      {
+        "attrs": {
+          "archive": false,
+          "hidden": false,
+          "isdirectory": false,
+          "longname": false,
+          "readonly": false,
+          "reserved": 0,
+          "system": false,
+          "volumeid": false
+        },
+        "filename": "0000000000000000000000",
+        "filesize": 0,
+        "hastimestamp": false,
+        "lastwritetime": "00000000",
+        "reserved": "00000000000000000000",
+        "startclus": 0
+      },
+      {
+        "attrs": {
+          "archive": false,
+          "hidden": false,
+          "isdirectory": false,
+          "longname": false,
+          "readonly": false,
+          "reserved": 0,
+          "system": false,
+          "volumeid": false
+        },
+        "filename": "0000000000000000000000",
+        "filesize": 0,
+        "hastimestamp": false,
+        "lastwritetime": "00000000",
+        "reserved": "00000000000000000000",
+        "startclus": 0
+      },
+      {
+        "attrs": {
+          "archive": false,
+          "hidden": false,
+          "isdirectory": false,
+          "longname": false,
+          "readonly": false,
+          "reserved": 0,
+          "system": false,
+          "volumeid": false
+        },
+        "filename": "0000000000000000000000",
+        "filesize": 0,
+        "hastimestamp": false,
+        "lastwritetime": "00000000",
+        "reserved": "00000000000000000000",
+        "startclus": 0
+      },
+      {
+        "attrs": {
+          "archive": false,
+          "hidden": false,
+          "isdirectory": false,
+          "longname": false,
+          "readonly": false,
+          "reserved": 0,
+          "system": false,
+          "volumeid": false
+        },
+        "filename": "0000000000000000000000",
+        "filesize": 0,
+        "hastimestamp": false,
+        "lastwritetime": "00000000",
+        "reserved": "00000000000000000000",
+        "startclus": 0
+      },
+      {
+        "attrs": {
+          "archive": false,
+          "hidden": false,
+          "isdirectory": false,
+          "longname": false,
+          "readonly": false,
+          "reserved": 0,
+          "system": false,
+          "volumeid": false
+        },
+        "filename": "0000000000000000000000",
+        "filesize": 0,
+        "hastimestamp": false,
+        "lastwritetime": "00000000",
+        "reserved": "00000000000000000000",
+        "startclus": 0
+      },
+      {
+        "attrs": {
+          "archive": false,
+          "hidden": false,
+          "isdirectory": false,
+          "longname": false,
+          "readonly": false,
+          "reserved": 0,
+          "system": false,
+          "volumeid": false
+        },
+        "filename": "0000000000000000000000",
+        "filesize": 0,
+        "hastimestamp": false,
+        "lastwritetime": "00000000",
+        "reserved": "00000000000000000000",
+        "startclus": 0
+      },
+      {
+        "attrs": {
+          "archive": false,
+          "hidden": false,
+          "isdirectory": false,
+          "longname": false,
+          "readonly": false,
+          "reserved": 0,
+          "system": false,
+          "volumeid": false
+        },
+        "filename": "0000000000000000000000",
+        "filesize": 0,
+        "hastimestamp": false,
+        "lastwritetime": "00000000",
+        "reserved": "00000000000000000000",
+        "startclus": 0
+      },
+      {
+        "attrs": {
+          "archive": false,
+          "hidden": false,
+          "isdirectory": false,
+          "longname": false,
+          "readonly": false,
+          "reserved": 0,
+          "system": false,
+          "volumeid": false
+        },
+        "filename": "0000000000000000000000",
+        "filesize": 0,
+        "hastimestamp": false,
+        "lastwritetime": "00000000",
+        "reserved": "00000000000000000000",
+        "startclus": 0
+      },
+      {
+        "attrs": {
+          "archive": false,
+          "hidden": false,
+          "isdirectory": false,
+          "longname": false,
+          "readonly": false,
+          "reserved": 0,
+          "system": false,
+          "volumeid": false
+        },
+        "filename": "0000000000000000000000",
+        "filesize": 0,
+        "hastimestamp": false,
+        "lastwritetime": "00000000",
+        "reserved": "00000000000000000000",
+        "startclus": 0
+      }
+    ]
+  }
+}

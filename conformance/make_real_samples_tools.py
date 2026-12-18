@@ -311,15 +311,18 @@ def make_vmdk():
 
 
 def make_vfat():
+    # mkfs.fat is in /usr/sbin, which a user may not have in the PATH. The gallery's definition cannot read the free
+    # entries of the root directory (all zeros, a date of 0) or the entries of a long name (#278): fixed_vfat does.
+    os.environ["PATH"] += os.pathsep + "/usr/sbin" + os.pathsep + "/sbin"
     need("mkfs.vfat")
     need("mcopy")
     with tempfile.TemporaryDirectory() as tmp:
         image = Path(tmp) / "x.img"
         run(["mkfs.vfat", "-C", "-F", "12", "-n", "DOE", "-s", "1", "-r", "16", "-f", "1", str(image), "48"])
-        (Path(tmp) / "hello.txt").write_text("Hello, FAT.\n")
+        (Path(tmp) / "hello_long_name.txt").write_text("Hello, FAT.\n")
         (Path(tmp) / "DATA.TXT").write_text("short names\n")
-        run(["mcopy", "-i", str(image), str(Path(tmp) / "hello.txt"), str(Path(tmp) / "DATA.TXT"), "::"])
-        put("filesystem/vfat", "mkfs_fat12", image.read_bytes())
+        run(["mcopy", "-i", str(image), str(Path(tmp) / "hello_long_name.txt"), str(Path(tmp) / "DATA.TXT"), "::"])
+        put("fixed_vfat", "mkfs_fat12", image.read_bytes(), ROOT.parent)
 
 
 def make_lzh():
@@ -1164,13 +1167,12 @@ def make_tls():
 
 ALL = [
     make_gettext, make_dtb, make_uimage, make_cc65, make_tap, make_xar, make_zchunk, make_zisofs, make_android,
-    make_partition_tables, make_vmdk, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_dex, make_gpg, make_msi, make_pe, make_windres, make_dcx, make_wmf, make_uf2, make_andes, make_freedoom, make_hccap, make_nitf, make_xwd, make_edid, make_netmon, make_php, make_ruby, make_phar,
+    make_partition_tables, make_vmdk, make_vfat, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_dex, make_gpg, make_msi, make_pe, make_windres, make_dcx, make_wmf, make_uf2, make_andes, make_freedoom, make_hccap, make_nitf, make_xwd, make_edid, make_netmon, make_php, make_ruby, make_phar,
     make_dbf_shapefile, make_ffmpeg, make_websocket, make_tls, make_mar, make_efi, make_cpio, make_lzma_alone, make_lzip, make_zlib_stream, make_snappy, make_compress_z, make_lzop, make_brotli, make_decoders, make_woff2, make_xz, make_zstd, make_lz4, make_gzip, make_bzip2,
 ]
 
 # Not made: files that the gallery's definitions cannot read (#278). The functions stay so that they can be run when the
-# definitions are fixed. make_vfat: the volume label entry that mkfs.fat writes has a date of zero, which `dos_datetime`
-# does not allow; make_pcf: the tables of an X11 font are big-endian and the definition reads them as little-endian; the
+# definitions are fixed. make_pcf: the tables of an X11 font are big-endian and the definition reads them as little-endian; the
 # AVI of ffmpeg (see make_avi): the chunks of odd size have a padding byte that the definition does not skip; make_luks:
 # a LUKS1 header has 8 key slots of 256000 bytes each, past the limit of a sample; the Apple map of make_partition_tables
 # (run with DOE_APM=1): the map of parted lists the free space up to the end of the disk, and the definition reads each partition, so a sample is as large

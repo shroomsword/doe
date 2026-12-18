@@ -99,6 +99,7 @@ fix.
 
 | Format | The fault of the gallery's definition |
 |--------|---------------------------------------|
+| `fixed_vfat` | reads the time stamp of every entry of the root directory as a date, which the free entries (all zeros: month 0 and day 0) and the entries of a long name (name characters) do not have |
 | `fixed_vmware_vmdk` | reads a grain of `size_grain` sectors (64 KiB in a file of `qemu-img`) at each grain directory, which is only `ceil(capacity / (size_grain * num_grain_table_entries))` entries of 4 bytes |
 
 ## Changing the suite
