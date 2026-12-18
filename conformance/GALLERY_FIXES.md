@@ -27,9 +27,6 @@ whole sector (one sector, 512 bytes, for this disk). For this file the primary
 directory is at sector 26, so the definition reads up to byte 78848 of a file of
 65536 bytes, and fails (`requested 65536 bytes, but only 52224 bytes available`).
 
-The files that read right are only the ones whose `size_grain` is small, as the
-file that the gallery's test uses probably is.
-
 The corrected instances:
 
 ```yaml
@@ -53,3 +50,45 @@ with a `grain_directory` type of `entries` (`u4`, repeated `_root.num_grain_dire
 times). The `if` is for the files whose directory is at the end (`start_*_grain` is
 `-1` in `streamOptimized` files made by some tools, and `0` when there is no
 secondary one).
+
+## `filesystem/vfat`: the time stamp of every entry of the root directory is read as a date
+
+Found with an image of `mkfs.vfat -C -F 12 -n DOE -s 1 -r 16 -f 1 x.img 48`, and `mcopy` of
+`DATA.TXT` and `hello_long_name.txt` (`conformance/samples/fixed_vfat/`; dosfstools 4.2, mtools).
+
+`vfat.ksy` reads each of the `max_root_dir_rec` entries of the root directory with
+
+```yaml
+      - id: last_write_time
+        size: 4
+        type: dos_datetime
+```
+
+and `dos_datetime` has `valid` on the fields of the date and the time (`day: min 1`,
+`month: min 1, max 12`, `second_div_2: max 29`, ...). Two kinds of entry have no time
+stamp there:
+
+- the entries that are not used are all zeros, so the date is month 0 and day 0
+  (`not in range, min [1], but got [0]`). Every image has them, since the root directory
+  is not full;
+- the entries of a long name (attribute `0x0F`, which the definition already calls
+  `long_name`) hold characters of the name there, so the time is read from them
+  (`second_div_2 ... validation failed`).
+
+The corrected field reads the 4 bytes as a `dos_datetime` only for an entry that has a
+time stamp, and leaves them as bytes for the others:
+
+```yaml
+      - id: last_write_time
+        size: 4
+        type:
+          switch-on: has_timestamp
+          cases:
+            true: dos_datetime
+    instances:
+      has_timestamp:
+        value: file_name[0] != 0 and not attrs.long_name
+```
+
+(An entry that was deleted starts with `0xE5` and keeps its time stamp, so it is still
+read as a date.)
