@@ -15,7 +15,6 @@ executable/swf	crafted	swfmill	swfmill simple in.xml out.swf (or Ming)	apt: swfm
 executable/uefi_te	crafted	GenFw	GenFw -t -o out.te in.efi (EDK II BaseTools) after building a small EFI application with gnu-efi	EDK II; apt: gnu-efi	hard
 filesystem/amlogic_emmc_partitions	crafted	vendor firmware	extract the partition table from an Amlogic eMMC dump or firmware image	firmware from a device	hard	no public tool writes it
 filesystem/android_super	crafted	lpmake	lpmake --metadata-size 65536 --super-name super --device super:N --partition ...	AOSP system/extras/partition_tools	medium
-filesystem/apm_partition_table	crafted	parted	truncate -s 8M x.img; parted -s x.img mklabel mac mkpart ... (or mac-fdisk)	apt: parted	easy
 filesystem/apple_single_double	crafted	ditto	on macOS, ditto -c --rsrc (or tar) of a file that has a resource fork or extended attributes writes ._file AppleDouble	macOS CI runner	easy
 filesystem/btrfs_stream	crafted	btrfs	mkfs.btrfs on a loop file, mount, make a subvolume with files, btrfs send -f x.stream	apt: btrfs-progs	medium	needs root (mount): the CI runner has sudo
 filesystem/cramfs	crafted	mkfs.cramfs	mkfs.cramfs dir x.cramfs	apt: util-linux (or cramfs)	easy
