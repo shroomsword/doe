@@ -539,6 +539,16 @@ def make_efi():
         out = Path(tmp) / "x.esl"
         run(["cert-to-efi-sig-list", "-g", "11111111-2222-3333-4444-555555555555", str(cert), str(out)])
         put("security/efivar_signature_list", "efitools_x509", out.read_bytes(), WITHOUT_REFERENCE)
+        # the file of an EFI variable in efivarfs has the 4 attribute bytes of the kernel before the lists (NON_VOLATILE,
+        # BOOTSERVICE_ACCESS, RUNTIME_ACCESS, TIME_BASED_AUTHENTICATED_WRITE_ACCESS = 0x27), which the definition reads
+        need("hash-to-efi-sig-list")
+        attributes = struct.pack("<I", 0x27)
+        hashed = Path(tmp) / "h.esl"
+        # the Authenticode hash of a PE file (the one of the PE samples of mingw)
+        run(["hash-to-efi-sig-list", str(ROOT / "executable" / "microsoft_pe" / "mingw_pe32.bin"), str(hashed)])
+        put("security/efivar_signature_list", "efitools_x509_db", attributes + out.read_bytes())
+        put("security/efivar_signature_list", "efitools_sha256_dbx", attributes + hashed.read_bytes())
+        put("security/efivar_signature_list", "efitools_db_and_dbx", attributes + out.read_bytes() + hashed.read_bytes())
 
 
 def make_cpio():

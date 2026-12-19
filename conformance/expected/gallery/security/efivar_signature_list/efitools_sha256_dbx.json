@@ -1,0 +1,41 @@
+{
+  "signatures": [
+    {
+      "header": "",
+      "iscertderpkcs7": false,
+      "iscertrsa2048key": false,
+      "iscertrsa2048sha1": false,
+      "iscertrsa2048sha256": false,
+      "iscertsha1": false,
+      "iscertsha224": false,
+      "iscertsha256": true,
+      "iscertsha256x509": false,
+      "iscertsha384": false,
+      "iscertsha384x509": false,
+      "iscertsha512": false,
+      "iscertsha512x509": false,
+      "iscertx509": false,
+      "lensignature": 48,
+      "lensignatureheader": 0,
+      "lensignaturelist": 76,
+      "signaturetype": "2616c4c14c509240aca941f936934328",
+      "signatures": [
+        {
+          "data": "815efb6abfe8ec8132cac912823c905b06f545b9c34ae59c179037fb36dfda1a",
+          "owner": "50ab5d6046e00043abb63dd810dd8b23"
+        }
+      ]
+    }
+  ],
+  "varattributes": {
+    "appendwrite": false,
+    "authenticatedwriteaccess": false,
+    "bootserviceaccess": true,
+    "enhancedauthenticatedaccess": false,
+    "hardwareerrorrecord": false,
+    "nonvolatile": true,
+    "reserved1": 0,
+    "runtimeaccess": true,
+    "timebasedauthenticatedwriteaccess": true
+  }
+}
