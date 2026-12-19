@@ -957,6 +957,16 @@ def make_nitf():
                 command += ["-co", option]
             run(command + [source, "x.ntf"], cwd=tmp)
             put("image/nitf", sample, (Path(tmp) / "x.ntf").read_bytes())
+        # uncompressed images (IC=NC) have no COMRAT: read by formats/fixed_nitf
+        for source, sample, options in (
+            ("rgb.ppm", "gdal_uncompressed_rgb", ["ICORDS=G", "IID1=doe rgb"]),
+            ("gray.pgm", "gdal_uncompressed_gray", ["ICORDS=G", "IID1=doe gray"]),
+        ):
+            command = [exe, "-q", "-of", "NITF", "-co", "IC=NC", "-co", "FDT=20240102030405", "-co", "IDATIM=20240102030405", "-co", "OSTAID=DOE"]
+            for option in options:
+                command += ["-co", option]
+            run(command + [source, "x.ntf"], cwd=tmp)
+            put("fixed_nitf", sample, (Path(tmp) / "x.ntf").read_bytes(), ROOT.parent)
 
 
 def wpa_handshake_hash(essid, psk, number):
@@ -1163,7 +1173,7 @@ def make_ffmpeg():
 
 
 def make_avi():
-    # not in ALL: the definition of the gallery does not skip the padding byte after a chunk of odd size (#278); ffmpeg
+    # read by formats/fixed_avi: the definition of the gallery does not skip the padding byte after a chunk of odd size (#278); ffmpeg
     # writes the "Lavf" text of its ISFT entry, 13 bytes, and a pad byte after it
     exe = ffmpeg()
     video = ["-f", "lavfi", "-i", "testsrc=size=32x32:rate=5:duration=0.6"]
@@ -1172,7 +1182,7 @@ def make_avi():
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / "x.avi"
         run([exe, *quiet, *video, *audio, "-c:v", "mjpeg", "-q:v", "10", "-c:a", "pcm_s16le", "-f", "avi", str(out)])
-        put("media/avi", "ffmpeg_mjpeg_pcm", out.read_bytes())
+        put("fixed_avi", "ffmpeg_mjpeg_pcm", out.read_bytes(), ROOT.parent)
 
 
 # ── network (the libraries write the frames) ─────────────────────────────────
@@ -1216,13 +1226,12 @@ def make_tls():
 
 ALL = [
     make_gettext, make_dtb, make_uimage, make_cc65, make_tap, make_xar, make_zchunk, make_zisofs, make_android,
-    make_partition_tables, make_vmdk, make_vfat, make_pcf, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_dex, make_gpg, make_msi, make_pe, make_windres, make_dcx, make_wmf, make_uf2, make_andes, make_freedoom, make_hccap, make_nitf, make_xwd, make_edid, make_netmon, make_php, make_ruby, make_phar,
+    make_partition_tables, make_vmdk, make_vfat, make_pcf, make_avi, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_dex, make_gpg, make_msi, make_pe, make_windres, make_dcx, make_wmf, make_uf2, make_andes, make_freedoom, make_hccap, make_nitf, make_xwd, make_edid, make_netmon, make_php, make_ruby, make_phar,
     make_dbf_shapefile, make_ffmpeg, make_websocket, make_tls, make_mar, make_efi, make_cpio, make_lzma_alone, make_lzip, make_zlib_stream, make_snappy, make_compress_z, make_lzop, make_brotli, make_decoders, make_woff2, make_xz, make_zstd, make_lz4, make_gzip, make_bzip2,
 ]
 
 # Not made: files that the gallery's definitions cannot read (#278). The functions stay so that they can be run when the
-# definitions are fixed. the
-# AVI of ffmpeg (see make_avi): the chunks of odd size have a padding byte that the definition does not skip; make_luks:
+# definitions are fixed. make_luks:
 # a LUKS1 header has 8 key slots of 256000 bytes each, past the limit of a sample; the Apple map of make_partition_tables
 # (run with DOE_APM=1): the map of parted lists the free space up to the end of the disk, and the definition reads each partition, so a sample is as large
 # as the disk.

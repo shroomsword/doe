@@ -62,7 +62,7 @@ macos/resource_compression/dcmp_2	none	classic Mac OS	same as compressed_resourc
 macos/resource_compression/dcmp_variable_length_integer	crafted	classic Mac OS	part of dcmp 0 data	an emulator disk image	hard
 macos/resource_fork	crafted	Rez	Rez of a small .r source (macOS command line tools)	macOS CI runner	easy
 media/android_opengl_shaders_cache	crafted	Android emulator	adb pull the com.android.opengl.shaders_cache of an app after it drew with OpenGL	Android SDK emulator	hard
-media/avi	crafted	ffmpeg	ffmpeg -f lavfi -i testsrc=d=1 -f lavfi -i sine -c:v mjpeg x.avi	apt: ffmpeg	easy
+media/avi	crafted	ffmpeg	ffmpeg -f lavfi -i testsrc=d=1 -f lavfi -i sine -c:v mjpeg x.avi	apt: ffmpeg	blocked	read by formats/fixed_avi, a corrected copy of the definition (GALLERY_FIXES.md); the gallery's definition does not skip the padding byte of a chunk of odd size
 media/blender_blend	crafted	blender	blender -b --python-expr "bpy.ops.wm.save_as_mainfile(filepath='x.blend')"	apt: blender	easy	large: fetched by hash
 media/tracker_modules/fasttracker_xm_module	crafted	modarchive	a module of the Mod Archive that is released as public domain or Creative Commons (fetched by hash); no command line writer is known	modarchive.org	medium
 media/tracker_modules/s3m	crafted	modarchive	same	modarchive.org	medium

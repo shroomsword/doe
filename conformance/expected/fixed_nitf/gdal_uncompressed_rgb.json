@@ -1,0 +1,149 @@
+{
+  "dataextensionsegments": [],
+  "graphicssegments": [],
+  "header": {
+    "complexitylevel": "3033",
+    "encryption": {},
+    "extendedheader": {
+      "headerdatalength": "00000"
+    },
+    "filebgcolor": "000000",
+    "filecopynumber": "00000",
+    "filedatetime": {},
+    "fileheaderlength": "000404",
+    "filelength": "000000001313",
+    "filenumofcopys": "00000",
+    "fileprofilename": "4e495446",
+    "filesecurity": {
+      "classauthority": "                                        ",
+      "classauthoritytype": " ",
+      "classreason": " ",
+      "classtext": "                                           ",
+      "codewords": "           ",
+      "controlandhandling": "  ",
+      "controlnumber": "               ",
+      "declassdate": "        ",
+      "declassexemption": "    ",
+      "declasstype": "  ",
+      "downgrade": " ",
+      "downgradedate": "        ",
+      "releaseability": "                    ",
+      "securityclass": "U",
+      "securitysystem": "  ",
+      "sourcedate": "        "
+    },
+    "filetitle": "                                                                                ",
+    "fileversion": "30322e3130",
+    "ldnfo": [],
+    "linfo": [
+      {
+        "lengthimagesegment": "0000000384",
+        "lengthimagesubheader": "000525"
+      }
+    ],
+    "lnnfo": [],
+    "lrnfo": [],
+    "ltnfo": [],
+    "numdataextension": "000",
+    "numgraphicssegments": "000",
+    "numimagesegments": "001",
+    "numreservedextension": "000",
+    "numtextfiles": "000",
+    "originatingstationid": "DOE       ",
+    "originatorname": "                        ",
+    "originatorphone": "                  ",
+    "reservednumx": "000",
+    "standardtype": "42463031",
+    "userdefinedheader": {
+      "headerdatalength": "00000"
+    }
+  },
+  "imagesegments": [
+    {
+      "hasmask": false,
+      "imagesubheader": {
+        "actualbitsperpixelperband": "08",
+        "attachmentlevel": "000",
+        "bands": [
+          {
+            "imgfiltercode": "   ",
+            "imgfiltercondition": "4e",
+            "luts": [],
+            "numluts": "0",
+            "representation": "R ",
+            "subcategory": "      "
+          },
+          {
+            "imgfiltercode": "   ",
+            "imgfiltercondition": "4e",
+            "luts": [],
+            "numluts": "0",
+            "representation": "G ",
+            "subcategory": "      "
+          },
+          {
+            "imgfiltercode": "   ",
+            "imgfiltercondition": "4e",
+            "luts": [],
+            "numluts": "0",
+            "representation": "B ",
+            "subcategory": "      "
+          }
+        ],
+        "encryption": {},
+        "fileparttype": "494d",
+        "imagecategory": "VIS     ",
+        "imagecoordinaterep": "G",
+        "imagedatetime": {},
+        "imageextendedsubheader": {
+          "headerdatalength": "00000"
+        },
+        "imagegeoloc": "                                                            ",
+        "imageid1": "doe rgb   ",
+        "imageid2": "                                                                                ",
+        "imagerepresentation": "RGB     ",
+        "imagesecurityclassification": {
+          "classauthority": "                                        ",
+          "classauthoritytype": " ",
+          "classreason": " ",
+          "classtext": "                                           ",
+          "codewords": "           ",
+          "controlandhandling": "  ",
+          "controlnumber": "               ",
+          "declassdate": "        ",
+          "declassexemption": "    ",
+          "declasstype": "  ",
+          "downgrade": " ",
+          "downgradedate": "        ",
+          "releaseability": "                    ",
+          "securityclass": "U",
+          "securitysystem": "  ",
+          "sourcedate": "        "
+        },
+        "imagesource": "Unknown                                   ",
+        "imgcomments": [],
+        "imgcompression": "NC",
+        "imgdisplaylevel": "001",
+        "imglocation": "0000000000",
+        "imgmagnification": "1.0 ",
+        "imgmode": "B",
+        "imgsynccode": "0",
+        "numbands": "3",
+        "numblockspercol": "0001",
+        "numblocksperrow": "0001",
+        "numimgcomments": "0",
+        "numpixelsperband": "08",
+        "numpixelsperblockhorz": "0016",
+        "numpixelsperblockvert": "0008",
+        "numsigcols": "00000016",
+        "numsigrows": "00000008",
+        "pixeljustification": "R",
+        "pixelvaluetype": "INT",
+        "targetid": "                 ",
+        "userdefimgdatalen": "00000"
+      }
+    }
+  ],
+  "reservedextensionsegments": [],
+  "textsegments": []
+}

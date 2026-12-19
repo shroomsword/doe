@@ -117,3 +117,25 @@ out wrong. Each of `properties`, `bitmaps`, `bdf_encodings`, `swidths` and `glyp
 Also, `bdftopcf` declares the BDF accelerators table (type `0x100`) with `len_body` 100 and writes
 72 bytes, so `body` fails at the end of the file. `size` of `body` can be
 `ofs_body + len_body > _root._io.size ? _root._io.size - ofs_body : len_body`.
+
+## `media/avi`: the padding byte after a chunk of odd size is not skipped
+
+Found with an AVI of ffmpeg (`conformance/samples/fixed_avi/`): its `ISFT` entry is the 13 bytes of
+`Lavf...`, followed by a pad byte. RIFF pads each chunk to an even size, but `block` ends at `data`,
+so the next `four_cc` starts one byte early. `block` needs, after `data`,
+
+```yaml
+      - id: padding
+        size: block_size % 2
+```
+
+## `image/nitf`: the compression rate code is read for an uncompressed image
+
+Found with files of `gdal_translate -of NITF -co IC=NC` (`conformance/samples/fixed_nitf/`). The
+`image_sub_header` reads `compression_rate_code` (`COMRAT`, 4 bytes) after `img_compression` (`IC`)
+always, but the field is only in the header when `IC` is a compressed one (not `NC` or `NM`), so
+every following field is shifted by 4 bytes. It needs
+
+```yaml
+        if: img_compression != 'NC' and img_compression != 'NM'
+```
