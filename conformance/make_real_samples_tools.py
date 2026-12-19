@@ -317,6 +317,28 @@ def make_partition_tables():
             put("filesystem/apm_partition_table", sample, apm.read_bytes(), limit=128 * 1024)
 
 
+def make_pak():
+    # qpakman (GPL-2.0, github.com/bunder/qpakman), built here: QPAKMAN_SRC is a checkout; it needs g++ and libpng-dev
+    source = os.environ.get("QPAKMAN_SRC")
+    if not source or not Path(source, "pakfile.cc").is_file():
+        raise Missing("QPAKMAN_SRC (a checkout of github.com/bunder/qpakman; g++ and libpng-dev)")
+    need("g++")
+    with tempfile.TemporaryDirectory() as tmp:
+        exe = Path(tmp) / "qpakman"
+        run(["g++", "-O1", "-DUNIX", "-fno-rtti", "-o", str(exe), *map(str, sorted(Path(source).glob("*.cc"))), "-lm", "-lpng"])
+        tree = Path(tmp) / "tree"
+        (tree / "maps").mkdir(parents=True)
+        (tree / "progs").mkdir()
+        (tree / "readme.txt").write_bytes(b"hello pak\n")
+        (tree / "maps" / "start.txt").write_bytes(TEXT[:300])
+        (tree / "maps" / "e1m1.ent").write_bytes(b'{\n"classname" "worldspawn"\n}\n')
+        (tree / "progs" / "data.bin").write_bytes(BYTES[:2000])
+        for sample, files in (("qpakman_four_files", ["readme.txt", "maps/start.txt", "maps/e1m1.ent", "progs/data.bin"]), ("qpakman_one_file", ["progs/data.bin"])):
+            out = Path(tmp) / f"{sample}.pak"
+            run([str(exe), "-r", *files, "-o", str(out)], cwd=tree)
+            put("game/quake_pak", sample, out.read_bytes())
+
+
 def make_vmdk():
     # sparse disks of 1 MiB with nothing written; qemu-img puts a random content ID in the descriptor, which is fixed
     # here so that the same bytes come out each time. The definition of the gallery reads a grain of 64 KiB at the
@@ -1263,7 +1285,7 @@ def make_tls():
 
 ALL = [
     make_gettext, make_dtb, make_uimage, make_cc65, make_tap, make_xar, make_zchunk, make_zisofs, make_android,
-    make_partition_tables, make_vmdk, make_vfat, make_pcf, make_avi, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_dex, make_gpg, make_msi, make_pe, make_windres, make_dcx, make_wmf, make_uf2, make_andes, make_freedoom, make_hccap, make_nitf, make_xwd, make_edid, make_netmon, make_php, make_ruby, make_phar,
+    make_partition_tables, make_vmdk, make_vfat, make_pcf, make_pak, make_avi, make_lzh, make_rar, make_rpm, make_iconv, make_java_class, make_dex, make_gpg, make_msi, make_pe, make_windres, make_dcx, make_wmf, make_uf2, make_andes, make_freedoom, make_hccap, make_nitf, make_xwd, make_edid, make_netmon, make_php, make_ruby, make_phar,
     make_dbf_shapefile, make_ffmpeg, make_websocket, make_tls, make_mar, make_efi, make_cpio, make_lzma_alone, make_lzip, make_zlib_stream, make_snappy, make_compress_z, make_lzop, make_brotli, make_decoders, make_woff2, make_xz, make_zstd, make_lz4, make_gzip, make_bzip2,
 ]
 
