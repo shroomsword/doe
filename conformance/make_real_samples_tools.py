@@ -339,6 +339,29 @@ def make_pak():
             put("game/quake_pak", sample, out.read_bytes())
 
 
+def make_journal():
+    # systemd-journal-remote sizes the hash tables of the file from the filesystem it writes to (a tenth of it, an eighth of
+    # that), so a small tmpfs, mounted in a user namespace (no root), gives a table of 32752 bytes instead of 176128; the file
+    # is preallocated to 512 KiB, and what follows the last object (zeros) is cut. Not in ALL: the IDs of the file are random
+    exe = Path("/usr/lib/systemd/systemd-journal-remote")
+    if not exe.is_file() or shutil.which("unshare") is None:
+        raise Missing("systemd-journal-remote and unshare")
+    entries = b""
+    for number, message in enumerate((b"first message", b"second message", b"third message")):
+        stamp = 1700000000000000 + number * 1000000
+        entries += (
+            f"__REALTIME_TIMESTAMP={stamp}\n__MONOTONIC_TIMESTAMP={stamp // 1000}\n_BOOT_ID=0123456789abcdef0123456789abcdef\n"
+            "PRIORITY=6\nSYSLOG_IDENTIFIER=doe\n"
+        ).encode() + b"MESSAGE=" + message + b"\n\n"
+    with tempfile.TemporaryDirectory() as tmp:
+        (Path(tmp) / "in.export").write_bytes(entries)
+        run(["unshare", "-Urm", "sh", "-c", f"mkdir m && mount -t tmpfs -o size=2m tmpfs m && {exe} -o m/x.journal - < in.export && cp m/x.journal out.journal"], cwd=tmp)
+        data = (Path(tmp) / "out.journal").read_bytes()
+        data = data[: (len(data.rstrip(b"\0")) + 7) // 8 * 8]
+        # the machine ID (offset 40) is the one of the computer: a fixed one, so that it is not published
+        put("log/systemd_journal", "journal_remote_three", data[:40] + bytes.fromhex("00112233445566778899aabbccddeeff") + data[56:])
+
+
 def make_vmdk():
     # sparse disks of 1 MiB with nothing written; qemu-img puts a random content ID in the descriptor, which is fixed
     # here so that the same bytes come out each time. The definition of the gallery reads a grain of 64 KiB at the
@@ -1292,8 +1315,7 @@ ALL = [
 # Not made (#278):
 # log/hashcat_restore has no function: hashcat 6.2.6 does not finish its backend initialisation (the pocl OpenCL kernel build) in
 # a container of 1 GB, and no restore file is written.
-# log/systemd_journal has no function: systemd-journal-remote writes a sparse file of 6.3 MB with random IDs, and a data hash table of
-# 176128 bytes that the definition reads whole. The MAR of the pip `mar` and the bare EFI list of efitools are in samples_without_reference/ and are read by
+# The MAR of the pip `mar` and the bare EFI list of efitools are in samples_without_reference/ and are read by
 # the library types `mar_archive` and `efi_signature_list`.
 
 if __name__ == "__main__":

@@ -113,7 +113,7 @@ log/glibc_utmp	real	log/glibc_utmp	glibc (pututxline), run by make_real_samples.
 log/hashcat_restore	crafted	log/hashcat_restore	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
 log/mcap	real	log/mcap	mcap (Python), run by make_real_samples_libs.py (the other file is built by hand)	MIT (this repository)	
 log/sudoers_ts	crafted	log/sudoers_ts	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
-log/systemd_journal	crafted	log/systemd_journal	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
+log/systemd_journal	real	log/systemd_journal	systemd-journal-remote (systemd, run by make_journal in make_real_samples_tools.py, not in ALL: the IDs are random; the other file is built by hand)	MIT (this repository)	written on a tmpfs of 2 MB in a user namespace, which gives a data hash table of 32752 bytes instead of 176128; the zeros after the last object are cut, and the machine ID is replaced
 log/windows_evt_log	crafted	log/windows_evt_log	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
 machine_code/code_6502	real	machine_code/code_6502	cl65 (cc65) (run by make_real_samples_tools.py) (the other files come from the other scripts: make_gallery_samples.py, make_samples_by_hand.py, make_real_samples_libs.py)	MIT (this repository)	
 macos/compressed_resource	crafted	macos/compressed_resource	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
