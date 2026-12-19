@@ -300,13 +300,14 @@ def make_partition_tables():
             input=b"label: gpt\nlabel-id: 11111111-2222-3333-4444-555555555555\nfirst-lba: 40\nstart=40, size=40, name=data\nstart=80, size=14, name=boot, type=C12A7328-F81F-11D2-BA4B-00A0C93EC93B\n",
         )
         put("filesystem/gpt_partition_table", "sfdisk_two", gpt.read_bytes())
+        # (the data of an entry over 64 KiB, 128 sectors, would be a blob of the engine, which the reference output cannot be compared with: the partitions and the free space are smaller)
         # parted does not make a map in a disk under about 100 KiB, and the definition reads the data of every entry (the free
         # space too), so a sample is the whole disk: 128 KiB, a little over the limit of a sample
         env = {**os.environ, "PATH": os.environ["PATH"] + ":/usr/sbin:/sbin"}
         if shutil.which("parted", path=env["PATH"]) is None:
             skipped.append("parted")
             return
-        for sample, parts in (("parted_one", [("hfs", "64s", "100s")]), ("parted_two", [("hfs", "64s", "100s"), ("ext2", "128s", "200s")])):
+        for sample, parts in (("parted_one", [("hfs", "64s", "170s")]), ("parted_two", [("hfs", "64s", "100s"), ("ext2", "128s", "200s")])):
             apm = Path(tmp) / f"{sample}.img"
             apm.write_bytes(bytes(128 * 1024))
             command = ["parted", "-s", str(apm), "mklabel", "mac"]
