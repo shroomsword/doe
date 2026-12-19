@@ -44,7 +44,7 @@ executable/swf	crafted	executable/swf	built by make_samples_by_hand.py from the 
 executable/uefi_te	crafted	executable/uefi_te	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
 filesystem/amlogic_emmc_partitions	crafted	filesystem/amlogic_emmc_partitions	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
 filesystem/android_super	crafted	filesystem/android_super	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
-filesystem/apm_partition_table	crafted	filesystem/apm_partition_table	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	a map of parted lists the free space up to the end of the disk and the definition reads every partition's data, so a sample is as large as the disk (#278)
+filesystem/apm_partition_table	real	filesystem/apm_partition_table	parted mklabel mac (parted, run by make_partition_tables in make_real_samples_tools.py); the other file is built by hand	MIT (this repository)	the whole disk is the sample, since the definition reads the data of every entry: 128 KiB, the smallest disk where parted makes a map, over the limit of 64 KiB (#278)
 filesystem/apple_single_double	crafted	filesystem/apple_single_double	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
 filesystem/btrfs_stream	crafted	filesystem/btrfs_stream	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
 filesystem/cramfs	crafted	filesystem/cramfs	built by make_samples_by_hand.py from the format's documentation (directories only, what the definition reads)	MIT (this repository)	

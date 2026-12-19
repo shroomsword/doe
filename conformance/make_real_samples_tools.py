@@ -300,13 +300,20 @@ def make_partition_tables():
             input=b"label: gpt\nlabel-id: 11111111-2222-3333-4444-555555555555\nfirst-lba: 40\nstart=40, size=40, name=data\nstart=80, size=14, name=boot, type=C12A7328-F81F-11D2-BA4B-00A0C93EC93B\n",
         )
         put("filesystem/gpt_partition_table", "sfdisk_two", gpt.read_bytes())
-        if os.environ.get("DOE_APM") and shutil.which("parted"):
-            apm = Path(tmp) / "apm.img"
-            apm.write_bytes(bytes(1024 * 1024))
-            run(["parted", "-s", str(apm), "mklabel", "mac", "mkpart", "primary", "hfs", "64s", "100s"])
-            put("filesystem/apm_partition_table", "parted_one", apm.read_bytes()[:65536])  # the map is at the start
-        else:
+        # parted does not make a map in a disk under about 100 KiB, and the definition reads the data of every entry (the free
+        # space too), so a sample is the whole disk: 128 KiB, a little over the limit of a sample
+        env = {**os.environ, "PATH": os.environ["PATH"] + ":/usr/sbin:/sbin"}
+        if shutil.which("parted", path=env["PATH"]) is None:
             skipped.append("parted")
+            return
+        for sample, parts in (("parted_one", [("hfs", "64s", "100s")]), ("parted_two", [("hfs", "64s", "100s"), ("ext2", "128s", "200s")])):
+            apm = Path(tmp) / f"{sample}.img"
+            apm.write_bytes(bytes(128 * 1024))
+            command = ["parted", "-s", str(apm), "mklabel", "mac"]
+            for kind, start, end in parts:
+                command += ["mkpart", "primary", kind, start, end]
+            run(command, env=env)
+            put("filesystem/apm_partition_table", sample, apm.read_bytes(), limit=128 * 1024)
 
 
 def make_vmdk():
@@ -1259,14 +1266,11 @@ ALL = [
     make_dbf_shapefile, make_ffmpeg, make_websocket, make_tls, make_mar, make_efi, make_cpio, make_lzma_alone, make_lzip, make_zlib_stream, make_snappy, make_compress_z, make_lzop, make_brotli, make_decoders, make_woff2, make_xz, make_zstd, make_lz4, make_gzip, make_bzip2,
 ]
 
-# Not made: files that the gallery's definitions cannot read (#278). The functions stay so that they can be run when the
-# definitions are fixed. The Apple map of make_partition_tables
-# (run with DOE_APM=1): the map of parted lists the free space up to the end of the disk, and the definition reads each partition, so a sample is as large
-# as the disk.
+# Not made (#278):
 # log/hashcat_restore has no function: hashcat 6.2.6 does not finish its backend initialisation (the pocl OpenCL kernel build) in
 # a container of 1 GB, and no restore file is written.
 # log/systemd_journal has no function: systemd-journal-remote writes a sparse file of 6.3 MB with random IDs, and a data hash table of
-# 176128 bytes that the definition reads whole. The MAR of `mar` and the EFI list of efitools are written to samples_without_reference/ and are read by
+# 176128 bytes that the definition reads whole. The MAR of the pip `mar` and the bare EFI list of efitools are in samples_without_reference/ and are read by
 # the library types `mar_archive` and `efi_signature_list`.
 
 if __name__ == "__main__":
