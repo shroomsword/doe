@@ -1,0 +1,67 @@
+{
+  "signatures": [
+    {
+      "header": "",
+      "iscertderpkcs7": false,
+      "iscertrsa2048key": false,
+      "iscertrsa2048sha1": false,
+      "iscertrsa2048sha256": false,
+      "iscertsha1": false,
+      "iscertsha224": false,
+      "iscertsha256": false,
+      "iscertsha256x509": false,
+      "iscertsha384": false,
+      "iscertsha384x509": false,
+      "iscertsha512": false,
+      "iscertsha512x509": false,
+      "iscertx509": true,
+      "lensignature": 799,
+      "lensignatureheader": 0,
+      "lensignaturelist": 827,
+      "signaturetype": "a159c0a5e494a74a87b5ab155c2bf072",
+      "signatures": [
+        {
+          "data": "3082030b308201f3a003020102021463939ec44217b115fadfab84c7ce0e7c9f83dd75300d06092a864886f70d01010b050030153113301106035504030c0a646f652073616d706c65301e170d3236313231393032343135375a170d3336313231363032343135375a30153113301106035504030c0a646f652073616d706c6530820122300d06092a864886f70d01010105000382010f003082010a0282010100a0312fa28be4a889080150725da4f562be3daa137e212296620794ce2f1412b95fd5388a08e98f8e49dbd696ffc29428e524102c626f5dc5c674346e1723566a64fdc3e3adf0a7124a27315402f6375a98cd52781a436090a71b86a464c934d678eaf57c303c0d7d1eb1e2c655b8f3794bd50b42b4cf3583e96f1e41830261837cc39b29e712a8f386d1abe4aab00bbbde638fe55f8090427d5243e9dabc07acf0b57e5698bea615096a28504779c8539a73280411a7ab24cad9acc360d425995d76323e2c7b306e2ae90fe7e5cca527c80af7fea132ef23f0e57bdf7a7a65a995a57c3ee16988f291e17ba8a50fc2d97a48280e96a18276265555d6c844d6f30203010001a3533051301d0603551d0e04160414f7d952163c7ce87c2c2d5f0222eb7b354b8477cb301f0603551d23041830168014f7d952163c7ce87c2c2d5f0222eb7b354b8477cb300f0603551d130101ff040530030101ff300d06092a864886f70d01010b0500038201010073686ebb0cdb04bd05cfb22ed9acf824f88f5f98e36f3251f5fd4f19f2c8ef4159b9a9cb3fe641eb06d268a1e8943738cf05c4b4ac6278f7487dec156653e819c7a84936415e8b1f9e494957524711e2218d6a2f45c50b25d59a0b3e11331a57522807b24ea57ffa52bd94cd24c84229e00065bc0245813bcf035ba4ac1f63a74b5e5274c718f6cdb478c3f9a94b173dfdd562edc5d1305356643aee50f77119fefa772298090b1db2694c7a92943a6eae8c50023c45f9bad239029d9420a331f96b68b9a90f1cb9253e1a6b49d120fcd071cedf132995aedfbfda1414187bbb6bdcc52de88cc002201e66919c54a04b259edca47982b8de6f1a9ee950924bf5",
+          "owner": "11111111222233334444555555555555"
+        }
+      ]
+    },
+    {
+      "header": "",
+      "iscertderpkcs7": false,
+      "iscertrsa2048key": false,
+      "iscertrsa2048sha1": false,
+      "iscertrsa2048sha256": false,
+      "iscertsha1": false,
+      "iscertsha224": false,
+      "iscertsha256": true,
+      "iscertsha256x509": false,
+      "iscertsha384": false,
+      "iscertsha384x509": false,
+      "iscertsha512": false,
+      "iscertsha512x509": false,
+      "iscertx509": false,
+      "lensignature": 48,
+      "lensignatureheader": 0,
+      "lensignaturelist": 76,
+      "signaturetype": "2616c4c14c509240aca941f936934328",
+      "signatures": [
+        {
+          "data": "815efb6abfe8ec8132cac912823c905b06f545b9c34ae59c179037fb36dfda1a",
+          "owner": "50ab5d6046e00043abb63dd810dd8b23"
+        }
+      ]
+    }
+  ],
+  "varattributes": {
+    "appendwrite": false,
+    "authenticatedwriteaccess": false,
+    "bootserviceaccess": true,
+    "enhancedauthenticatedaccess": false,
+    "hardwareerrorrecord": false,
+    "nonvolatile": true,
+    "reserved1": 0,
+    "runtimeaccess": true,
+    "timebasedauthenticatedwriteaccess": true
+  }
+}
