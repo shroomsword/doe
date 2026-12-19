@@ -41,9 +41,9 @@ made = []
 skipped = []
 
 
-def put(path, sample, data, root=None):
+def put(path, sample, data, root=None, limit=LIMIT):
     data = bytes(data)
-    assert 0 < len(data) <= LIMIT, f"{path}/{sample} is {len(data)} bytes"
+    assert 0 < len(data) <= limit, f"{path}/{sample} is {len(data)} bytes"
     directory = (root or ROOT) / path
     directory.mkdir(parents=True, exist_ok=True)
     (directory / f"{sample}.bin").write_bytes(data)
@@ -456,16 +456,20 @@ def make_dex():
 
 
 def make_luks():
-    need("cryptsetup")
+    # cryptsetup lives in /usr/sbin. The definition reads the key material of all 8 slots (key bytes * 4000 stripes each)
+    # and the payload at payload_offset (1 MiB), so a file is the whole header: 1 MiB, an exception to the limit of a sample
+    # (it is random: the key material, and the master key; run it again only to replace the sample)
+    env = {**os.environ, "PATH": os.environ["PATH"] + ":/usr/sbin:/sbin"}
+    if shutil.which("cryptsetup", path=env["PATH"]) is None:
+        raise Missing("cryptsetup")
     with tempfile.TemporaryDirectory() as tmp:
         key = Path(tmp) / "key"
         key.write_bytes(b"doe sample passphrase")
-        for kind, keep in [("luks1", 4096), ("luks2", 16384)]:
-            image = Path(tmp) / f"{kind}.img"
-            image.write_bytes(bytes(20 * 1024 * 1024))
-            run(["cryptsetup", "luksFormat", "-q", "--type", kind, "--pbkdf", "pbkdf2", "--pbkdf-force-iterations", "1000", "--key-file", str(key), str(image)])
-            put(f"filesystem/luks", f"cryptsetup_{kind}", image.read_bytes()[:keep])
-            image.unlink()
+        image = Path(tmp) / "luks1.img"
+        image.write_bytes(bytes(1024 * 1024))
+        run(["cryptsetup", "luksFormat", "-q", "--type", "luks1", "--cipher", "aes-cbc-essiv:sha256", "--key-size", "128", "--hash", "sha1",
+             "--pbkdf", "pbkdf2", "--pbkdf-force-iterations", "1000", "--key-file", str(key), str(image)], env=env)
+        put("filesystem/luks", "cryptsetup_luks1_128", image.read_bytes(), limit=1024 * 1024)
 
 
 # ── fonts, security ──────────────────────────────────────────────────────────
@@ -1256,8 +1260,7 @@ ALL = [
 ]
 
 # Not made: files that the gallery's definitions cannot read (#278). The functions stay so that they can be run when the
-# definitions are fixed. make_luks:
-# a LUKS1 header has 8 key slots of 256000 bytes each, past the limit of a sample; the Apple map of make_partition_tables
+# definitions are fixed. The Apple map of make_partition_tables
 # (run with DOE_APM=1): the map of parted lists the free space up to the end of the disk, and the definition reads each partition, so a sample is as large
 # as the disk.
 # log/hashcat_restore has no function: hashcat 6.2.6 does not finish its backend initialisation (the pocl OpenCL kernel build) in
