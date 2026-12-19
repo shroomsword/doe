@@ -81,7 +81,7 @@ game/heroes_of_might_and_magic_bmp	crafted	game/heroes_of_might_and_magic_bmp	bu
 game/minecraft_nbt	real	game/minecraft_nbt	nbtlib, run by make_real_samples_libs.py (the other files are built by hand: make_gallery_samples.py or make_samples_by_hand.py)	MIT (this repository)	
 game/quake2_md2	crafted	game/quake2_md2	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
 game/quake_mdl	crafted	game/quake_mdl	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
-game/quake_pak	crafted	game/quake_pak	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
+game/quake_pak	real	game/quake_pak	qpakman (GPL-2.0, built by make_pak in make_real_samples_tools.py from a checkout in QPAKMAN_SRC; the other file is built by hand)	MIT (this repository)	the files are made from the repository's own text and bytes
 game/renderware_binary_stream	crafted	game/renderware_binary_stream	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
 game/saints_row_2_vpp_pc	crafted	game/saints_row_2_vpp_pc	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	
 game/warcraft_2_pud	crafted	game/warcraft_2_pud	built by make_samples_by_hand.py from the format's documentation	MIT (this repository)	

@@ -37,7 +37,6 @@ game/heroes_of_might_and_magic_agg	crafted	fheroes2	the tools of fheroes2 (extra
 game/heroes_of_might_and_magic_bmp	crafted	fheroes2	a BMP of the game's data, read by the tools of fheroes2	fheroes2	hard
 game/quake2_md2	crafted	Blender	export with an MD2 add-on (io_object_md2)	Blender	medium
 game/quake_mdl	crafted	Blender	export with an MDL add-on (Blender Quake MDL exporter)	Blender	medium
-game/quake_pak	crafted	qpakman	qpakman -o x.pak files	apt: qpakman	easy
 game/renderware_binary_stream	crafted	Blender	export a DFF with the DragonFF add-on	Blender	medium
 game/saints_row_2_vpp_pc	crafted	game data	community packer for VPP (vpp_tools)	community tool	hard
 game/warcraft_2_pud	crafted	Wargus	a map saved by the Warcraft II map editor, or the PUD tools of Wargus	Wargus	hard
