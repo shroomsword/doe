@@ -100,6 +100,7 @@ fix.
 | Format | The fault of the gallery's definition |
 |--------|---------------------------------------|
 | `fixed_avi` | does not skip the padding byte after a chunk of odd size (RIFF), such as the `Lavf` text that ffmpeg writes |
+| `fixed_mozilla_mar` | reads the channel name of the product information block in 64 bytes and the version after them, while the tool of Mozilla writes the version right after the NUL of the channel name |
 | `fixed_nitf` | reads the compression rate code (`COMRAT`) of every image, which an uncompressed image (`IC` of `NC` or `NM`) does not have |
 | `fixed_pcf_font` | reads the tables of an X11 font as little-endian, ignoring the byte-order bit of the table's format (the fonts of X.Org are big-endian), and reads the BDF accelerators table past the end of the file of `bdftopcf`, which declares it 28 bytes larger than it writes |
 | `fixed_vfat` | reads the time stamp of every entry of the root directory as a date, which the free entries (all zeros: month 0 and day 0) and the entries of a long name (name characters) do not have |

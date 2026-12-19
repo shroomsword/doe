@@ -229,15 +229,30 @@ def make_zisofs():
 
 
 def make_mar():
-    mar = Path(sys.executable).with_name("mar")
-    if not mar.exists():
-        raise Missing("mar (pip install mar)")
+    # Mozilla's own tool (modules/libmar of mozilla-central, MPL-2.0), built without signing and with a stand-in for CityHash
+    # (only the lookups of the reader use it, not the creation): MAR_SRC is a checkout of modules/libmar
+    source = os.environ.get("MAR_SRC")
+    if not source or not Path(source, "tool", "mar.c").is_file():
+        raise Missing("MAR_SRC (a checkout of modules/libmar of mozilla-central, e.g. git clone --depth 1 --filter=blob:none --sparse https://github.com/mozilla/gecko-dev; git sparse-checkout set modules/libmar)")
+    need("gcc")
+    source = Path(source)
     with tempfile.TemporaryDirectory() as tmp:
+        (Path(tmp) / "city.h").write_text(
+            "#include <stdint.h>\n#include <stddef.h>\n"
+            "static inline uint64_t CityHash64(const char *s, size_t n){uint64_t h=5381;while(n--)h=h*33+(unsigned char)*s++;return h;}\n"
+        )
+        exe = Path(tmp) / "mar"
+        run(["gcc", "-DNO_SIGN_VERIFY", "-DXP_UNIX", '-DMOZ_APP_VERSION="1"', '-DMAR_CHANNEL_ID="x"', f"-I{tmp}", f"-I{source / 'src'}", "-o", str(exe),
+             *(str(source / name) for name in ("tool/mar.c", "src/mar_create.c", "src/mar_extract.c", "src/mar_read.c"))])
         (Path(tmp) / "a.txt").write_bytes(TEXT[:400])
         (Path(tmp) / "b.bin").write_bytes(BYTES[:700])
-        out = Path(tmp) / "x.mar"
-        run([str(mar), "-c", str(out), "a.txt", "b.bin"], cwd=tmp)
-        put("archive/mozilla_mar", "mar_two_files", out.read_bytes(), WITHOUT_REFERENCE)
+        (Path(tmp) / "dir").mkdir()
+        (Path(tmp) / "dir" / "c.txt").write_bytes(b"hello mar\n")
+        for sample, extra in (("mozilla_product", ["-V", "1.0", "-H", "doe"]), ("mozilla_product_2", ["-V", "2.0", "-H", "second-channel"])):
+            out = Path(tmp) / f"{sample}.mar"
+            run([str(exe), *extra, "-c", str(out), "a.txt", "b.bin", "dir/c.txt"], cwd=tmp)
+            put("fixed_mozilla_mar", sample, out.read_bytes(), ROOT.parent)
+
 
 
 def make_android():

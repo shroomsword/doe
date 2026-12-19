@@ -139,3 +139,12 @@ every following field is shifted by 4 bytes. It needs
 ```yaml
         if: img_compression != 'NC' and img_compression != 'NM'
 ```
+
+## `archive/mozilla_mar`: the product version does not start 64 bytes after the channel name
+
+Found with MAR files of Mozilla's own `mar` tool (`modules/libmar` of mozilla-central, built without
+signing; `mar -V 1.0 -H doe -c x.mar ...`; `conformance/samples/fixed_mozilla_mar/`). The block
+`product_information_block` has `mar_channel_name` as `strz` in `size: 64` and `product_version` as
+`strz` in `size: 32`, but `mar_create.c` writes the two strings one after the other, each with its
+NUL (and pads the block to the end), so the version comes out empty (`1.0` follows `doe\0` directly).
+The two fields should be plain `strz` (no `size`).
