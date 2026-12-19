@@ -20,7 +20,7 @@ filesystem/apple_single_double	crafted	ditto	on macOS, ditto -c --rsrc (or tar) 
 filesystem/btrfs_stream	crafted	btrfs	mkfs.btrfs on a loop file, mount, make a subvolume with files, btrfs send -f x.stream	apt: btrfs-progs	medium	needs root (mount): the CI runner has sudo
 filesystem/cramfs	crafted	mkfs.cramfs	mkfs.cramfs dir x.cramfs	apt: util-linux (or cramfs)	easy
 filesystem/ext2	none	mke2fs	mke2fs -t ext2 -d dir x.img 1M, a real image, tested with hand-checked fields until the reference output is no longer endless	apt: e2fsprogs	blocked	the schema loops through dot entries: needs the definition to stop there, or a lazy instance
-filesystem/luks	crafted	cryptsetup	truncate -s 16M x.img; cryptsetup luksFormat --type luks1 (and luks2) x.img	apt: cryptsetup-bin	easy
+filesystem/luks	crafted	cryptsetup	truncate -s 16M x.img; cryptsetup luksFormat --type luks1 (and luks2) x.img	apt: cryptsetup-bin	easy	128-bit key: the header of 1 MiB is a sample over the limit (make_luks)
 filesystem/lvm2	none	pvcreate	pvcreate on a loop device, vgcreate, lvcreate	apt: lvm2	blocked	needs root, and the definition reads the descriptors and the checksum wrongly (see the table)
 filesystem/tr_dos_image	crafted	trdtool	trdtool new x.trd, then add files (or save a disk from the Fuse emulator)	zx tools; apt: fuse-emulator-utils	medium
 filesystem/ubifs	none	mkfs.ubifs	mkfs.ubifs -r dir -m 512 -e 15360 -c 40 -o x.ubifs	apt: mtd-utils	blocked	the smallest image (13 LEBs of 15360 bytes) is larger than a committed sample may be, and a prefix does not parse; the library test real_ubifs_and_ubi_images_made_by_mtd_utils makes the images and reads them (it is skipped without mtd-utils)
