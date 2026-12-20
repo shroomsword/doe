@@ -2901,7 +2901,10 @@ fn amoeba_reads_the_header_and_a_value_of_every_type() {
     assert_eq!(v["signature"]["hex"], "414d");
     assert_eq!(v["version_minor"].as_u64(), Some(0));
     let values = v["values"]["values"].as_array().unwrap();
-    let kinds: Vec<_> = values.iter().map(|x| x["kind"].as_str().unwrap()).collect();
+    let kinds: Vec<_> = values
+        .iter()
+        .map(|x| x["kind"]["name"].as_str().unwrap())
+        .collect();
     assert_eq!(
         kinds,
         [
@@ -2932,12 +2935,12 @@ fn amoeba_reads_what_the_c_library_writes() {
     let ids: Vec<_> = values.iter().map(|x| x["id"].as_u64().unwrap()).collect();
     assert_eq!(ids, [1, 2, 3, 4, 5, 6, 7, 8, 8191]);
     // the library puts a value of 3 bytes in a slot of 4 and of 5 bytes in a slot of 8
-    assert_eq!(values[4]["kind"], "four_bytes");
+    assert_eq!(values[4]["kind"]["name"], "four_bytes");
     assert_eq!(values[4]["data"]["hex"], "01020300");
-    assert_eq!(values[5]["kind"], "eight_bytes");
-    assert_eq!(values[7]["kind"], "medium");
+    assert_eq!(values[5]["kind"]["name"], "eight_bytes");
+    assert_eq!(values[7]["kind"]["name"], "medium");
     assert_eq!(values[7]["len_extra"].as_u64(), Some(300));
-    assert_eq!(values[8]["kind"], "none");
+    assert_eq!(values[8]["kind"]["name"], "none");
 }
 
 #[test]
