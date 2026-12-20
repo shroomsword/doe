@@ -127,7 +127,8 @@ fn a_low_contrast_theme_has_a_lower_floor_and_an_ordinary_one_still_fails_under_
         low.contrast_problems()
     );
     // #666666 is 5.74:1 on white: an ordinary theme can have it
-    assert!(soft("#666666", false).contrast_problems().is_empty());
+    let problems = soft("#666666", false).contrast_problems();
+    assert!(problems.is_empty(), "{problems:?}");
 }
 
 #[test]
