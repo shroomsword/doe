@@ -1,0 +1,253 @@
+{
+  "body": {
+    "type": 99,
+    "value": {
+      "argcount": 0,
+      "cellvars": {
+        "type": 40,
+        "value": {
+          "count": 0,
+          "items": []
+        }
+      },
+      "code": {
+        "items": {
+          "items": [
+            {
+              "arg": 0,
+              "opcode": 100
+            },
+            {
+              "arg": 0,
+              "opcode": 132
+            },
+            {
+              "arg": 0,
+              "opcode": 90
+            },
+            {
+              "arg": 0,
+              "opcode": 101
+            },
+            {
+              "arg": 1,
+              "opcode": 100
+            },
+            {
+              "arg": 2,
+              "opcode": 100
+            },
+            {
+              "arg": 2,
+              "opcode": 131
+            },
+            {
+              "arg": 1,
+              "opcode": 90
+            },
+            {
+              "arg": 3,
+              "opcode": 100
+            },
+            {
+              "opcode": 83
+            }
+          ]
+        },
+        "length": 28,
+        "stringmagic": "73"
+      },
+      "consts": {
+        "type": 40,
+        "value": {
+          "count": 4,
+          "items": [
+            {
+              "type": 99,
+              "value": {
+                "argcount": 2,
+                "cellvars": {
+                  "type": 40,
+                  "value": {
+                    "count": 0,
+                    "items": []
+                  }
+                },
+                "code": {
+                  "items": {
+                    "items": [
+                      {
+                        "arg": 0,
+                        "opcode": 124
+                      },
+                      {
+                        "arg": 1,
+                        "opcode": 124
+                      },
+                      {
+                        "opcode": 23
+                      },
+                      {
+                        "opcode": 83
+                      }
+                    ]
+                  },
+                  "length": 8,
+                  "stringmagic": "73"
+                },
+                "consts": {
+                  "type": 40,
+                  "value": {
+                    "count": 1,
+                    "items": [
+                      {
+                        "type": 78,
+                        "value": {}
+                      }
+                    ]
+                  }
+                },
+                "filename": {
+                  "type": 115,
+                  "value": {
+                    "data": "66756e6374696f6e2e7079",
+                    "length": 11
+                  }
+                },
+                "firstlineno": 1,
+                "flags": 67,
+                "freevars": {
+                  "type": 40,
+                  "value": {
+                    "count": 0,
+                    "items": []
+                  }
+                },
+                "lnotab": {
+                  "type": 115,
+                  "value": {
+                    "data": "0001",
+                    "length": 2
+                  }
+                },
+                "localcount": 2,
+                "name": {
+                  "type": 116,
+                  "value": {
+                    "data": "add",
+                    "length": 3
+                  }
+                },
+                "names": {
+                  "type": 40,
+                  "value": {
+                    "count": 0,
+                    "items": []
+                  }
+                },
+                "stacksize": 2,
+                "varnames": {
+                  "type": 40,
+                  "value": {
+                    "count": 2,
+                    "items": [
+                      {
+                        "type": 116,
+                        "value": {
+                          "data": "a",
+                          "length": 1
+                        }
+                      },
+                      {
+                        "type": 116,
+                        "value": {
+                          "data": "b",
+                          "length": 1
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "type": 105,
+              "value": 1
+            },
+            {
+              "type": 105,
+              "value": 2
+            },
+            {
+              "type": 78,
+              "value": {}
+            }
+          ]
+        }
+      },
+      "filename": {
+        "type": 115,
+        "value": {
+          "data": "66756e6374696f6e2e7079",
+          "length": 11
+        }
+      },
+      "firstlineno": 1,
+      "flags": 64,
+      "freevars": {
+        "type": 40,
+        "value": {
+          "count": 0,
+          "items": []
+        }
+      },
+      "lnotab": {
+        "type": 115,
+        "value": {
+          "data": "0903",
+          "length": 2
+        }
+      },
+      "localcount": 0,
+      "name": {
+        "type": 116,
+        "value": {
+          "data": "<module>",
+          "length": 8
+        }
+      },
+      "names": {
+        "type": 40,
+        "value": {
+          "count": 2,
+          "items": [
+            {
+              "type": 82,
+              "value": {
+                "internedlistindex": 2
+              }
+            },
+            {
+              "type": 116,
+              "value": {
+                "data": "x",
+                "length": 1
+              }
+            }
+          ]
+        }
+      },
+      "stacksize": 3,
+      "varnames": {
+        "type": 40,
+        "value": {
+          "count": 0,
+          "items": []
+        }
+      }
+    }
+  },
+  "crlf": 2573,
+  "modificationtimestamp": 1700000000,
+  "versionmagic": 62211
+}
