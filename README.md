@@ -2396,10 +2396,14 @@ what was changed (`note`) for each theme.
 | `doe-dark` | doe Dark | dark | the doe project | MIT |
 | `doe-light` | doe Light | light | the doe project | MIT |
 | `dracula` | Dracula | dark | Zeno Rocha | MIT |
+| `everforest-dark-soft` | Everforest Dark Soft | dark, low contrast | sainnhe | MIT |
+| `everforest-light-soft` | Everforest Light Soft | light, low contrast | sainnhe | MIT |
 | `github-dark` | GitHub Dark | dark | GitHub | MIT |
 | `github-light` | GitHub Light | light | GitHub | MIT |
 | `gruvbox-dark` | Gruvbox Dark | dark | Pavel Pertsev | MIT |
 | `gruvbox-light` | Gruvbox Light | light | Pavel Pertsev | MIT |
+| `gruvbox-material-dark-soft` | Gruvbox Material Dark Soft | dark, low contrast | sainnhe | MIT |
+| `gruvbox-material-light-soft` | Gruvbox Material Light Soft | light, low contrast | sainnhe | MIT |
 | `high-contrast` | High Contrast | dark | the doe project | MIT |
 | `high-contrast-light` | High Contrast Light | light | the doe project | MIT |
 | `kanagawa-dragon` | Kanagawa Dragon | dark | rebelot | MIT |
@@ -2413,14 +2417,18 @@ what was changed (`note`) for each theme.
 | `one-light` | One Light | light | GitHub (Atom) | MIT |
 | `rose-pine` | Rosé Pine | dark | Rosé Pine | MIT |
 | `rose-pine-dawn` | Rosé Pine Dawn | light | Rosé Pine | MIT |
+| `rose-pine-dawn` | Rosé Pine Dawn | light, low contrast | Rosé Pine | MIT |
 | `rose-pine-moon` | Rosé Pine Moon | dark | Rosé Pine | MIT |
+| `rose-pine-moon` | Rosé Pine Moon | dark, low contrast | Rosé Pine | MIT |
 | `seafoam-pastel` | Seafoam Pastel | dark | iTerm2 Color Schemes | MIT |
 | `seoul256-dark` | seoul256 Dark | dark | Junegunn Choi | MIT |
 | `seoul256-light` | seoul256 Light | light | Junegunn Choi | MIT |
 | `seoulbones-dark` | Seoulbones Dark | dark | mcchrish | MIT |
 | `seoulbones-light` | Seoulbones Light | light | mcchrish | MIT |
 | `solarized-dark` | Solarized Dark | dark | Ethan Schoonover | MIT |
+| `solarized-dark-original` | Solarized Dark (original) | dark, low contrast | Ethan Schoonover | MIT |
 | `solarized-light` | Solarized Light | light | Ethan Schoonover | MIT |
+| `solarized-light-original` | Solarized Light (original) | light, low contrast | Ethan Schoonover | MIT |
 | `tokyo-night` | Tokyo Night | dark | enkia | MIT |
 | `tomorrow` | Tomorrow | light | Chris Kempson | MIT |
 | `tomorrow-night` | Tomorrow Night | dark | Chris Kempson | MIT |
