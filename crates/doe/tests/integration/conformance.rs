@@ -251,6 +251,7 @@ formats!(
     expression_features,
     expressions,
     fixed_avi,
+    fixed_cramfs,
     fixed_mozilla_mar,
     fixed_nitf,
     fixed_pcf_font,
