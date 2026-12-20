@@ -387,6 +387,27 @@ def make_cramfs():
         put("filesystem/cramfs", "mkcramfs_empty", (Path(tmp) / "e.cramfs").read_bytes())
 
 
+PYC_SOURCES = {
+    "hello": 'print "hello doe"\n',
+    "function": 'def add(a, b):\n    return a + b\n\nx = add(1, 2)\n',
+    "class_loop": 'class Counter(object):\n    def __init__(self):\n        self.n = 0\n\n    def bump(self):\n        self.n += 1\n\nc = Counter()\nfor i in range(3):\n    c.bump()\nname = "doe"\n',
+}
+
+
+def make_pyc():
+    # a Python 2.7 (not in Debian 13): PYTHON27 is the interpreter, built from the source of python.org (./configure && make)
+    exe = os.environ.get("PYTHON27")
+    if not exe or not Path(exe).is_file():
+        raise Missing("PYTHON27 (a Python 2.7 interpreter, built from Python-2.7.18.tgz of python.org)")
+    with tempfile.TemporaryDirectory() as tmp:
+        for sample, source in PYC_SOURCES.items():
+            path = Path(tmp) / f"{sample}.py"
+            path.write_text(source)
+            os.utime(path, (1700000000, 1700000000))  # the time stamp of the source is in the file
+            run([exe, "-m", "py_compile", path.name], cwd=tmp)  # a relative name: the name of the file is in the code object
+            put("executable/python_pyc_27", f"python27_{sample}", (Path(tmp) / f"{sample}.pyc").read_bytes())
+
+
 def make_vmdk():
     # sparse disks of 1 MiB with nothing written; qemu-img puts a random content ID in the descriptor, which is fixed
     # here so that the same bytes come out each time. The definition of the gallery reads a grain of 64 KiB at the

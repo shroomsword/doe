@@ -1,0 +1,108 @@
+{
+  "body": {
+    "type": 99,
+    "value": {
+      "argcount": 0,
+      "cellvars": {
+        "type": 40,
+        "value": {
+          "count": 0,
+          "items": []
+        }
+      },
+      "code": {
+        "items": {
+          "items": [
+            {
+              "arg": 0,
+              "opcode": 100
+            },
+            {
+              "opcode": 71
+            },
+            {
+              "opcode": 72
+            },
+            {
+              "arg": 1,
+              "opcode": 100
+            },
+            {
+              "opcode": 83
+            }
+          ]
+        },
+        "length": 9,
+        "stringmagic": "73"
+      },
+      "consts": {
+        "type": 40,
+        "value": {
+          "count": 2,
+          "items": [
+            {
+              "type": 115,
+              "value": {
+                "data": "68656c6c6f20646f65",
+                "length": 9
+              }
+            },
+            {
+              "type": 78,
+              "value": {}
+            }
+          ]
+        }
+      },
+      "filename": {
+        "type": 115,
+        "value": {
+          "data": "68656c6c6f2e7079",
+          "length": 8
+        }
+      },
+      "firstlineno": 1,
+      "flags": 64,
+      "freevars": {
+        "type": 40,
+        "value": {
+          "count": 0,
+          "items": []
+        }
+      },
+      "lnotab": {
+        "type": 116,
+        "value": {
+          "data": "",
+          "length": 0
+        }
+      },
+      "localcount": 0,
+      "name": {
+        "type": 116,
+        "value": {
+          "data": "<module>",
+          "length": 8
+        }
+      },
+      "names": {
+        "type": 40,
+        "value": {
+          "count": 0,
+          "items": []
+        }
+      },
+      "stacksize": 1,
+      "varnames": {
+        "type": 40,
+        "value": {
+          "count": 0,
+          "items": []
+        }
+      }
+    }
+  },
+  "crlf": 2573,
+  "modificationtimestamp": 1700000000,
+  "versionmagic": 62211
+}
