@@ -2417,9 +2417,7 @@ what was changed (`note`) for each theme.
 | `one-light` | One Light | light | GitHub (Atom) | MIT |
 | `rose-pine` | Rosé Pine | dark | Rosé Pine | MIT |
 | `rose-pine-dawn` | Rosé Pine Dawn | light | Rosé Pine | MIT |
-| `rose-pine-dawn` | Rosé Pine Dawn | light, low contrast | Rosé Pine | MIT |
 | `rose-pine-moon` | Rosé Pine Moon | dark | Rosé Pine | MIT |
-| `rose-pine-moon` | Rosé Pine Moon | dark, low contrast | Rosé Pine | MIT |
 | `seafoam-pastel` | Seafoam Pastel | dark | iTerm2 Color Schemes | MIT |
 | `seoul256-dark` | seoul256 Dark | dark | Junegunn Choi | MIT |
 | `seoul256-light` | seoul256 Light | light | Junegunn Choi | MIT |
