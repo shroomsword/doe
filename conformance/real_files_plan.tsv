@@ -17,7 +17,6 @@ filesystem/amlogic_emmc_partitions	crafted	vendor firmware	extract the partition
 filesystem/android_super	crafted	lpmake	lpmake --metadata-size 65536 --super-name super --device super:N --partition ...	AOSP system/extras/partition_tools	medium
 filesystem/apple_single_double	crafted	ditto	on macOS, ditto -c --rsrc (or tar) of a file that has a resource fork or extended attributes writes ._file AppleDouble	macOS CI runner	easy
 filesystem/btrfs_stream	crafted	btrfs	mkfs.btrfs on a loop file, mount, make a subvolume with files, btrfs send -f x.stream	apt: btrfs-progs	medium	needs root (mount): the CI runner has sudo
-filesystem/cramfs	crafted	mkfs.cramfs	mkfs.cramfs dir x.cramfs	apt: util-linux (or cramfs)	easy
 filesystem/ext2	none	mke2fs	mke2fs -t ext2 -d dir x.img 1M, a real image, tested with hand-checked fields until the reference output is no longer endless	apt: e2fsprogs	blocked	the schema loops through dot entries: needs the definition to stop there, or a lazy instance
 filesystem/lvm2	none	pvcreate	pvcreate on a loop device, vgcreate, lvcreate	apt: lvm2	blocked	needs root, and the definition reads the descriptors and the checksum wrongly (see the table)
 filesystem/tr_dos_image	crafted	trdtool	trdtool new x.trd, then add files (or save a disk from the Fuse emulator)	zx tools; apt: fuse-emulator-utils	medium

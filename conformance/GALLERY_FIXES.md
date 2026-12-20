@@ -148,3 +148,20 @@ signing; `mar -V 1.0 -H doe -c x.mar ...`; `conformance/samples/fixed_mozilla_ma
 `strz` in `size: 32`, but `mar_create.c` writes the two strings one after the other, each with its
 NUL (and pads the block to the end), so the version comes out empty (`1.0` follows `doe\0` directly).
 The two fields should be plain `strz` (no `size`).
+
+## `filesystem/cramfs`: the data of every inode is read as a directory, a file and a link
+
+Found with an image of `mkcramfs` of cramfs-tools (`conformance/samples/fixed_cramfs/`): a root with
+`a.txt`, `dir/big.txt`, `dir/data.bin` and a link. The instances `as_reg_file`, `as_symlink` and
+`as_dir` of `inode` read at `offset` for every inode, whatever its type, so the data of a file is
+parsed as a directory (and a directory as a file) and the parse fails or gives nonsense. Each needs
+an `if` on the type, which `inode` has as an instance:
+
+```yaml
+      as_reg_file:
+        if: type == file_type::reg_file
+      as_symlink:
+        if: type == file_type::symlink
+      as_dir:
+        if: type == file_type::dir
+```

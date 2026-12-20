@@ -362,6 +362,31 @@ def make_journal():
         put("log/systemd_journal", "journal_remote_three", data[:40] + bytes.fromhex("00112233445566778899aabbccddeeff") + data[56:])
 
 
+def make_cramfs():
+    # mkcramfs of cramfs-tools (GPL-2.0, github.com/npitre/cramfs-tools; Debian 13 has no mkfs.cramfs), built here: CRAMFS_SRC is a
+    # checkout; it needs gcc and zlib1g-dev
+    source = os.environ.get("CRAMFS_SRC")
+    if not source or not Path(source, "mkcramfs.c").is_file():
+        raise Missing("CRAMFS_SRC (a checkout of github.com/npitre/cramfs-tools; gcc and zlib1g-dev)")
+    need("gcc")
+    with tempfile.TemporaryDirectory() as tmp:
+        exe = Path(tmp) / "mkcramfs"
+        run(["gcc", "-O2", "-I" + source, "-o", str(exe), str(Path(source) / "mkcramfs.c"), "-lz"])
+        tree = Path(tmp) / "tree"
+        (tree / "dir").mkdir(parents=True)
+        (tree / "a.txt").write_bytes(b"hello cramfs\n")
+        (tree / "dir" / "big.txt").write_bytes(TEXT[:6000])
+        (tree / "dir" / "data.bin").write_bytes(BYTES[:700])
+        os.symlink("a.txt", tree / "link")
+        out = Path(tmp) / "x.cramfs"
+        run([str(exe), "-n", "doe", str(tree), str(out)])
+        put("fixed_cramfs", "mkcramfs_tree", out.read_bytes(), ROOT.parent)
+        empty = Path(tmp) / "empty"
+        empty.mkdir()
+        run([str(exe), str(empty), str(Path(tmp) / "e.cramfs")])
+        put("filesystem/cramfs", "mkcramfs_empty", (Path(tmp) / "e.cramfs").read_bytes())
+
+
 def make_vmdk():
     # sparse disks of 1 MiB with nothing written; qemu-img puts a random content ID in the descriptor, which is fixed
     # here so that the same bytes come out each time. The definition of the gallery reads a grain of 64 KiB at the
