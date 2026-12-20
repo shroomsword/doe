@@ -175,6 +175,9 @@ struct Definition {
     /// The theme asks for the terminal's own background (the setting of the person can say otherwise).
     #[serde(default)]
     transparent: bool,
+    /// The theme is soft on purpose: its floor of contrast is [`LOW_CONTRAST`], not [`NORMAL_CONTRAST`].
+    #[serde(default)]
+    low_contrast: bool,
     colors: Colors,
 }
 
@@ -208,6 +211,10 @@ pub struct ColorTheme {
     /// Whether the theme leaves the background of the screen to the terminal (`transparent = true` in a theme file).
     /// `--transparent` and the `transparent` key of the config file win over it.
     pub transparent: bool,
+    /// Whether the theme is a low-contrast one, soft on purpose (`low_contrast = true` in a theme file): the
+    /// least contrast that [`ColorTheme::contrast_problems`] asks of it is [`LOW_CONTRAST`] and not
+    /// [`NORMAL_CONTRAST`]. The lists say which themes are.
+    pub low_contrast: bool,
     /// The colours.
     pub colors: Colors,
 }
@@ -223,15 +230,70 @@ impl From<Definition> for ColorTheme {
             source: d.source,
             note: d.note,
             transparent: d.transparent,
+            low_contrast: d.low_contrast,
             colors: d.colors,
         }
     }
 }
 
+/// The least contrast (WCAG AA for text) between the text and the background, and between the error colour and the
+/// background, of a theme.
+pub const NORMAL_CONTRAST: f64 = 4.5;
+
+/// The least contrast of a theme that says `low_contrast = true`: the WCAG level for large text and parts of an
+/// interface. Below it text is not readable, whatever the taste.
+pub const LOW_CONTRAST: f64 = 3.0;
+
 impl ColorTheme {
+    /// The least contrast the theme must have: [`LOW_CONTRAST`] if it is a low-contrast theme, else
+    /// [`NORMAL_CONTRAST`].
+    #[must_use]
+    pub fn contrast_floor(&self) -> f64 {
+        if self.low_contrast {
+            LOW_CONTRAST
+        } else {
+            NORMAL_CONTRAST
+        }
+    }
+
+    /// What is below the floor of the theme, one line for each: the text and the error colour on the background, the
+    /// text on the selection and, in a low-contrast theme (whose secondary text would be the first to be lost), the
+    /// secondary text on the background. Empty for a theme that is readable.
+    #[must_use]
+    pub fn contrast_problems(&self) -> Vec<String> {
+        let floor = self.contrast_floor();
+        let c = &self.colors;
+        let mut pairs = vec![
+            ("foreground on the background", c.foreground, c.background),
+            ("error on the background", c.error, c.background),
+            ("foreground on the selection", c.foreground, c.selection),
+            (
+                "foreground on the partial selection",
+                c.foreground,
+                c.selection_part,
+            ),
+        ];
+        if self.low_contrast {
+            pairs.push(("muted on the background", c.muted, c.background));
+        }
+        pairs
+            .into_iter()
+            .filter_map(|(what, color, on)| {
+                let ratio = color.contrast(on);
+                (ratio < floor).then(|| {
+                    format!(
+                        "{what}: {} on {} is {ratio:.2}:1, below {floor}:1",
+                        color.hex(),
+                        on.hex()
+                    )
+                })
+            })
+            .collect()
+    }
+
     /// Read a theme from the text of a file: `name`, optionally `variant`
-    /// (`dark`, the default, or `light`), `author`, `license`, `source`, `note`
-    /// and `transparent` (`true` or `false`), and a `[colors]` table with every colour of `themes/themes.toml`.
+    /// (`dark`, the default, or `light`), `author`, `license`, `source`, `note`,
+    /// `transparent` and `low_contrast` (`true` or `false`), and a `[colors]` table with every colour of `themes/themes.toml`.
     ///
     /// # Errors
     ///

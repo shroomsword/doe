@@ -2299,6 +2299,14 @@ background, and the text is readable on its selection; the two high-contrast
 themes are 7:1. A test checks all of it, and another that the viewer draws
 with the colours of the theme and no others.
 
+A **low-contrast** theme is soft on purpose (muted palettes, for a dim room or for people who find strong
+black-on-white or white-on-black uncomfortable) and says `low_contrast = true`. It is checked at **3:1** (the WCAG
+level for large text and parts of an interface) instead of 4.5:1: its text, its error colour and the text on its
+selection, and its secondary text (`muted`) too. Nothing is allowed under 3:1, and a theme that does not say it is
+low contrast keeps 4.5:1 (a test fails for it otherwise). Lower contrast is worse for many people (low vision, bright
+rooms, some displays), so the lists say which themes are low contrast: the list of the viewer (`T`) and the theme
+picker of the web IDE show "low contrast" next to the name, and the table below marks them in the *Variant* column ("dark, low contrast").
+
 In the terminal viewer, `--theme NAME|FILE` (or the `theme` key of the
 [config file](#configuration)) chooses one. `NAME` is the id from the table
 below (case, spaces and `_` do not matter: `Solarized Dark` is
@@ -2344,6 +2352,7 @@ name = "Example theme"
 variant = "dark"          # or "light"; "dark" if left out
 author = "A. Person"      # author, license, source and note are optional
 transparent = false       # optional: true leaves the background to the terminal
+low_contrast = false      # optional: true says the theme is soft on purpose; the lists mark it
 [colors]
 background = "#1e1e2e"
 foreground = "#cdd6f4"

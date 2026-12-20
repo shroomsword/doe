@@ -55,6 +55,12 @@ pub struct Entry {
 }
 
 impl Entry {
+    /// Whether the theme is a low-contrast one, which the list says so that nobody chooses it without knowing.
+    #[must_use]
+    pub fn low_contrast(&self) -> bool {
+        self.colors.as_ref().is_some_and(|t| t.low_contrast)
+    }
+
     /// The styles of the viewer with this theme at the terminal's `depth` (and with the background left to the
     /// terminal when `transparent` says so, else as the theme asks); none for a file that cannot be used.
     #[must_use]
@@ -176,11 +182,16 @@ impl ThemeBrowser {
             .enumerate()
             .filter(|(_, entry)| {
                 let text = format!(
-                    "{} {} {} {}",
+                    "{} {} {} {} {}",
                     entry.name,
                     entry.id,
                     entry.author.as_deref().unwrap_or(""),
-                    entry.group.heading()
+                    entry.group.heading(),
+                    if entry.low_contrast() {
+                        "low contrast"
+                    } else {
+                        ""
+                    }
                 )
                 .to_lowercase();
                 words.iter().all(|w| text.contains(w))

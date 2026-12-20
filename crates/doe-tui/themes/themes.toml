@@ -21,9 +21,14 @@
 #   instance                 an instance, which is computed and not read in order
 #
 # A colour is `#rrggbb`. The tests check that the foreground and the error
-# colour are 4.5:1 (WCAG AA) on the background in every theme. Where a theme's
-# own colour is lower than that, the colour is made lighter or darker until it is,
-# and the theme says so in `note`.
+# colour are 4.5:1 (WCAG AA) on the background in every theme, and the text on the
+# selection too. Where a theme's own colour is lower than that, the colour is made
+# lighter or darker until it is, and the theme says so in `note`.
+#
+# A theme that is soft on purpose says `low_contrast = true` (after `variant`).
+# Its floor is then 3:1 (WCAG for large text and parts of an interface) for the
+# same colours and for `muted` too, and the lists of themes mark it as low
+# contrast. Nothing else lowers the floor, and no theme may be under 3:1.
 
 [[theme]]
 id = "doe-light"

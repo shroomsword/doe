@@ -31,6 +31,7 @@ export interface ThemeInfo {
   license: string;
   source: string;
   note?: string;
+  lowContrast?: boolean;
   colors: ThemeColors;
 }
 
