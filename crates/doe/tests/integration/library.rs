@@ -2896,6 +2896,51 @@ fn brotli_is_tried_for_a_br_name_and_not_found_by_content() {
 }
 
 #[test]
+fn amoeba_reads_the_header_and_a_value_of_every_type() {
+    let v = decode("amoeba", "sample.amoeba");
+    assert_eq!(v["signature"]["hex"], "414d");
+    assert_eq!(v["version_minor"].as_u64(), Some(0));
+    let values = v["values"]["values"].as_array().unwrap();
+    let kinds: Vec<_> = values.iter().map(|x| x["kind"].as_str().unwrap()).collect();
+    assert_eq!(
+        kinds,
+        [
+            "none",
+            "one_byte",
+            "two_bytes",
+            "four_bytes",
+            "eight_bytes",
+            "small",
+            "medium",
+            "large"
+        ]
+    );
+    let ids: Vec<_> = values.iter().map(|x| x["id"].as_u64().unwrap()).collect();
+    assert_eq!(ids, [1, 2, 3, 4, 5, 6, 7, 8191]);
+    assert_eq!(values[2]["data"]["hex"], "3412");
+    assert_eq!(values[3]["data"]["hex"], "01020300");
+    assert_eq!(values[5]["data"]["hex"], "68656c6c6f20616d6f656261");
+    assert_eq!(values[6]["len_extra"].as_u64(), Some(257));
+    assert_eq!(values[7]["data"]["hex"], "6c61726765");
+}
+
+#[test]
+fn amoeba_reads_what_the_c_library_writes() {
+    let v = decode_real("amoeba", "archive/amoeba/c_library_every_type.bin");
+    assert_eq!(v["len_data"].as_u64(), Some(360));
+    let values = v["values"]["values"].as_array().unwrap();
+    let ids: Vec<_> = values.iter().map(|x| x["id"].as_u64().unwrap()).collect();
+    assert_eq!(ids, [1, 2, 3, 4, 5, 6, 7, 8, 8191]);
+    // the library puts a value of 3 bytes in a slot of 4 and of 5 bytes in a slot of 8
+    assert_eq!(values[4]["kind"], "four_bytes");
+    assert_eq!(values[4]["data"]["hex"], "01020300");
+    assert_eq!(values[5]["kind"], "eight_bytes");
+    assert_eq!(values[7]["kind"], "medium");
+    assert_eq!(values[7]["len_extra"].as_u64(), Some(300));
+    assert_eq!(values[8]["kind"], "none");
+}
+
+#[test]
 fn wav_audio_reads_the_format_the_samples_and_the_tags_as_utf8() {
     let v = decode("wav_audio", "sample.wav");
     let chunks = v["chunks"].as_array().unwrap();

@@ -1035,6 +1035,36 @@ def lzop_file(checksum: str = "adler32", name: bytes = b"sample.txt", extra: byt
     return bytes(out) + first + second + struct.pack(">I", 0)
 
 
+def amoeba_file() -> bytes:
+    """An amoeba: one value of each type (the 3- and 5-byte values in their 4- and 8-byte slots), with the CRC-32
+    of the whole file taken with the CRC field as zero."""
+    import zlib
+
+    def tlv(kind: int, ident: int, data: bytes = b"", length: int | None = None) -> bytes:
+        out = struct.pack("<H", (kind << 13) | ident)
+        if kind == 5:
+            out += struct.pack("<B", len(data))
+        elif kind == 6:
+            out += struct.pack("<H", len(data))
+        elif kind == 7:
+            out += struct.pack("<I", len(data))
+        return out + data
+
+    body = (
+        tlv(0, 1)
+        + tlv(1, 2, b"\x07")
+        + tlv(2, 3, struct.pack("<H", 0x1234))
+        + tlv(3, 4, b"\x01\x02\x03\x00")
+        + tlv(4, 5, struct.pack("<Q", 0x0102030405060708))
+        + tlv(5, 6, b"hello amoeba")
+        + tlv(6, 7, bytes(range(256)) + b"!")
+        + tlv(7, 8191, b"large")
+    )
+    header = b"AM" + bytes([0, 0]) + b"\0\0\0\0" + struct.pack("<I", len(body))
+    crc = zlib.crc32(header + body)
+    return header[:4] + struct.pack("<I", crc) + header[8:] + body
+
+
 def brotli_stream(wbits_code: tuple[int, int] = (1, 3)) -> bytes:
     """A Brotli stream of an uncompressed meta-block, a metadata meta-block and the empty last meta-block, with the bits
     written least significant first. `wbits_code` is (the first bit, the 3-bit code that follows): (1, 3) is WBITS 20."""
@@ -1208,6 +1238,7 @@ if __name__ == "__main__":
     put("sample.lzo", lzop_file())
     put("sample_crc32.lzo", lzop_file("crc32", b"", extra=b"extra data", method=3))
     put("sample.br", brotli_stream())
+    put("sample.amoeba", amoeba_file())
     put("sample.wav", wav_audio())
     classic = pdf_classic()
     put("sample.pdf", classic)

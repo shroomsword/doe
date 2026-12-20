@@ -1,0 +1,76 @@
+id: amoeba
+doc: |
+  amoeba, a container of tagged values (tag, length, value) with a CRC-32: the header and every value
+# Covers: the 12-byte header (the signature "AM", the version, the CRC and the size of the data), and the values
+#   one after another to the end of the data: for each its tag (the 3-bit type and the 13-bit id), its length and
+#   its bytes. Types 1 to 4 have a length of 1, 2, 4 and 8 bytes (a value of 3 or 4 bytes uses 4, of 5 to 8
+#   bytes uses 8, and the length of the value is not stored); types 5, 6 and 7 are followed by a length of 1, 2 and
+#   4 bytes; type 0 has no data. Every integer is little-endian (the host order of the C library).
+# Limits: the CRC (CRC-32 as zlib, over the whole file with the CRC field taken as zero) is shown and not checked,
+#   as the language has no way to compute it; the values are bytes, with the integer reading as instances for the
+#   slots of 1, 2, 4 and 8 bytes; what an id means is up to the program that wrote the file.
+# Detection: the signature "AM" and a size that is the size of the input less 12.
+# Source: the C library at https://github.com/robobrobro/amoeba (`src/amoeba.c`; its README describes an older
+#   design, the code is the reference).
+meta:
+  id: amoeba
+  file-extension: amoeba
+  endian: le
+seq:
+  - id: signature
+    contents: "AM"
+  - id: version_minor
+    type: u1
+  - id: version_patch
+    type: u1
+  - id: crc
+    type: u4
+    doc: CRC-32 of the whole file with this field taken as zero.
+  - id: len_data
+    type: u4
+    doc: The size of the values that follow.
+  - id: values
+    type: value_stream
+    size: len_data
+types:
+  value_stream:
+    seq:
+      - id: values
+        type: value
+        repeat: eos
+  value:
+    seq:
+      - id: tag
+        type: u2
+      - id: len_extra
+        type:
+          switch-on: kind
+          cases:
+            'kinds::small': u1
+            'kinds::medium': u2
+            'kinds::large': u4
+      - id: data
+        size: len_data
+    instances:
+      kind:
+        value: tag >> 13
+        enum: kinds
+      id:
+        value: tag & 8191
+      len_data:
+        value: |
+          kind == kinds::none ? 0 :
+          kind == kinds::one_byte ? 1 :
+          kind == kinds::two_bytes ? 2 :
+          kind == kinds::four_bytes ? 4 :
+          kind == kinds::eight_bytes ? 8 : len_extra
+enums:
+  kinds:
+    0: none
+    1: one_byte
+    2: two_bytes
+    3: four_bytes
+    4: eight_bytes
+    5: small
+    6: medium
+    7: large
