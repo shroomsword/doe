@@ -277,11 +277,11 @@ export class App {
     ] as const) {
       const group = document.createElement('optgroup');
       group.label = label;
-      for (const theme of THEMES.filter((t) => t.variant === variant)) group.append(option(theme.id, theme.name));
+      for (const theme of THEMES.filter((t) => t.variant === variant)) group.append(option(theme.id, theme.lowContrast ? `${theme.name} (low contrast)` : theme.name));
       picker.append(group);
     }
     const loaded = this.themes.loaded;
-    if (loaded) picker.append(option(CUSTOM, `${loaded.name} (loaded file)`));
+    if (loaded) picker.append(option(CUSTOM, `${loaded.name}${loaded.lowContrast ? ' (low contrast)' : ''} (loaded file)`));
     picker.value = this.themes.chosen;
   }
 

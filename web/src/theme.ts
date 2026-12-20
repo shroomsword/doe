@@ -90,7 +90,8 @@ function readString(text: string, line: number): string {
 /**
  * Read a theme file: the TOML of the terminal viewer's themes, which is
  * `name`, optionally `variant` (`dark`, the default, or `light`), `author`,
- * `license`, `source` and `note` (text in quotes), and a `[colors]` table with
+ * `license`, `source` and `note` (text in quotes), `low_contrast` (`true` or `false`: the
+ * theme is soft on purpose, and the picker says so), and a `[colors]` table with
  * every colour of the table as "#rrggbb". Throws an Error that says what is wrong.
  */
 export function parseThemeFile(text: string): ThemeInfo {
@@ -114,9 +115,10 @@ export function parseThemeFile(text: string): ThemeInfo {
     const key = trimmed.slice(0, equals).trim();
     const value = trimmed.slice(equals + 1).trim();
     if (!/^[A-Za-z_][A-Za-z0-9_-]*$/.test(key)) throw new Error(`line ${line}: ${key} is not a key`);
-    // `transparent` is for the terminal viewer, which leaves the background to the terminal; the page reads it and does not use it
-    if (key === 'transparent' && into === top) {
-      if (!/^(true|false)\s*(#.*)?$/.test(value)) throw new Error(`line ${line}: transparent is true or false`);
+    // `transparent` is for the terminal viewer, which leaves the background to the terminal; the page reads it and does not use it.
+    // `low_contrast` says that the theme is soft on purpose, and the picker says so
+    if ((key === 'transparent' || key === 'low_contrast') && into === top) {
+      if (!/^(true|false)\s*(#.*)?$/.test(value)) throw new Error(`line ${line}: ${key} is true or false`);
       if (key in into) throw new Error(`line ${line}: ${key} twice`);
       into[key] = value.startsWith('true') ? 'true' : 'false';
       return;
@@ -127,7 +129,7 @@ export function parseThemeFile(text: string): ThemeInfo {
   });
 
   for (const key of Object.keys(top)) {
-    if (!['name', 'variant', 'author', 'license', 'source', 'note', 'id', 'transparent'].includes(key)) throw new Error(`${key} is not a key of a theme`);
+    if (!['name', 'variant', 'author', 'license', 'source', 'note', 'id', 'transparent', 'low_contrast'].includes(key)) throw new Error(`${key} is not a key of a theme`);
   }
   const name = top.name;
   if (!name) throw new Error('a theme needs a name');
@@ -151,6 +153,7 @@ export function parseThemeFile(text: string): ThemeInfo {
     license: top.license ?? '',
     source: top.source ?? '',
     ...(top.note ? { note: top.note } : {}),
+    ...(top.low_contrast === 'true' ? { lowContrast: true } : {}),
     colors: found as ThemeColors,
   };
 }

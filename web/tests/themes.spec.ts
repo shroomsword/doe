@@ -75,6 +75,15 @@ test('a theme file may say transparent, which is for the terminal viewer: the pa
   expect(() => parseThemeFile(`name = "Glass"\ntransparent = true\ntransparent = false\n[colors]\n${colors}\n`)).toThrow(/twice/);
 });
 
+test('a theme file may say low_contrast, and the theme then says so', () => {
+  const colors = COLOR_NAMES.map((key) => `${key} = "#aabbcc"`).join('\n');
+  expect(parseThemeFile(`name = "Soft"\nlow_contrast = true\n[colors]\n${colors}\n`).lowContrast).toBe(true);
+  expect(parseThemeFile(`name = "Soft"\nlow_contrast = false\n[colors]\n${colors}\n`).lowContrast).toBeUndefined();
+  expect(parseThemeFile(`name = "Plain"\n[colors]\n${colors}\n`).lowContrast).toBeUndefined();
+  expect(() => parseThemeFile(`name = "Soft"\nlow_contrast = "yes"\n[colors]\n${colors}\n`)).toThrow(/low_contrast is true or false/);
+  expect(() => parseThemeFile(`name = "Soft"\nlow_contrast = true\nlow_contrast = false\n[colors]\n${colors}\n`)).toThrow(/twice/);
+});
+
 test('a theme file that is not usable says what is wrong', () => {
   const full = themeFile('T');
   const bad = (text: string): string => {

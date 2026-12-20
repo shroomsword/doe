@@ -81,38 +81,88 @@ fn the_variant_says_which_way_the_background_goes() {
 }
 
 #[test]
-fn the_text_and_the_error_colour_are_readable_on_the_background_in_every_theme() {
+fn every_theme_is_readable_to_the_floor_it_says_it_has() {
     for t in theme::builtin() {
-        let c = &t.colors;
-        for (what, color) in [("foreground", c.foreground), ("error", c.error)] {
-            let ratio = color.contrast(c.background);
-            assert!(
-                ratio >= AA,
-                "{}: {what} {} on {} is {ratio:.2}:1, below {AA}:1",
-                t.id,
-                color.hex(),
-                c.background.hex()
-            );
-        }
+        let problems = t.contrast_problems();
+        assert!(problems.is_empty(), "{}: {problems:?}", t.id);
+        // the floor is the one of an ordinary theme unless the theme says it is a low-contrast one
+        let floor = if t.low_contrast { 3.0 } else { AA };
+        assert!((t.contrast_floor() - floor).abs() < 1e-9, "{}", t.id);
     }
 }
 
+/// A theme file with the text and the secondary text of the given colours on white; the selection is a light grey.
+fn soft(text: &str, low_contrast: bool) -> ColorTheme {
+    let colors = format!(
+        "background = \"#ffffff\"\nforeground = \"{text}\"\nmuted = \"{text}\"\nline = \"#cccccc\"\n\
+         panel = \"#eeeeee\"\naccent = \"#0000aa\"\nselection = \"#f4f4f4\"\nselection_part = \"#f8f8f8\"\n\
+         error = \"#aa0000\"\nwarning = \"#885500\"\nnumber = \"#aa5500\"\nstring = \"#007700\"\n\
+         bytes = \"#aa0000\"\nenum = \"#770077\"\nboolean = \"#007777\"\noffset = \"#555555\"\n\
+         type = \"#0000aa\"\ninstance = \"#555555\"\n"
+    );
+    ColorTheme::parse(&format!(
+        "name = \"Soft\"\nvariant = \"light\"\nlow_contrast = {low_contrast}\n[colors]\n{colors}"
+    ))
+    .unwrap()
+}
+
 #[test]
-fn the_text_is_readable_on_the_selection_too() {
-    for t in theme::builtin() {
-        let c = &t.colors;
-        for (what, on) in [
-            ("selection", c.selection),
-            ("selection_part", c.selection_part),
-        ] {
-            let ratio = c.foreground.contrast(on);
-            assert!(
-                ratio >= AA,
-                "{}: foreground on {what} is {ratio:.2}:1",
-                t.id
-            );
-        }
-    }
+fn a_low_contrast_theme_has_a_lower_floor_and_an_ordinary_one_still_fails_under_4_5() {
+    // #8a8a8a on white is 3.45:1: soft, but readable
+    let ordinary = soft("#8a8a8a", false);
+    let low = soft("#8a8a8a", true);
+    assert!(!ordinary.low_contrast && low.low_contrast);
+    assert!((ordinary.contrast_floor() - 4.5).abs() < 1e-9);
+    assert!((low.contrast_floor() - 3.0).abs() < 1e-9);
+    let problems = ordinary.contrast_problems();
+    assert!(
+        problems
+            .iter()
+            .any(|p| p.starts_with("foreground on the background") && p.contains("below 4.5:1")),
+        "{problems:?}"
+    );
+    assert!(
+        low.contrast_problems().is_empty(),
+        "{:?}",
+        low.contrast_problems()
+    );
+    // #666666 is 5.74:1 on white: an ordinary theme can have it
+    assert!(soft("#666666", false).contrast_problems().is_empty());
+}
+
+#[test]
+fn a_low_contrast_theme_still_has_a_floor_and_a_readable_secondary_text() {
+    // #aaaaaa on white is 2.32:1: below 3:1, whatever the taste
+    let problems = soft("#aaaaaa", true).contrast_problems();
+    assert!(
+        problems
+            .iter()
+            .any(|p| p.starts_with("foreground on the background") && p.contains("below 3:1")),
+        "{problems:?}"
+    );
+    assert!(
+        problems
+            .iter()
+            .any(|p| p.starts_with("muted on the background")),
+        "{problems:?}"
+    );
+    // the secondary text is only checked in a low-contrast theme, where it is the first to go
+    let ordinary = soft("#aaaaaa", false);
+    assert!(
+        !ordinary
+            .contrast_problems()
+            .iter()
+            .any(|p| p.starts_with("muted")),
+        "{:?}",
+        ordinary.contrast_problems()
+    );
+}
+
+#[test]
+fn low_contrast_is_false_when_a_theme_file_does_not_say_it() {
+    assert!(!soft("#000000", false).low_contrast);
+    let text = "name = \"Plain\"\n[colors]\nbackground = \"#ffffff\"\nforeground = \"#000000\"\nmuted = \"#555555\"\nline = \"#cccccc\"\npanel = \"#eeeeee\"\naccent = \"#0000aa\"\nselection = \"#dddddd\"\nselection_part = \"#eeeeee\"\nerror = \"#aa0000\"\nwarning = \"#885500\"\nnumber = \"#aa5500\"\nstring = \"#007700\"\nbytes = \"#aa0000\"\nenum = \"#770077\"\nboolean = \"#007777\"\noffset = \"#555555\"\ntype = \"#0000aa\"\ninstance = \"#555555\"\n";
+    assert!(!ColorTheme::parse(text).unwrap().low_contrast);
 }
 
 #[test]
@@ -421,7 +471,7 @@ fn generated() -> String {
     out.push_str(
         "}\n\n\
          export interface ThemeInfo {\n  id: string;\n  name: string;\n  variant: 'dark' | 'light';\n  \
-         author: string;\n  license: string;\n  source: string;\n  note?: string;\n  colors: ThemeColors;\n}\n\n\
+         author: string;\n  license: string;\n  source: string;\n  note?: string;\n  lowContrast?: boolean;\n  colors: ThemeColors;\n}\n\n\
          export const THEMES: readonly ThemeInfo[] = [\n",
     );
     for t in theme::builtin() {
@@ -439,6 +489,9 @@ fn generated() -> String {
         writeln!(out, "    source: {},", quoted(t.source.as_deref().unwrap())).unwrap();
         if let Some(note) = &t.note {
             writeln!(out, "    note: {},", quoted(note)).unwrap();
+        }
+        if t.low_contrast {
+            out.push_str("    lowContrast: true,\n");
         }
         out.push_str("    colors: {\n");
         for (name, color) in t.colors.named() {
@@ -485,6 +538,13 @@ fn the_readme_names_every_theme_with_its_author_and_licence() {
         );
         assert!(
             row.contains(t.license.as_deref().unwrap()),
+            "{}: {row}",
+            t.id
+        );
+        // the table marks a low-contrast theme, and only that
+        assert_eq!(
+            row.contains("low contrast"),
+            t.low_contrast,
             "{}: {row}",
             t.id
         );
@@ -1204,4 +1264,64 @@ fn the_list_of_themes_shows_each_with_the_transparent_setting() {
         app.styles.unwrap().is_transparent(),
         "the preview is transparent"
     );
+}
+
+#[test]
+fn the_list_of_themes_says_which_are_low_contrast_and_the_filter_finds_them() {
+    let (mut app, styles, _dir, options) = started_with(None);
+    let colors = find("nord")
+        .colors
+        .named()
+        .iter()
+        .fold(String::new(), |mut text, (n, c)| {
+            writeln!(text, "{n} = \"{}\"", c.hex()).unwrap();
+            text
+        });
+    std::fs::write(
+        options.theme_dir.as_ref().unwrap().join("soft.toml"),
+        format!("name = \"Soft\"\nlow_contrast = true\n[colors]\n{colors}"),
+    )
+    .unwrap();
+    press(&mut app, KeyCode::Char('T'));
+    // the row of the theme says it (the filter, which is on the screen too, is the name only)
+    press(&mut app, KeyCode::Char('/'));
+    type_text(&mut app, "soft");
+    press(&mut app, KeyCode::Enter);
+    let mut terminal = Terminal::new(TestBackend::new(120, 40)).unwrap();
+    terminal.draw(|f| draw(f, &mut app, &styles)).unwrap();
+    let screen = terminal.backend().to_string();
+    assert!(screen.contains("low contrast"), "{screen}");
+    // "low contrast" finds it, and the built-in themes that are low contrast
+    press(&mut app, KeyCode::Char('/'));
+    for _ in 0..4 {
+        press(&mut app, KeyCode::Backspace);
+    }
+    type_text(&mut app, "low contrast");
+    press(&mut app, KeyCode::Enter);
+    let browser = app.themes.as_ref().unwrap();
+    let shown: Vec<&str> = browser
+        .visible()
+        .iter()
+        .map(|&i| browser.entries[i].id.as_str())
+        .collect();
+    let built_in_low: Vec<&str> = theme::builtin()
+        .iter()
+        .filter(|t| t.low_contrast)
+        .map(|t| t.id.as_str())
+        .collect();
+    assert_eq!(shown.len(), built_in_low.len() + 1, "{shown:?}");
+    assert!(shown.contains(&"soft"), "{shown:?}");
+    assert!(
+        browser
+            .entries
+            .iter()
+            .any(|e| e.id == "soft" && e.low_contrast())
+    );
+    // the ordinary themes are not marked
+    assert!(browser.entries.iter().filter(|e| e.id != "soft").all(|e| {
+        e.low_contrast()
+            == theme::builtin()
+                .iter()
+                .any(|t| t.id == e.id && t.low_contrast)
+    }));
 }

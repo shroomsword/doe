@@ -994,6 +994,9 @@ fn theme_line(
             theme.dim(),
         ));
     }
+    if entry.low_contrast() {
+        spans.push(Span::styled("  low contrast", theme.dim()));
+    }
     if let Some(error) = &entry.error {
         spans.push(Span::styled(
             format!("  ✗ {}", format::safe(error)),
