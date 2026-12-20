@@ -929,6 +929,45 @@ def make_woff2():
         put("font/woff2", "fonttools_square", out.read_bytes(), WITHOUT_REFERENCE)
 
 
+def make_amoeba():
+    # the C library of https://github.com/robobrobro/amoeba, compiled here from a checkout named by AMOEBA_SRC
+    need("cc")
+    src = os.environ.get("AMOEBA_SRC")
+    if not src or not (Path(src) / "src" / "amoeba.c").exists():
+        raise Missing("AMOEBA_SRC (a checkout of robobrobro/amoeba)")
+    program = r"""
+#include <stdio.h>
+#include <stdint.h>
+#include <string.h>
+#include "amoeba.h"
+int main(void) {
+    struct amoeba *am = NULL;
+    amoeba_alloc(&am);
+    uint8_t b = 7, three[3] = {1, 2, 3}, five[5] = {9, 8, 7, 6, 5}, big[300];
+    uint16_t w = 0x1234;
+    uint32_t d = 0xdeadbeef;
+    uint64_t q = 0x0102030405060708ULL;
+    char name[] = "hello amoeba";
+    for (int i = 0; i < 300; i++) big[i] = i;
+    amoeba_add(&am, 1, &b, 1); amoeba_add(&am, 2, &w, 2); amoeba_add(&am, 3, &d, 4); amoeba_add(&am, 4, &q, 8);
+    amoeba_add(&am, 5, three, 3); amoeba_add(&am, 6, five, 5); amoeba_add(&am, 7, name, strlen(name));
+    amoeba_add(&am, 8, big, 300); amoeba_add(&am, 8191, NULL, 0);
+    void *buf; size_t len;
+    if (amoeba_encode(am, &buf, &len)) return 1;
+    fwrite(buf, 1, len, stdout);
+    return 0;
+}
+"""
+    with tempfile.TemporaryDirectory() as tmp:
+        c = Path(tmp) / "gen.c"
+        c.write_text(program)
+        exe = Path(tmp) / "gen"
+        subprocess.run(["cc", "-I", f"{src}/include", "-I", f"{src}/src", str(c), f"{src}/src/amoeba.c",
+                        f"{src}/src/crc32.c", "-o", str(exe)], check=True)
+        data = subprocess.run([str(exe)], check=True, capture_output=True).stdout
+    put("archive/amoeba", "c_library_every_type", data, WITHOUT_REFERENCE)
+
+
 def make_gpg():
     need("gpg")
     with tempfile.TemporaryDirectory() as tmp:
